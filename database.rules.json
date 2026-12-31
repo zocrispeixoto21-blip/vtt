@@ -1,0 +1,125 @@
+{
+  "rules": {
+    "salas": {
+      "$sala": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "estado": {
+          ".validate": "newData.isString()"
+        },
+        "syncV4": {
+          "meta": {
+            ".validate": "newData.isString()"
+          },
+          "cena": {
+            ".validate": "newData.isString()"
+          },
+          "nevoa": {
+            ".validate": "newData.isString()"
+          },
+          "combate": {
+            ".validate": "newData.isString()"
+          },
+          "usuarios": {
+            ".validate": "newData.isString()"
+          },
+          "pendencias": {
+            ".validate": "newData.isString()"
+          },
+          "midia": {
+            ".validate": "newData.isString()"
+          },
+          "tokens": {
+            "$token": {
+              ".validate": "newData.isString()"
+            }
+          },
+          "fichas": {
+            "$ficha": {
+              ".validate": "newData.isString()"
+            }
+          },
+          "chat": {
+            "$msg": {
+              ".validate": "newData.isString()"
+            }
+          }
+        },
+        "syncPedidos": {
+          "$pedido": {
+            ".validate": "newData.hasChildren(['ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "presenca": {
+          "$cliente": {
+            ".validate": "newData.hasChildren(['nome','papel','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "pings": {
+          "$ping": {
+            ".validate": "newData.hasChildren(['x','y','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "efeitos": {
+          "$efeito": {
+            ".validate": "newData.hasChildren(['ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "acoes": {
+          "$acao": {
+            ".validate": "newData.hasChildren(['type','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "loginTentativas": {
+          "$tentativa": {
+            ".validate": "newData.hasChildren(['userId','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "loginRespostas": {
+          "$resposta": {
+            ".validate": "newData.hasChildren(['ok','ts'])",
+            "ok": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "sussurros": {
+          "$sussurro": {
+            ".validate": "newData.hasChildren(['from','to','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "imagens": {
+          "$imagem": {
+            ".validate": "newData.isString()"
+          }
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}

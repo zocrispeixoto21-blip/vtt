@@ -1,0 +1,3182 @@
+VTT BALTHAZAR — Mesa Virtual (VTT estilo Foundry)
+Mesa/campanha: AS CHAVES DE CINZA (o app mudou de nome;
+ a campanha, o link e os dados continuam os mesmos)
+======================================================
+
+COMO ABRIR
+- No PC/celular: abra o index.html no navegador.
+  Mantenha junto dele as pastas "mapas", "tokens",
+  "css", "js" e "icons" e os arquivos
+  manifest.webmanifest e sw.js (etapa 7: o codigo
+  foi separado em arquivos comuns, sem build e sem
+  modulos, entao continua abrindo pelo arquivo).
+- Publicar no Netlify: arraste a pasta inteira
+  (vtt-chaves-de-cinza) para app.netlify.com > Sites.
+  Você ganha um link para abrir de qualquer lugar e
+  mandar para os jogadores.
+
+
+ETAPA 13 — REVISÃO FINAL (29/12/2026)
+(build 2026.12.29-etapa13 · cache vtt-balthazar-v41-20261229-etapa13)
+- A ÚLTIMA etapa do plano é uma REVISÃO, não uma função
+  nova: o teste test-etapa13-revisao.js cria UM PERSONAGEM
+  DE CADA CLASSE (12) pela criação guiada no nível 5 e
+  confere PV pela fórmula, resistências, proficiência,
+  dados de vida, características, recursos e espaços de
+  magia de cada um; roda UM COMBATE COMPLETO (grupo ×
+  Ogro + Goblin do compêndio, pelos botões reais de
+  iniciativa/início/encerrar, com Ataque Extra, Fúria,
+  Bola de Fogo, cura e descanso longo); e faz O ENSAIO
+  ONLINE com mestre no PC e jogador no CELULAR (modo
+  Controle): o jogador entra, cria o personagem, move
+  pelo D-PAD, ataca (o mestre reexecuta e aprova o dano)
+  e encerra o turno — tudo sincronizado, sem vazar
+  segredo do mestre.
+- ACHADO DA REVISÃO (corrigido): o nome de um token
+  OCULTO do mestre (emboscada) era anunciado no chat
+  público nas mensagens de iniciativa e de turno. Agora
+  o público vê "❓ Oculto" e o nome real aparece só na
+  tela do mestre (gmHtml, que nunca viaja ao jogador).
+
+ETAPA 12 — AJUDA E MEMÓRIA DA SESSÃO (29/12/2026)
+(build 2026.12.29-etapa12 · cache vtt-balthazar-v40-20261229-etapa12)
+- GUIA DO TURNO (🧭): no topo da barra de ações de quem
+  está selecionado, um quadro diz o que AINDA dá para
+  fazer no turno: movimento que resta (e o custo de
+  levantar se estiver Caído), ação livre com os ataques,
+  magias e características possíveis, "você tem ação
+  bônus: Fúria" (e as outras opções reais da ficha —
+  magia de bônus, 2ª arma, poção com a regra da mesa),
+  e a reação. O que já foi gasto aparece marcado; opção
+  sem uso restante (Fúria zerada, magia sem espaço) some
+  da lista. Fora do seu turno, o guia mostra só a sua
+  reação. Com tudo gasto: "✔️ Turno completo".
+- RESUMO DA SESSÃO (botão 📜 Resumo no topo, só o
+  mestre): durante o jogo a mesa anota sozinha os
+  acontecimentos PÚBLICOS — combates (com rodadas),
+  inimigos derrotados (só os visíveis), quem caiu,
+  morreu e levantou, XP concedido, itens e moedas
+  entregues, e a cena atual ("onde pararam"). O botão
+  monta o texto em formato de WhatsApp, editável, com
+  "📋 Copiar p/ WhatsApp". NADA de segredo entra:
+  rolagem secreta, diário e ficha de monstro ficam de
+  fora, e o registro nem viaja para os jogadores.
+  "🆕 Nova sessão" zera o registro para a próxima.
+- TUTORIAL DE 1 MINUTO (botão 🎓 Tutorial no topo):
+  7 cartões rápidos para jogador novo — boas-vindas,
+  mover, atacar, magias, como funciona o turno (com o
+  Guia), dados/chat e o modo 🎮 Controle no celular.
+  Abre SOZINHO na primeira vez que um jogador entra
+  num navegador; depois, só pelo botão.
+
+ETAPA 11 — MESA PRESENCIAL (29/12/2026)
+(build 2026.12.29-etapa11 · cache vtt-balthazar-v39-20261229-etapa11)
+- MODO TV (botão 📺 no topo): a tela vira SÓ O MAPA — sem
+  menus, sem ferramentas, sem painel. A visão mostrada é a
+  SOMADA do grupo (o que qualquer personagem enxerga aparece;
+  token oculto e segredo do mestre NÃO aparecem) e a câmera
+  SEGUE O TURNO, centralizando em quem está jogando. Para
+  sair: Esc ou o botão "✕ Sair da TV" no canto.
+- QR CODE DO CONVITE (🌐 Multiplayer → 📷 QR code do
+  convite): o amigo aponta a câmera do celular e entra
+  direto na mesa. É o MESMO convite do link, com a MESMA
+  validade: gerar um link novo invalida o QR junto. O QR é
+  desenhado pelo próprio app (nada sai para serviços de
+  fora — o link tem o código da sala). Sem convite válido
+  (ou com ele expirado), o app avisa em vez de mostrar QR.
+- MODO CONTROLE (botão 🎮 Controle): painel de botões
+  grandes pensado para o celular — nome, PV, CA e
+  deslocamento do personagem; D-PAD para mover (paredes
+  bloqueiam, igual ao teclado); botões de ATAQUES e MAGIAS
+  da ficha (entram na mira igual à barra de ações); dados
+  rápidos d4–d100 que rolam no chat; e "Encerrar meu turno"
+  quando for a sua vez. O 🎯 centraliza a câmera no seu
+  token. Toque em 🎮 de novo para fechar o painel.
+
+ETAPA 10 — CHAT E PREPARAÇÃO (29/12/2026)
+(build 2026.12.29-etapa10 · cache vtt-balthazar-v38-20261229-etapa10)
+- COMANDOS DE CHAT: digite no chat "/r 2d6+3" para rolar a
+  fórmula (vale "/r d20 vantagem" e "/r d20 desvantagem").
+  O resultado cai no chat com os dados na tela, igual às
+  rolagens da mesa; a rolagem secreta do mestre vale também.
+- SUSSURRO: "/s Nome mensagem" — o Nome pode ser o do jogador
+  ou o do personagem dele. Só quem mandou, quem recebeu e o
+  MESTRE veem. Sussurro de jogador é validado pelo mestre
+  (remetente real, alvo existente, texto sem HTML) antes de
+  aparecer; comando errado vira aviso na tela de quem digitou
+  e NÃO cai no chat público.
+- TABELAS ALEATÓRIAS (mestre, aba Diário): saque, encontros,
+  nomes — crie com uma entrada por linha e faixa opcional
+  ("1-3: texto"), edite, apague e role direto no chat. Botão
+  "Exemplos" traz 3 tabelas prontas. Faixa sem entrada
+  (lacuna) é anunciada como lacuna, nunca inventada. As
+  tabelas são preparação do mestre: não vão para o jogador.
+- PASTAS E BUSCA: cenas (aba Cena) e fichas (campo "Pasta" no
+  cartão da ficha) aceitam pasta em texto livre; as listas
+  ganham busca por nome, classe ou pasta (sem diferenciar
+  acento) e agrupam por pasta. O DIÁRIO ganha busca com
+  contagem de ocorrências e setas para navegar, e a lista de
+  SEÇÕES (linhas começando com #, 📁 ou 🌍) para pular direto
+  ao trecho.
+- IMPORTAR MAPA .uvtt/.dd2vtt (mestre, aba Cena): cria uma
+  CENA NOVA com a imagem embutida, a grade (pixels por
+  quadrado do arquivo), as PAREDES (line_of_sight e
+  objects_line_of_sight), as PORTAS (portals, já abertas ou
+  fechadas como no arquivo) e as LUZES (posição, alcance e
+  cor viram luzes fixas da Etapa 9; alcance em quadrados
+  vira metros na grade da cena). Nada é sobrescrito.
+
+ETAPA 9 — MAPA VIVO, LOJA E MUNIÇÃO (29/12/2026)
+(build 2026.12.29-etapa9 · cache vtt-balthazar-v37-20261229-etapa9)
+Fecha também as 2 pendências da Etapa 8 (munição e loja) e as
+correções 1–5 do revisor sobre as etapas 1–8 (bloco no fim).
+- MUNIÇÃO (pendência da 8): arco consome flecha, besta consome
+  virote, funda consome bala — 1 por disparo, acerte ou erre.
+  Sem munição, o ataque é BLOQUEADO com o motivo. Munição é item
+  do inventário (comprar/ganhar repõe). Personagem de jogador
+  paga sempre; monstro/NPC só paga se carregar o item (senão o
+  mestre conduz, p/ não travar os monstros). Depois do combate,
+  o mestre pode devolver METADE da munição gasta (botão 🏹 na
+  seção de itens da ficha) — decisão dele, nunca automático.
+- LOJA E DISTRIBUIÇÃO (pendência da 8): botão 🏪 Loja no topo.
+  O mestre monta a vitrine (item, preço, estoque finito ou ∞);
+  o jogador compra com as próprias moedas (po/pp/pc viram total
+  em cobre: 1 po = 100 pc) — débito automático, item direto no
+  inventário, e o MESTRE revalida saldo/preço/estoque. Na ficha,
+  o mestre distribui direto: 🎁 item do catálogo, 💰 moedas e o
+  🏹 da munição, sem cobrar nada.
+- LUZES FIXAS no mapa (ferramenta 💡): tochas e braseiros com
+  raio pleno/penumbra, cor e liga/desliga — entram no motor de
+  luz de verdade e as PAREDES bloqueiam a luz delas.
+- NOTAS NO MAPA (ferramenta 📌): pino clicável ligado ao DIÁRIO
+  (bloco próprio que atualiza sem duplicar). Nota secreta (o
+  padrão) só o mestre vê — nem o pino vai pro jogador; nota
+  pública aparece pra todos com título e texto.
+- PEÇAS SOLTAS (ferramenta 🧩): imagem ou emoji como móvel/
+  armadilha — arrastar move, Shift+arrastar gira, Alt+arrastar
+  redimensiona (ferramenta Mover, só mestre). Peça oculta não
+  vai pro jogador; a nota da peça (ex.: CD da armadilha) nunca
+  sai da mesa do mestre.
+- MODELOS DE ÁREA avulsos (ferramenta 📐): círculo, cone, linha
+  e cubo plantados no mapa destacam com anel vermelho os tokens
+  DENTRO da área (mesma geometria das magias).
+- SONS POSICIONADOS (ferramenta 🔊): fonte de som com raio —
+  o volume cai com a distância do seu personagem e some fora
+  do raio ou com a fonte desligada.
+- Ferramenta 🗂️ Objetos seleciona/edita tudo isso (barra
+  flutuante e painel na aba Cena); Delete apaga o selecionado.
+CORREÇÕES DO REVISOR (etapas 1–8), aplicadas neste pacote:
+ 1) Sintonizar/desintonizar com o combate ATIVO: jogador (local
+    ou remoto) é bloqueado — era descanso curto de graça no
+    meio da luta. O mestre pode forçar, mas SEM o descanso
+    curto junto (nenhum recurso volta).
+ 2) Adaga agora é LEVE (leve, acuidade, arremesso) no catálogo
+    e nos ataques das classes; fichas salvas ganham "leve" na
+    migração. Conferidas as outras leves do LdJ: espada curta,
+    cimitarra, machadinha e besta de mão já estavam certas;
+    clava, foice e martelo leve entraram no catálogo. Azagaia
+    NÃO é leve no livro (só arremesso) — ficou como estava.
+ 3) Multiclasse: os botões de característica juntam TODAS as
+    classes, cada um com o nível e a subclasse daquela classe
+    (Guerreiro 1/Paladino 2 usa Imposição de Mãos e Sentido
+    Divino de verdade).
+ 4) sw.js: js/09 e js/10 entraram na lista offline (CORE).
+ 5) Sintonizar a 2ª cópia do mesmo item (dois Amuletos de
+    Saúde) é bloqueado, local e no pedido remoto.
+ 6) Pendências da 8: munição e loja/distribuição (acima).
+
+ETAPA 8 — EQUIPAMENTO E ITENS (29/12/2026)
+(build 2026.12.29-etapa8 · cache vtt-balthazar-v36-20261229-etapa8)
+Itens estruturados na aba Inventário da ficha (o texto livre
+continua): catálogo com poções e os clássicos do Livro do
+Mestre, tudo com efeito de verdade — nada é só texto.
+- POÇÕES: beber ou dar a um aliado em combate gasta a AÇÃO;
+  o mestre pode ligar na aba Cena a regra da mesa "ação
+  bônus p/ beber a própria" (dar a outra criatura continua
+  sendo ação e pede adjacência). Fora de combate é livre.
+  Poção de Cura 2d4+2, Maior 4d4+4, Superior 8d4+8,
+  Suprema 10d4+20. A quantidade diminui e o item some no 0.
+- ARMAS MÁGICAS +1/+2/+3: equipar cria o ataque na ficha
+  com o bônus somado no acerto E no dano (vale na 2ª arma:
+  só o mod. de atributo é que não entra nela).
+- ARMADURA/ESCUDO MÁGICOS: equipar veste a base e soma o
+  bônus na CA (campos "bônus mágico" na seção de equipamento
+  p/ ajuste manual do mestre).
+- ATRIBUTO FIXO (sintonização): Amuleto de Saúde (CON 19),
+  Manoplas de Força do Ogro (FOR 19), Tiara do Intelecto
+  (INT 19) e Cinturões de Força do Gigante (FOR 21–29)
+  mudam o atributo EFETIVO: perícias, resistências, ataques,
+  CD de magia e — no caso da CON — o PV máximo acompanham.
+- ANEL/CAPA DE PROTEÇÃO: +1 na CA e em todas as
+  resistências; Pedra Iônica de Proteção: +1 na CA.
+- VARINHAS (Mísseis Mágicos, Bolas de Fogo, Teia): 7 cargas,
+  conjuram SEM espaço de magia; recuperam 1d6+1 cargas no
+  descanso longo (amanhecer); gastar a última carga rola
+  d20 — no 1 a varinha se desfaz. Sem carga, não conjura.
+- PERGAMINHOS (Curar Ferimentos, Invisibilidade, Passo
+  Nebuloso, Bola de Fogo, Relâmpago, Revivificar): conjuram
+  SEM espaço, com a CD/acerto DO PERGAMINHO (nv 1–2: 13/+5;
+  nv 3: 15/+7) e se consomem ao conjurar.
+- BOTAS: Aladas (voo real no token), Élficas (vantagem em
+  Furtividade), de Velocidade (botão liga/desliga o dobro
+  do deslocamento). PÉROLA DO PODER: recupera 1 espaço
+  gasto de nível 1–3, 1× por amanhecer.
+- SINTONIZAÇÃO: máximo 3 itens por personagem. Sintonizar
+  ou desintonizar leva um DESCANSO CURTO com o item — o
+  botão da ficha faz o descanso junto. Item que pede
+  sintonização NÃO faz efeito sem ela; arma/armadura/
+  escudo/botas/varinha também precisam estar EQUIPADOS.
+- Peso total dos itens aparece na ficha (só exibição,
+  sem penalidade de carga). Itens livres (nome qualquer)
+  ficam como registro, sem efeito de motor.
+- O mestre valida tudo: usar item e sintonizar passam pela
+  revalidação dele (posse, quantidade, economia do turno,
+  adjacência, cargas, teto de 3) e o patch de itens do
+  jogador é saneado pelo catálogo (não dá p/ forjar).
+
+
+ETAPA 4 — RODADA 2 (29/12/2026) — SUBCLASSES DAS
+DEMAIS CLASSES
+(build 2026.12.29-etapa4r2 · cache vtt-balthazar-v34-20261229-etapa4r2)
+As subclasses do PHB das 8 classes que faltavam, no mesmo
+padrão da rodada 1 (botões, recursos, reações por janela,
+efeitos reais; o narrativo fica 📖 com motivo no
+relatório da etapa):
+- PALADINO: Arma Sagrada (+CAR nos ataques), Expulsar o
+  Ímpio/os Infiéis, Ira da Natureza (contido), Voto de
+  Inimizade (vantagem + marca), Abjurar Inimigo, Alma de
+  Vingança (reação), Aura do Guardião (resistência a dano
+  de magia), Sentinela Imortal, Campeão Ancestral (regen).
+- CLÉRIGO: Preservar a Vida, Radiança do Amanhecer
+  (dissipa Escuridão + dano radiante), Clarão Protetor
+  (reação), Ataque Guiado/Bênção da Guerra (+10), Ira
+  Destrutiva (dano máximo em trovão/raio), Golpe Divino
+  nv 8 por domínio, Ira da Tempestade e Amortecer
+  Elementos (reações), Golpe Relâmpago (empurra), Cura
+  Suprema, Curandeiro Abençoado, Avatar da Batalha.
+- MAGO: Proteção Arcana (escudo de PV que absorve e se
+  repõe), Presságio (dados guardados substituem rolagens
+  de ataque/resistência/teste), Esculpir Magias (aliados
+  protegidos na área), Truque/Evocação Potentes,
+  Sobrecarga, Proteção Projetada (reação), Olhar
+  Hipnótico, Transposição Benigna, Conjuração
+  Concentrada, Resistência a Magia, Colheita Sombria,
+  Pedra do Transmutador, Eu Ilusório (reação).
+- FEITICEIRO: Maré do Caos (vantagem armada em ataque,
+  resistência e teste), Surto de Magia Selvagem (1d20 ao
+  conjurar com espaço; tabela resumida aplicada),
+  Afinidade Elemental (+CAR e resistência por 1 ponto),
+  Asas de Dragão.
+- DRUIDA: Recuperação Natural (espaços no descanso
+  curto), cura gastando espaço na Forma Selvagem, Forma
+  Elemental nv 10 (ar/água/fogo/terra).
+- BARDO: Palavras Cortantes (reação que subtrai o dado
+  do acerto), Inspiração em Combate na CA (reação do
+  aliado inspirado), Magia de Batalha, Perícia
+  Incomparável (dado mínimo 10 em perícia proficiente).
+- PATRULHEIRO: Matador de Colossos (+1d8), Quebrador de
+  Hordas (ataque extra marcado), Matador de Gigantes
+  (reação), Saraivada/Ataque Giratório, defesas por
+  escolha (Fuga/Vontade de Aço/Evasão/Esquiva Superior);
+  Mestre das Feras: companheiro com PV/CA/ataques do
+  livro + proficiência do dono (também no dano e nas
+  resistências), entra na iniciativa e ataca pelo botão.
+- MONGE: Técnica da Mão Aberta (derrubar/empurrar/sem
+  reação no acerto desarmado), Integridade Corporal,
+  Tranquilidade (Santuário), Palma Vibrante (plantar e
+  liberar), Artes/Passo/Manto das Sombras (magias por
+  ki, teleporte com vantagem), Oportunista (reação) e
+  disciplinas elementais por ki (Mãos Flamejantes, Bola
+  de Fogo, Chicote de Água, Punho do Ar Inquebrável,
+  Garra do Vento, Defesa da Pedra, Muralha de Vento).
+
+ETAPA 6 (29/12/2026) — MONSTROS COMPLETOS
+(build 2026.12.29-etapa6 · cache vtt-balthazar-v33-20261229-etapa6)
+- MULTIATAQUE cadastrado pelo Livro dos Monstros para 88
+  espécies (troll, hidra, mantícora, quimera, gigantes,
+  dragões adulto/ancião, diabos, demônios, golems...):
+  o botão 🔁 executa a sequência exata do livro. O
+  multiataque personalizado do mestre continua vencendo.
+- LENDÁRIAS: Resistência Lendária automática (falhou no
+  save contra magia/efeito com CD, gasta 1 uso e passa —
+  anunciado no chat) e Ações Lendárias com 3 pontos por
+  rodada na barra de ações do monstro (só no fim do turno
+  de outra criatura; renovam no turno dele). Ataques
+  lendários executam de verdade (Cauda, Garras, Mordida,
+  Raios Oculares, Ataque com a Asa em área com save).
+- RECARGA: sopros e afins (5-6 / 6) bloqueiam após o uso;
+  no início do turno do monstro o app rola 1d6 e libera
+  se recarregar. Botão mostra 🔋 o estado.
+- REGENERAÇÃO no início do turno (troll 10 — travada se
+  sofreu fogo/ácido —, oni 10, vampiro 20, cria 10).
+- AURAS: Balor (5 de fogo a 1,5 m) e Diabo do Fosso
+  (medo SAB CD 21 a 6 m) atingem quem começa o turno no
+  raio, com save automático.
+- CONDIÇÕES DOS ATAQUES: no acerto, o alvo rola a
+  resistência do livro sozinho — paralisar (carniçal,
+  lich...), agarrar/contido (tentáculos, constrição),
+  derrubar (lobos, tigres...), envenenar. Falhou, a
+  condição entra de verdade.
+- MONSTROS NOVOS: Urso-coruja, Lobisomem e Gárgula com
+  ficha completa e retrato (compêndio: 211 espécies).
+
+ETAPA 5 (29/12/2026) — TALENTOS FUNCIONANDO
+Dos 57 talentos do catálogo, 46 agora têm mecânica de
+verdade no motor (eram 12); 11 ficam 📖 "mestre conduz"
+com motivo (sem montaria, sem motor de armadilhas/
+idiomas/armas de fogo etc. — detalhe talento a talento
+no relatório da etapa).
+PRIORITÁRIOS DO PLANO:
+- Mestre em Armas de Haste: OA quando o inimigo ENTRA no
+  alcance da arma de haste + ataque bônus com a outra
+  ponta (1d4, botão na barra de ações). 14 armas novas na
+  lista (glaive, alabarda, pique, bestas, lança...).
+- Especialista em Besta: ignora a propriedade RECARGA
+  (que o motor agora cobra de todo mundo: 1 disparo por
+  turno com arma de recarga), sem desvantagem em ataque à
+  distância com inimigo colado (regra que entrou junto) e
+  ataque bônus com a besta de mão após atacar com arma de
+  uma mão.
+- Mestre em Escudo: empurrão com escudo como ação bônus
+  após Atacar (usa o Empurrar da etapa 3); reação ao
+  passar em resistência de DES anula o dano (escudo
+  equipado); +2 do escudo conta nas resistências de DES.
+- Matador de Magos: janela de reação p/ atacar quem
+  conjura colado; vantagem em resistências contra magias
+  de conjurador adjacente; dano dele impõe DESVANTAGEM no
+  teste de concentração do alvo.
+- Atacante Selvagem: 1×/turno rerrola os dados de dano da
+  arma corpo a corpo e fica com o melhor (automático,
+  registrado no resultado).
+- Duelista Defensivo: REAÇÃO que soma a proficiência na
+  CA contra um ataque corpo a corpo (janela de reação,
+  mesmo fluxo do Escudo Arcano; só abre quando muda o
+  resultado).
+- Conjurador de Rituais: sistema de RITUAL ligado —
+  botão 🕯️ na barra de ações conjura magias de ritual
+  sem gastar espaço (+10 min, fora de combate); as
+  magias do livro do talento SÓ saem como ritual.
+- Curandeiro: kit estabiliza e devolve 1 PV; tratar com
+  o kit cura 1d6+4+nível do alvo (1×/descanso por
+  criatura); quem descansa sob os cuidados dele ganha
+  +1d6 por dado de vida gasto (descanso curto).
+- Líder Inspirador: botão (10 min, fora de combate) dá
+  PV temporário = nível + CAR p/ até 6 aliados de uma vez.
+- Iniciado em Magia: ESCOLHA na ficha (criação e subida
+  de nível): classe, 2 truques + 1 magia de 1º nível —
+  entram de verdade, com 1 uso grátis/descanso longo
+  (recurso próprio, sem gastar espaço; depois pode
+  gastar espaços normalmente).
+- Investida: após Disparada e 3 m+ de movimento, ataque
+  corpo a corpo como ação bônus com +5 de dano ou
+  empurrão de 3 m (botões na barra de ações).
+TALENTOS QUE ENSINAM (escolha abre na ficha ao pegar o
+talento, validada também no mestre): Iniciado em Magia,
+Iniciado de Artífice, Franco-atirador Arcano (alcance de
+magia de ataque à distância DOBRA), Conjurador de
+Rituais, Toque Feérico, Toque Sombrio, Telefata (a
+telepatia segue 📖), Telecinético (Mão Mágica + empurrão
+como ação bônus), Adepto Marcial (2
+manobras + dado d6 funcionais), Adepto Metamágico (2
+metamagias; cria o recurso de pontos se não tiver),
+Adepto Místico (1 invocação sem pré-requisito), Adepto
+Elemental (tipo escolhido: ignora resistência dele e
+1 vira 2 nos dados da magia), Iniciado em Luta (1 estilo
+de luta), Perito (3 perícias), Perito em Perícia
+(proficiência + especialização).
+RESTANTE AUTOMATIZADO: Agarrador (vantagem contra quem
+você agarra + imobilizar como ação), Ambidextro (já da
+etapa 3), Brigão de Taverna (desarmado 1d4 + agarrar
+bônus após acertar desarmado), Chef (agrado = PV temp;
++1 PV/dado de vida de quem comeu com ele), Cortante
+(−3 m no alvo; crítico = desvantagem do alvo), Esmagador
+(empurra 1,5 m; crítico = vantagem contra o alvo),
+Perfurante (rerrola 1 dado/turno; crítico = dado extra),
+Venenoso (doses = proficiência; aplicar na arma = save
+CON ou 2d8 de veneno no acerto), Furtivo (errar ataque à
+distância escondido NÃO revela), Mestre em Armadura
+Média (teto de DES na CA sobe p/ +3), Mestre em Armadura
+Pesada (−3 em dano físico de arma com armadura pesada),
+Móvel (quem você atacou corpo a corpo não ganha OA
+contra você — motivo aparece no diagnóstico), Durável
+(mínimo do dado de vida = 2× CON, que faltava),
+Observador (investigação passiva +5 entrou na ficha).
+CORREÇÕES QUE VIERAM JUNTO: magias com recurso próprio
+(invocação/talento) não travam mais por "sem espaço"
+quem não tem espaços (ex.: guerreiro com Iniciado em
+Magia); Detectar Magia ganhou a marca de ritual que
+faltava no compêndio e o sanitize deriva "ritual" do
+"(ritual)" da descrição.
+
+
+ETAPA 4B (29/12/2026) — PAREDE BLOQUEIA O MOVIMENTO
+(build 2026.12.29-etapa4b · cache vtt-balthazar-v31-20261229-etapa4b)
+Correção do bug "a visão limita, mas o token atravessa a
+parede": a colisão de movimento já existia, mas o mestre
+tinha passe livre POR PADRÃO (gmThroughWalls nascia ligado)
+e, como a mesa é testada como mestre, todo arrasto vazava
+pela parede. Agora:
+- Parede comum, JANELA e PORTA FECHADA bloqueiam o
+  MOVIMENTO de todos (arrastar, WASD/setas e posição que o
+  jogador manda pelo sync — o mestre já corrigia a forjada
+  e continua corrigindo). O token para encostado na parede
+  (anda a parte do caminho que dá), igual ao Foundry.
+- JANELA continua NÃO bloqueando a visão (só o movimento);
+  PORTA ABERTA deixa passar; quem voa a +3 m ou mais passa
+  por cima, como já era.
+- MESTRE: para reposicionar um token através da parede,
+  segure ALT ao arrastar ou ao andar com WASD/setas (ALT
+  num token é o arrasto livre; ALT no chão continua ping).
+  Na aba 🗺️ Cena, "Mestre atravessa paredes = Sim (livre)"
+  volta ao modo sempre livre, se você preferir.
+- Cenas salvas com o padrão antigo ligado foram migradas
+  uma única vez para o padrão novo (bloquear).
+
+
+ETAPA 4 (28/12/2026) — SUBCLASSES DOS JOGADORES
+(build 2026.12.28-etapa4 · cache vtt-balthazar-v30-20261228-etapa4)
+As subclasses das classes EM USO na mesa saíram do "mestre
+conduz" e viraram mecânica de verdade (selo ✅ na ficha):
+- ⚔️ GUERREIRO — MESTRE DE BATALHA COMPLETO: dados de
+  superioridade (4/5/6; d8, d10 no nv 10, d12 no nv 18;
+  voltam no descanso curto) e as 18 manobras da lista
+  (incl. Ataque de Estocada e Reagrupar, que faltavam).
+  Manobra de ataque se ARMA num botão e entra no próximo
+  ataque com arma: gasta 1 dado, soma no dano (ou no ataque,
+  no Ataque Preciso) e o alvo resiste com a CD da manobra
+  (8 + prof + FOR/DES): Derrubar → Caído, Desarmar → a arma
+  cai (ataques com ela bloqueados até o turno dele),
+  Empurrar → empurra 4,5 m, Ameaçador → amedrontado,
+  Provocador → desvantagem contra outros, Distraente → o
+  próximo aliado tem vantagem, Varredura → o dado pega a
+  criatura do lado se a jogada acertar a CA dela, Estocada
+  → +1,5 m de alcance. Finta (bônus: vantagem + dado no
+  dano), Reagrupar (bônus: PV temp. = dado + CAR), Precisão
+  do Líder (bônus: aliado soma o dado no ataque), Comando
+  (troca 1 ataque + bônus: o aliado ataca já, com a reação
+  dele e o dado no dano), Evasiva (dado na CA até o fim do
+  turno). APARAR e RESPONDER são REAÇÕES na janela de
+  reação (Aparar reduz dano corpo a corpo em dado + DES;
+  Responder ataca quem errou você). Conheça seu Inimigo
+  (nv 7) virou consulta de verdade: compara FOR/DES/CON/
+  CA/PV do alvo com os seus (superior/igual/inferior).
+  CAMPEÃO: crítico 19-20/18-20 (já existia), Atleta Notável
+  (metade da proficiência em FOR/DES/CON sem proficiência,
+  iniciativa incluída) e Sobrevivente nv 18 (cura 5+CON no
+  início do turno com metade dos PV ou menos). CAVALEIRO
+  ARCANO: Vínculo com Arma (registra até 2 armas; a manobra
+  Desarmar falha nelas), Magia de Guerra (ataque bônus
+  depois de truque com a ação; nv 18 qualquer magia),
+  Golpe Místico (acerto → desvantagem na próxima
+  resistência contra a sua magia) e Investida Arcana
+  (nv 15: Surto de Ação abre mira de teleporte de 9 m).
+- 🪓 BÁRBARO — BERSERKER: FRENESI (botão próprio entra em
+  fúria frenética: ataque corpo a corpo com ação bônus em
+  cada turno seguinte; quando a fúria acaba, +1 nível de
+  EXAUSTÃO, automático), FÚRIA IRRACIONAL (nv 6: em fúria
+  não pode ser enfeitiçado/amedrontado; o que já estava
+  ativo fica SUSPENSO e volta quando a fúria acaba),
+  PRESENÇA INTIMIDANTE (nv 10: ação, SAB CD 8+prof+CAR ou
+  amedrontado) e RETALIAÇÃO (nv 14: reação ao sofrer dano
+  corpo a corpo de criatura adjacente — oferta na janela
+  depois do dano). TOTEM: Urso nv 3 resiste a TODO dano
+  exceto psíquico em fúria; Águia nv 3 dá desvantagem em
+  oportunidade contra ele e Disparada como ação bônus em
+  fúria; Lobo nv 3 dá vantagem corpo a corpo aos aliados
+  contra inimigos a 1,5 m dele; Aspecto do Urso nv 6 dá
+  vantagem em testes de FOR de empurrar/puxar/levantar/
+  quebrar; Sintonia do Urso nv 14 dá desvantagem a quem
+  ataca outro a 1,5 m dele; Sintonia do Lobo nv 14 arma
+  derrubar com ação bônus. (Águia nv 6/14 e Lobo nv 6 são
+  visão/rastreio/voo — seguem 📖, ver relatório.)
+- 🗡️ LADINO — LADRÃO: MÃOS RÁPIDAS expande a Ação Ardilosa
+  (botões de ação bônus: Prestidigitação rolando a perícia,
+  Ferramentas de Ladrão rolando DES e Usar Objeto). ASSASSINO:
+  ASSASSINAR automático — vantagem contra quem ainda NÃO
+  agiu no combate e acerto em alvo com a condição nova
+  😲 SURPRESO (o mestre marca) é CRÍTICO automático;
+  GOLPE MORTAL nv 17 dobra o dano se o surpreso falhar em
+  CON. TRAPACEIRO ARCANO: EMBOSCADA MÁGICA nv 9 — o total
+  do Esconder-se fica guardado no token e, se bate a
+  percepção passiva do alvo, ele resiste às suas magias
+  com DESVANTAGEM (atacar/conjurar revela).
+- 🔮 BRUXO — ARQUIFADA: PRESENÇA FEÉRICA (ação: quem está
+  a 3 m resiste SAB ou fica enfeitiçado/amedrontado —
+  escolha no clique), NÉVOA DE FUGA (reação ao dano:
+  invisível + mira de teleporte de 18 m), DEFESAS
+  SEDUTORAS (nv 10: imune a enfeitiçado) e DELÍRIO SOMBRIO
+  (nv 14: SAB ou preso no labirinto por 1 min). ÍNFERO:
+  Bênção do Ínfero conferida (PV temp. ao derrubar), SORTE
+  DO PRÓPRIO ÍNFERO (nv 6: +1d10 na última resistência
+  falha, botão na barra), RESISTÊNCIA ÍNFERA (nv 10:
+  escolhe 1 tipo de dano e resiste; troca no descanso) e
+  LANÇAR NO INFERNO (nv 14: arma no botão; o acerto some
+  com o alvo até o fim do próximo turno e ele volta
+  sofrendo 10d10 psíquico). GRANDE ANTIGO: PROTEÇÃO
+  ENTRÓPICA (nv 6: reação que rerrola o ataque que te
+  acertou com desvantagem; se errar, o dano some e seu
+  próximo ataque contra ele tem vantagem), ESCUDO MENTAL
+  (nv 10: resistência a psíquico e o dano psíquico volta
+  p/ quem causou) e CRIAR SERVO (nv 14: humanoide
+  incapacitado vira servo enfeitiçado). LÂMINA MALDITA
+  (Hexblade): MALDIÇÃO completa — botão marca o alvo
+  (ação bônus, 1 min): +proficiência no dano contra ele,
+  crítico no 19-20, ao cair você recupera CAR + nível PV;
+  ARMADURA DE MALDIÇÕES nv 10 (o amaldiçoado tem 50% de
+  errar você, d6) e MESTRE DAS MALDIÇÕES nv 14 (a maldição
+  passa sozinha p/ outra criatura a 9 m do caído).
+- Nova condição 😲 SURPRESO na grade de condições (some
+  sozinha no fim do 1º turno de quem estava surpreso).
+- O que ficou 📖 (com motivo no relatório da etapa):
+  rituais do Totem e Buscador Espiritual, visão da Águia,
+  rastreio do Lobo, voo da Águia nv 14 (altitude manual do
+  token cobre), Escalador e Usar Item Mágico do Ladrão,
+  Reflexos de Ladrão, Disfarce/Infiltrador/Impostor do
+  Assassino, Mão Mágica ladina e Trapaceiro Versátil,
+  telepatia do Grande Antigo, Espectro Amaldiçoado,
+  devolução do charme das Defesas Sedutoras e a restrição
+  de escolas do Cavaleiro Arcano/Trapaceiro na ESCOLHA de
+  magias (o motor de escolha não separa a origem).
+
+
+ETAPA 3 (28/12/2026) — AGARRAR/EMPURRAR, DUAS ARMAS e
+ATAQUE FORA DO TURNO SÓ COM GATILHO
+(build 2026.12.28-etapa3 · cache vtt-balthazar-v29-20261228-etapa3)
+- 🤼 AGARRAR e 🫸 EMPURRAR/🦵 DERRUBAR (PHB 2014): botões
+  novos na seção "Manobras de combate" da barra de ações do
+  token, com mira por clique igual à dos ataques. SUBSTITUEM
+  UM ataque da ação Atacar (quem tem Ataque Extra troca só
+  um; o motor conta attacksUsed igual aos ataques). Teste
+  DISPUTADO: Atletismo de quem faz × Atletismo ou Acrobacia
+  do alvo — NPC/monstro defende com a MELHOR das duas
+  (anotado no log); alvo de OUTRO jogador recebe a PERGUNTA
+  no chat (botões 💪 Atletismo / 🤸 Acrobacia, igual ao
+  Castigo Divino) e o dono escolhe; o mestre revalida a
+  oferta e o dono antes de rolar. Empate = nada muda.
+- AGARRAR de verdade: alvo no máximo UM tamanho maior e
+  adjacente (borda a borda, com alcance de armas de haste).
+  Sucesso aplica a condição AGARRADO como efeito
+  (deslocamento 0) guardando quem agarra: termina se quem
+  agarra ficar INCAPACITADO, se o alvo sair do alcance
+  (inclusive sendo empurrado/movido), se escapar ou se
+  soltarem ele. ESCAPAR: botão "🔓 Soltar-se do agarrão"
+  gasta a AÇÃO de quem está agarrado, mesmo disputado (ele
+  escolhe a perícia). SOLTAR quem você agarra é ação livre
+  (botão ✋). Empurrar move o token 1,5 m p/ longe (parede
+  bloqueia, pelo movimento normal) ou aplica CAÍDO — a
+  escolha é ANTES de rolar (botões separados 🫸/🦵).
+- 🗡️🗡️ LUTA COM DUAS ARMAS: com duas armas corpo a corpo
+  de uma mão LEVES (1ª = principal, 2ª = secundária da
+  ficha), aparece o botão da 2ª arma na barra de ações:
+  ataca gastando a AÇÃO BÔNUS e o dano NÃO soma o
+  modificador de atributo — salvo o estilo COMBATE COM
+  DUAS ARMAS, que soma (e o log mostra a conta). O talento
+  AMBIDEXTRO (Dual Wielder) libera armas NÃO-leves no par
+  e dá +1 de CA enquanto o par vale (entra na CA derivada
+  da ficha). Modificador NEGATIVO continua no dano, como
+  manda a regra. O VTT não tem estado de "arma empunhada":
+  principal = primeira arma leve elegível da ficha,
+  secundária = segunda (documentado no relatório).
+- ⚔️ ATAQUE FORA DO TURNO agora exige GATILHO: (a) ataque
+  de oportunidade (janela de reação de sempre), (b) AÇÃO
+  PREPARADA de ataque — botão "⏳ Preparar ataque" no turno
+  do personagem (gasta a ação e pede o gatilho por escrito;
+  atacar fora do turno dispara ela e consome a REAÇÃO), ou
+  (c) LIBERAÇÃO DO MESTRE — o mestre ataca fora do turno
+  livremente (sem gastar reação de ninguém) e a tentativa
+  recusada de jogador vira o botão ⚡ Forçar no chat p/ ele
+  liberar na hora. Jogador sem gatilho recebe a recusa
+  explicando os três caminhos. NÃO mudou: ataques no
+  próprio turno, magias de reação e as reações da Etapa 2
+  (Esquiva Sobrenatural, Defletir etc.).
+- Rede: kinds novos validados no mestre (grapple,
+  grappleDef, escape, releaseGrapple, offhand) e
+  pendingGrapple na lista do jogador (só a oferta dele,
+  sem segredos). Testes novos: test-etapa3-acoes.js
+  (59 asserções).
+
+ETAPA 2B (28/12/2026) — CORREÇÃO DO MARCO TALENTO/ASI
+- Bug: escolher TALENTO comum na subida de nível somava
+  +1 num atributo mesmo assim (e travava com "passaria
+  de 20" quem tinha 20 no atributo). Causa: um featAttr
+  antigo/forjado na escolha era aceito sem conferir se o
+  talento concede atributo.
+- Agora: TALENTO COMUM não altera atributo nenhum (a
+  prévia mostra os atributos iguais e não há aviso de
+  teto); AUMENTO DE ATRIBUTO segue +2 ou +1/+1 com teto
+  de 20; MEIO-TALENTO (dado featAbility {choices,amount}
+  na definição) é o único que soma +1, e só num atributo
+  das choices dele — o seletor de atributo só aparece
+  nesses casos, limitado às choices.
+- 23 meio-talentos identificados no catálogo (os 21 que
+  já tinham attrChoice + Durável +1 CON e Mestre em
+  Armadura Pesada +1 FOR, que o Livro do Jogador concede
+  e o catálogo tinha omitido — descrições atualizadas).
+- A validação do mestre (a mesma validateAsiChoice/
+  asiAttrBonus da subida) recusa talento comum com
+  featAttr: ninguém forja +1 via talento.
+- Teste novo test-talento-asi-etapa2b.js pelo caminho
+  real da subida; suíte inteira verde.
+
+ETAPA 2 (28/12/2026) — HABILIDADES DE CLASSE QUE FALTAVAM
+- PALADINO: Castigo Divino de verdade — ao acertar corpo a
+  corpo, o app PERGUNTA (botoes no chat, um por nivel de
+  espaco livre + Passar): escolher gasta o espaco e soma
+  2d8 + 1d8 por nivel acima do 1o (+1d8 contra morto-vivo/
+  demonio, dados dobrados no critico). Passar/expirar nao
+  gasta nada. Aura de Protecao AUTOMATICA: +CAR nas
+  resistencias dele e de aliados a 3 m (9 m no nv 18) em
+  todo o motor (magias, repeticao, concentracao e ficha).
+  Aura de Coragem: amedrontado nao entra em quem esta na
+  aura. Botao Sentido Divino (detecta de verdade na cena,
+  recurso proprio 1+CAR/longo), Toque Purificador (nv 14,
+  encerra 1 efeito de magia) e Destruicao Divina
+  Aprimorada (nv 11: +1d8 radiante por acerto).
+- LADINO: Esquiva Sobrenatural virou REACAO na janela de
+  reacoes (metade do dano do ataque); Evasao automatica
+  (DES: passou = 0, falhou = metade); Talento Confiavel
+  (nv 11: d20 1-9 vira 10 em pericia proficiente); Mente
+  Escorregadia (nv 15: proficiencia em SAB); Elusivo
+  (nv 18: ataque contra ele perde a vantagem).
+- MONGE: Golpe Atordoante ARMADO (botao): 1o acerto corpo
+  a corpo gasta 1 ki, CON ou Atordoado ate o fim do
+  proximo turno dele. Defletir Projeteis virou REACAO
+  (reduz 1d10+DES+nv; zerou = botao p/ devolver por 1 ki).
+  Evasao idem ladino. Mente Tranquila, Pureza Corporal
+  (imune a veneno), Queda Lenta (5xnv), Alma de Diamante
+  (nv 14: proficiencia em TODAS as resistencias + rerrolar
+  por 1 ki), Corpo Vazio (nv 18) e Eu Perfeito (nv 20).
+- BARBARO: Sentido de Perigo (vantagem em DES, com aviso
+  "efeito visivel" p/ o mestre conferir) e Furia
+  Implacavel (nv 11: ao zerar em furia, CON CD 10/+5
+  segura com 1 PV). Forca Indomavel (nv 18), Instinto
+  Selvagem (nv 7, iniciativa) e Campeao Primordial (nv 20:
+  FOR/CON +4 ate 24, com PV retroativo).
+- GUERREIRO: Indomavel funcional (botao rerrola a ULTIMA
+  resistencia falha; 1/2/3 usos nv 9/13/17) e Estilos de
+  Luta mecanicos: Defesa +1 CA com armadura, Arquearia
+  +2, Duelo +2, Armas Grandes rerrola 1-2. Protecao e
+  Duas Armas seguem 📖 (sem fluxo no app — Duas Armas e
+  da Etapa 3).
+- BARDO: Pau para Toda Obra (metade da proficiencia em
+  teste sem proficiencia, direto no bonus), Cancao de
+  Descanso (dado extra 1x por descanso ao gastar dado de
+  vida) e Contra-encantamento (botao: vantagem do grupo
+  contra amedrontado/enfeitiçado).
+- PATRULHEIRO: ganhou botoes — Inimigo Favorito/Terreno
+  (consulta honesta: bonus de exploracao 📖), Sentido
+  Primitivo (anuncio gastando acao), Esconder-se a Vista
+  (+10 Furtividade de verdade) e Desaparecer (Esconder
+  como acao bonus).
+- DEMAIS: Clerigo Intervencao Divina (d100 <= nivel;
+  sucesso trava 7 dias); Bruxo Mestre Mistico (nv 20
+  repoe os pactos); Feiticeiro Restauracao Feiticeira
+  (nv 20: +4 pontos no descanso curto); Druida
+  Arquidruida (nv 20: Forma Selvagem ilimitada).
+
+ETAPA 1B (28/12/2026) — CORRECAO DA ETAPA 1 (reprovada na revisao)
+- Golpes do paladino/patrulheiro e Marca da Punicao: o dano
+  extra agora vale SO no proximo acerto e e CONSUMIDO depois
+  dele (antes somava em todos os acertos). Nova flag
+  extraDmgOnce nas regras das 7 magias; o efeito continua
+  ativo (concentracao/condicao/dano recorrente seguem), so o
+  dano extra nao se repete. Ataque que ERRA nao consome.
+- Favor Divino NAO mudou: continua somando +1d4 radiante em
+  TODOS os acertos enquanto durar.
+- Tempos de conjuracao corrigidos: Semiplano 1 hora -> 1 acao;
+  Cordao de Flechas 1 minuto -> 1 acao; Vinculo Telepatico de
+  Rary 1 hora -> 1 acao; Santuario Particular de
+  Mordenkainen 1 minuto -> 10 minutos.
+
+ANIM17 (28/12/2026) — TEMA PERGAMINHO NO APP INTEIRO
+- TODA a interface agora usa a MESMA paleta da ficha:
+  paineis em pergaminho #e9e4d8, cartoes #f4efe3, texto
+  escuro #1f1b16, detalhes em vinho #7a2e1f. Barra de
+  ferramentas, painel do chat/dados, topo, cartoes,
+  janelas flutuantes, barra de acoes, HUD, menu Mesa,
+  modais e login — tudo pergaminho. So a area do mapa
+  continua escura, num marrom quente (#241f18) que
+  combina com o pergaminho.
+- Correcao: a ficha do monstro mostrava um QUADRADO da
+  cor do monstro no lugar do retrato (ex.: Vespa Gigante
+  verde). A ficha agora usa a mesma arte do token
+  (foto da especie do mestre > retrato padrao).
+- Lote final de retratos: urso negro, urso marrom,
+  pudim negro, wight, tiranossauro, velociraptor,
+  lemure, boca gibberante, arvore/arbusto despertados,
+  mastim, corvo + 15 papeis de NPC (acolito, arquimago,
+  bardo, berserker, cavaleiro, druida, espiao, gladiador,
+  mago, marinheiro, nobre, pirata, plebeu, sacerdote,
+  veterano) em tokens/npcs/. Compendio: 200+ especies
+  com retrato ligado.
+
+
+ANIM16 (28/12/2026) — TEMA VINHO + MARATONA DE RETRATOS
+- Tema vinho (anim15): o roxo de destaque virou vinho
+  #7a2e1f em todo o app (ficha, botoes, janelas, grade).
+- Retratos: 302 pinturas em tokens/monstros/ ligadas por
+  especie no TOKEN_ART — 181 das 208 especies do compendio
+  ja nascem com retrato (dragões de todas as idades usam o
+  retrato do jovem da cor; chefes e variantes incluidos).
+  Sem retrato ainda: papeis genericos (plebeu, nobre,
+  veterano...) e poucos monstros (pudim negro, wight,
+  tiranossauro, ursos) — entram num lote futuro. A foto
+  definida pelo mestre no Compendio continua valendo mais.
+
+
+ETAPAS 4 A 7 (sincronizacao, interface, recursos, organizacao)
+- SINCRONIZACAO LEVE: online, o mestre nao reenvia
+  a mesa inteira a cada mudanca. A versao do jogador
+  vai em nos separados (syncV4: meta, cena,
+  tokens/<id>, fichas/<id>, chat/<id>, nevoa,
+  combate, usuarios, pendencias, midia) e so o que
+  mudou e escrito. Imagem/audio embutido vira
+  referencia e o conteudo vai UMA vez para o no
+  imagens. Segredos do mestre continuam fora de
+  todos os nos. Jogador em versao antiga recebe um
+  retrato unico com aviso para recarregar.
+- FILA OFFLINE: acao do jogador sem conexao fica
+  guardada no aparelho e e reenviada ao reconectar;
+  o mestre ignora duplicada pelo ID da acao.
+- MENU "Mesa" (topo): Usuarios, Exportar, Importar,
+  Reiniciar e Ajuda. REINICIAR pede digitar o nome
+  da mesa e confirmar; apaga cenas/fichas/chat da
+  mesa atual, mas PRESERVA usuarios/senhas,
+  multiplayer/convite e mundos guardados.
+- ACESSIBILIDADE: botoes com rotulo para leitor de
+  tela, foco visivel no teclado e contraste maior.
+  Jogador ve so o que usa (sem ferramentas do mestre).
+- DESFAZER: Ctrl+Z desfaz mover/apagar token,
+  parede, nevoa e desenho (pilha de 50; no online,
+  so o mestre).
+- CARTA (botao Carta, mestre): imagem/texto para
+  todos; jogador fecha na tela dele, mestre esconde
+  de todos.
+- TRILHA (botao Trilha, mestre): URL ou arquivo de
+  audio ate 12 MB, tocar/pausar/parar, volume e
+  loop sincronizados. Jogador aperta "Ativar som"
+  uma vez no navegador dele.
+- SELECIONAR VARIOS TOKENS: Shift+arrastar no fundo
+  desenha a caixa; Ctrl/Cmd+clique adiciona/remove.
+  Arrastar um selecionado (ou setas/WASD) move o
+  grupo respeitando parede, turno e deslocamento.
+- PWA: no link https, "Instalar app/Adicionar a
+  tela inicial" instala e abre offline depois da
+  primeira visita (manifest + service worker).
+  Abrindo o arquivo local (file://), funciona sem
+  instalar e sem service worker.
+- ORGANIZACAO: css/vtt.css e js/01..08 carregados
+  na ordem pelo index.html (scripts comuns). Nao
+  apague nem renomeie essas pastas ao publicar:
+  arraste a pasta inteira para o Netlify.
+
+SINCRONIZAÇÃO, MAPA, REAÇÕES E ANTECEDENTE (novidades)
+- SINCRONIZAÇÃO COM REVISÃO: online, cada publicação
+  do mestre tem um número de revisão (aparece no
+  indicador no topo, ex.: "rev …123456"). O aparelho
+  do jogador só aceita revisão mais nova — estado
+  velho ou repetido é ignorado, então a mesa não
+  anda para trás. O indicador mostra se está
+  conectado, atrasado ou esperando o mestre.
+- BOTÃO 🔄 (ao lado do indicador): se a tela parecer
+  atrasada, aperte. Jogador: pede o estado atual ao
+  mestre. Mestre: republica a mesa inteira para
+  todos. Não apaga nada, só força a atualização.
+- BANNER DE VERSÃO: se o seu aparelho estiver numa
+  versão antiga da mesa (cache do navegador/app
+  instalado), aparece um aviso no topo pedindo para
+  recarregar, com botão 🔄 Recarregar. Recarregue
+  para não ficar desatualizado em silêncio; seus
+  dados e login continuam.
+- MAPA ENQUADRADO: ao abrir/trocar de cena, o mapa
+  já nasce enquadrado inteiro na tela (com o
+  tamanho real da imagem, sem cortar nem repetir o
+  fundo). Depois você pode dar zoom e arrastar à
+  vontade; o botão ⛶ Enquadrar volta a mostrar o
+  mapa todo.
+- SELEÇÃO ÚNICA E GRUPO: clique simples num token
+  seleciona SÓ ele (volta para seleção única).
+  Para selecionar vários: Shift+arrastar no fundo
+  desenha a caixa, Ctrl/Cmd+clique adiciona/remove.
+  Com grupo selecionado, arrastar move todos
+  juntos; um clique simples desfaz o grupo.
+- REAÇÕES COM USAR/PASSAR: magia de reação NUNCA é
+  automática. Quando o gatilho acontece (Escudo
+  Arcano ao ser atingido, Repreensão Infernal ao
+  sofrer dano, Contramagia ao ver conjuração,
+  Absorver Elementos, Queda Suave), abre a janela
+  "↩️ Usar reação?" (e botões no chat) com contagem
+  regressiva. Usar gasta o espaço de magia + a
+  reação; Passar ou deixar o tempo acabar não gasta
+  nada e o jogo segue. Só o dono do personagem
+  decide (o mestre pode resolver por qualquer um).
+  Online, a oferta chega sincronizada e a decisão
+  volta para o mestre validar.
+- ANTECEDENTE NA CRIAÇÃO: no assistente de criação
+  guiada tem o passo "Antecedente" (opcional, dá
+  para pular e pôr depois na ficha). São os do
+  Livro do Jogador (Soldado, Sábio, Acólito,
+  Criminoso etc., com variantes): 2 perícias que
+  NÃO consomem as escolhas da classe/raça,
+  ferramentas e/ou idiomas à escolha, equipamento
+  inicial, moedas e a característica do antecedente
+  — tudo já entra na ficha. Se uma perícia duplicar
+  a da classe/raça, você escolhe outra no lugar,
+  pela regra. Na ficha, a seção 📜 Antecedente
+  permite trocar/remover recalculando os benefícios
+  sem apagar suas escolhas manuais. Online, quem
+  cria/troca é o jogador, mas o mestre recalcula e
+  valida os benefícios antes de valer.
+
+NO CELULAR (layout da etapa 3)
+Em tela estreita (em pe) ou baixa (deitado), o
+layout muda sozinho, para mestre e jogador:
+- O MAPA ocupa a tela toda, embaixo da barrinha
+  do topo (titulo, selo de salvamento e menu).
+  Arraste o token com o dedo para mover, arraste
+  o fundo para mover o mapa e faca PINCA com dois
+  dedos para dar zoom.
+- As FERRAMENTAS viram uma barrinha de icones a
+  esquerda, sobre o mapa (role para ver todas).
+  Jogador so ve as dele (mover, regua, ping e
+  zoom); nevoa/parede/etc. continuam so do mestre.
+- Os botoes do topo (cenas, Fundo, Multiplayer,
+  Pausar, Ver como jogador, Usuarios, Efeitos,
+  Modo simples, Ajuda, Exportar, Importar,
+  Reiniciar, Sair) ficam no MENU (botao de tres
+  risquinhos, canto superior direito). Tocar num
+  item fecha o menu.
+- O SELO DE SALVAMENTO vira so o icone do
+  disquete ao lado do menu (verde = salvou).
+  Se aparecer "Nao salvou" em vermelho, exporte
+  um backup pelo menu.
+- Chat/dados, Combate, Personagens e Compendio
+  (e, so para o mestre, Diario e Cena) ficam na
+  GAVETA DE BAIXO: toque em "Painel" (canto
+  inferior direito) para abrir e em "Fechar" ou
+  na alcinha no topo da gaveta para fechar.
+- A BARRA DE MACROS continua embaixo do mapa,
+  rolando de lado; a BARRA DE ACOES e o menu do
+  token (PV, condicoes) cabem na tela e rolam
+  por dentro; a FICHA em janela ocupa a tela
+  quase toda.
+- Login e janelas nao cortam na lateral nem tem
+  rolagem horizontal, inclusive a mensagem de
+  "aguardando o mestre" do login do jogador.
+- Botoes e campos tem area de toque de pelo
+  menos 44 px. Funciona em 360x740 e 390x844,
+  em pe e deitado. No computador, nada muda.
+
+LOGIN E USUÁRIOS (igual ao Foundry)
+A tela inicial tem duas entradas:
+- "👑 Entrar como Mestre": pede a SENHA DO MESTRE.
+  No primeiro acesso (ainda sem senha), pede para
+  CRIAR a senha, com confirmação; depois, toda
+  entrada como mestre pede essa senha.
+- "🧙 Entrar como jogador": pelo link de convite,
+  escolhe o nome dele e digita a senha dele.
+  Jogador não vê nem usa a entrada do mestre para
+  virar mestre (o usuário Mestre nem aparece na
+  lista de jogadores).
+
+Usuários que já vêm criados:
+- "Mestre" — acesso total, com a senha criada no
+  primeiro acesso.
+- "Jogador 1" e "Jogador 2" — vinculados aos
+  personagens de mesmo nome.
+
+Primeira vez do mestre:
+1. Na tela inicial, "👑 Entrar como Mestre" e crie
+   a senha do mestre (digite duas vezes).
+2. Clique em "👥 Usuários" no topo e crie um
+   usuário para cada amigo:
+   nome de login, senha (opcional, mas recomendada) e
+   o personagem vinculado — pode escolher um
+   personagem existente ou "Criar novo personagem
+   junto". Também dá para renomear o login, trocar a
+   senha, remover a senha, trocar o personagem
+   vinculado e excluir usuário (o personagem fica).
+
+Como cada jogador entra:
+1. Abre o link de convite (dentro da validade).
+2. Clica em "🧙 Entrar como jogador", escolhe o
+   nome dele no campo "Usuário".
+3. Digita a senha que o mestre passou e entra. Online,
+   quem confere a senha é o COMPUTADOR DO MESTRE (o
+   hash da senha nunca vai para a rede): o mestre
+   precisa estar online, com a mesa aberta e
+   conectado, senão a tela avisa que ele não
+   respondeu. Pronto: já cai no personagem
+   vinculado — move só o próprio token, edita e rola
+   só a própria ficha (tudo exceto nível e classe,
+   que são do mestre), rola dados e usa o chat. Não vê tokens ocultos, o
+   diário do mestre nem edita cena/névoa/outros.
+Senha errada mostra erro e não entra. O botão
+"🚪 Sair" volta ao login; a sessão fica lembrada no
+aparelho até sair. Se o mestre excluir um usuário,
+a sessão dele cai na próxima atualização.
+
+Trocar a senha do mestre: 👥 Usuários > cartão do
+Mestre > digite a senha ATUAL e a nova > "Trocar
+senha do mestre". A senha do mestre não pode ser
+removida. Para jogador: cartão dele > nova senha >
+"Salvar senha"; "Remover senha" faz entrar sem
+senha. Esqueceu a senha do mestre? Como a mesa
+fica salva no navegador do mestre, o caminho é
+restaurar um backup anterior (Importar) ou reiniciar
+a mesa — por isso guarde o backup e a senha.
+
+AVISO DE SEGURANÇA (honesto)
+A senha é proteção leve de mesa entre amigos, igual
+ao espírito do Foundry: ela é guardada só como hash
+(SHA-256) NO APARELHO DO MESTRE e NÃO viaja na
+sincronização — nem a do mestre, nem a dos
+jogadores. No login online, o jogador manda só uma
+"prova" da senha digitada (PBKDF2 amarrado àquela
+tentativa) e o cliente do mestre responde sim/não;
+prova capturada não serve para outra tentativa nem
+revela a senha, mas quem já está na sala e capturar
+a prova pode testar senhas fracas fora da mesa (o
+PBKDF2 deixa isso lento, e o mestre limita a 5
+tentativas erradas por usuário a cada 10 minutos).
+Quem tem o link de convite vê os nomes dos usuários.
+Não reutilize senha importante (banco, e-mail etc.)
+aqui, não publique o link em lugar público e, se
+vazar, troque as senhas e o código da sala. O backup
+JSON exportado contém os hashes — guarde-o com o
+mesmo cuidado. Entrar como Mestre só funciona no
+aparelho do mestre (ou restaurando um backup): no
+aparelho do jogador não há hash nenhum para conferir
+nem para "criar" senha de mestre.
+
+COMO O MESTRE CRIA OS PERSONAGENS
+1. Entre com o usuário Mestre.
+2. Aba "Personagens" > "Criar personagem de jogador":
+   abre o ASSISTENTE — escolha o sistema (D&D 5e), a
+   CLASSE (Guerreiro, Bárbaro, Paladino, Patrulheiro,
+   Ladino, Monge, Mago, Feiticeiro, Bruxo, Clérigo,
+   Druida ou Bardo), o nível (padrão 5) e o nome. A
+   ficha já nasce montada: PV pela média do dado de
+   vida, CA da armadura inicial, atributos,
+   resistências e perícias da classe, ataques básicos,
+   Ataque Extra no nível 5 para classes marciais,
+   espaços de magia corretos (incl. pactos do Bruxo,
+   que voltam no descanso curto), atributo de
+   conjuração, recursos (Fúria, Ki etc.) e magias
+   iniciais do compêndio. É ponto de partida: tudo
+   continua editável depois. Também dá para "Criar
+   em branco". (Criar junto ao usuário, em 👥
+   Usuários, continua gerando ficha em branco.)
+3. A ficha abre em JANELA FLUTUANTE sobre o mapa
+   (estilo Foundry). Ajuste nome, raça/origem,
+   atributos, PV/CA, cor do token e objetivo direto
+   nela (detalhes abaixo).
+4. Clique no alvo (🎯) da ficha para colocar o token
+   do personagem na cena atual. Arraste para posicionar.
+5. Vincule o personagem ao usuário do amigo em
+   👥 Usuários. NPCs ficam só com o mestre.
+
+PRIMEIRA SESSÃO SUGERIDA (passo a passo)
+1. Abra o index.html (ou publique no Netlify arrastando
+   a pasta) e entre como "Mestre" (ainda sem senha).
+2. 👥 Usuários: defina a SENHA DO MESTRE. Crie um
+   usuário para cada amigo (nome de login + senha) e
+   vincule ao personagem dele (ou crie o personagem
+   junto). Passe nome + senha para cada um.
+3. Aba Personagens: ajuste as fichas dos jogadores
+   (nome, classe, nível, atributos, perícias,
+   ataques/magias — o Compêndio 📚 ajuda) e confira
+   os tokens nas cenas com o botão 🎯 da ficha.
+4. Prepare a Caverna do Eco: abra a cena, desenhe as
+   PAREDES das salas/corredores (ferramenta 🧱 Parede,
+   clique nos pontos, Enter encerra), coloque 🚪
+   Portas nos vãos e 🪟 Janela/👻 Invisível onde fizer
+   sentido. Na aba 🗺️ Cena ligue "Visão dinâmica" e,
+   para clima de caverna, escuridão "Escuro" (aí só
+   vê quem tem tocha/luz ou visão no escuro — defina
+   no editor do token, preset "Tocha 6m+6m").
+5. Névoa manual (opcional, por cima da visão): clique
+   em "Cobrir tudo" e revele com o pincel/caixa só a
+   entrada onde o grupo começa.
+6. TESTE COMO JOGADOR antes de chamar os amigos:
+   botão "👁️ Ver como jogador" (topo) mostra a visão
+   dinâmica/nevoa de verdade; tente mover o token,
+   abrir uma porta adjacente e veja se o escuro e a
+   tocha estão do jeito que você quer. "Voltar" sai.
+7. (Online) Configure 🌐 Multiplayer (Firebase, passo
+   a passo abaixo), copie o link de convite e mande
+   com login/senha de cada um. Sem online, jogue na
+   mesma tela/aparelho trocando de usuário no login.
+8. No fim, Exportar (topo) e guarde o backup JSON.
+
+CENAS, BACKUP E HUD
+Cenas: as abas no topo trocam de cena (só o mestre;
+o jogador só vê a cena ativa). Na aba 🗺️ Cena o
+mestre renomeia a cena, troca o fundo por upload de
+imagem, ajusta grade/snap/metros por quadrado,
+visões/luz/portas, cria cena nova e exclui cena.
+Cada cena guarda tokens, névoa, paredes/portas,
+desenhos e configurações próprias.
+SALVAMENTO (IndexedDB): a mesa salva sozinha no
+IndexedDB deste navegador. O estado fica num registro
+e cada imagem (mapa de fundo, retrato de token/ficha)
+fica separada, referenciada por ID — sem o limite
+apertado do localStorage, então mapa grande não some
+mais ao recarregar nem trava o resto do salvamento.
+Mesa antiga guardada no localStorage (chave
+vtt-chaves-v1) é migrada automaticamente na primeira
+abertura; a cópia antiga fica como reserva
+(vtt-chaves-v1-legado) e só volta se o IndexedDB
+estiver vazio. O selo no topo mostra "Salvando..." e
+"Salvo" com a hora; se o salvamento falhar, o selo
+fica vermelho ("NÃO SALVOU") com aviso na tela —
+exporte um backup na hora. Mapa enviado em "Fundo"
+(topo) é reduzido para no máximo 4096 px no lado
+maior, convertido para WebP quando o navegador
+consegue (senão JPEG), e a grade da cena é ajustada
+na mesma proporção da redução. GIF animado e SVG
+entram como estão. Sem IndexedDB no navegador, a
+mesa volta a salvar no localStorage, com aviso.
+Backup: Exportar (topo, mestre) baixa JSON completo
+COM AS IMAGENS DENTRO (cenas, fichas, chat, diário,
+usuários com hash de senha — só no backup, nunca
+na rede); Importar restaura —
+inclusive backup bem antigo (antes do login
+novo/paredes/ficha completa/magias), migrado sem
+perder personagens, tokens, cenas e chat: campos
+novos entram com padrão, os usuários são recriados
+a partir dos personagens de jogador e as imagens do
+backup voltam para o IndexedDB. Arquivo inválido
+não altera a mesa atual.
+HUD/editor: clicar no token abre o editor (PV, PV
+temporário, dano/cura, CA, luz/tocha, visão no
+escuro); clique direito abre o menu rápido
+(condições, alvo 🎯, iniciativa, ocultar, testes de
+morte). Embaixo do mapa fica a barra de macros do personagem
+(ver BARRA DE MACROS no fim); no canto, quem está logado.
+
+FICHA D&D 5e, PERÍCIAS E ROLAGENS
+Aba "Personagens": cada ficha tem cabeçalho (classe/
+nível, PV com temporário, CA, iniciativa, percepção
+passiva) e expande com "Ficha completa". NPCs vêm
+resumidos, mas expandem com os mesmos campos.
+- JANELA FLUTUANTE: duplo clique no token, botão
+  "🧙 Abrir ficha" da barra de ações ou botão
+  "🪟 Janela" na lista abrem a ficha em janela sobre
+  o mapa, igual ao Foundry: arraste pela barra de
+  título, redimensione pelo canto inferior direito,
+  minimize com "—" (não perde nada) e feche no "✕".
+  Dá para abrir VÁRIAS fichas ao mesmo tempo;
+  reabrir a mesma só traz para a frente. No celular
+  a janela ocupa quase a tela toda. O painel lateral
+  continua funcionando do mesmo jeito, e editar na
+  janela salva/sincroniza igual (jogador só a
+  própria ficha, nível/classe só o mestre). Posição
+  e tamanho valem só para a sessão.
+- Atributos FOR/DES/CON/INT/SAB/CAR com modificador
+  calculado. Clique no modificador = teste de
+  atributo no chat. Embaixo, a RESISTÊNCIA de cada
+  atributo: caixinha marca proficiência e o botão
+  ao lado rola d20 + mod (+ proficiência se marcada).
+- 18 PERÍCIAS em português (Acrobacia, Adestrar
+  Animais, Arcanismo, Atletismo, Atuação, Enganação,
+  Furtividade, História, Intimidação, Intuição,
+  Investigação, Medicina, Natureza, Percepção,
+  Persuasão, Prestidigitação, Religião,
+  Sobrevivência). O botão ○/●/★ alterna: sem
+  proficiência -> proficiente -> ESPECIALIZAÇÃO
+  (proficiência x2). Clique no nome da perícia para
+  rolar d20 + bônus no chat, com o nome do
+  personagem; 20 natural e 1 natural têm destaque.
+- VANTAGEM/DESVANTAGEM: seletor Normal/Vantagem/
+  Desvantagem na ficha, ou Shift+clique (vantagem) /
+  Alt+clique (desvantagem) em qualquer rolagem da
+  ficha e da iniciativa.
+- BÔNUS DE PROFICIÊNCIA automático pelo nível
+  (nv 1-4: +2, 5-8: +3, 9-12: +4, 13-16: +5,
+  17-20: +6). O campo "ajuste manual" sobrescreve
+  se preenchido; vazio volta ao automático.
+- INICIATIVA = mod. DES + campo "outros". O botão
+  de iniciativa na ficha rola no chat e já coloca/
+  atualiza o personagem no rastreador de combate.
+  No rastreador, o dado de cada combatente rola só
+  ele, e "Rolar iniciativas" usa o total da ficha
+  de quem tem personagem vinculado.
+- PV TEMPORÁRIO absorve o dano primeiro (vale na
+  ficha, no editor do token e no menu do clique
+  direito; a barra do token mostra o trecho azul).
+  DADOS DE VIDA: tipo (d6/d8/d10/d12), restantes e
+  total = nível; "Gastar" rola o dado + mod. CON e
+  cura. INSPIRAÇÃO: marque quando tiver e clique em
+  "Gastar inspiração" para vantagem na próxima
+  rolagem da ficha. PERCEPÇÃO PASSIVA = 10 + bônus
+  de Percepção, calculada sozinha.
+- Também na ficha: deslocamento em metros, CA,
+  raça/origem, objetivo, visão no escuro (metros,
+  integrada à visão dinâmica) e moedas po/pp/pc.
+- QUEM EDITA/ROLA: o jogador edita e rola SÓ a
+  própria ficha, tudo exceto NÍVEL e CLASSE (do
+  mestre). O mestre edita todas, inclusive NPCs.
+  Online, as edições e rolagens do jogador são
+  validadas pelo mestre (bônus recalculado na ficha
+  dele; patch fora da própria ficha é ignorado).
+- ROLAGEM SECRETA (só mestre): caixa "Rolagem
+  secreta" nas abas Chat/Dados e Personagens.
+  Ligada, suas rolagens de dados, macros e ficha
+  aparecem só para você e NÃO são enviadas aos
+  jogadores no multiplayer.
+- Fichas de versões anteriores são migradas sem
+  perder dados: os campos novos entram com padrão
+  (perícias sem proficiência, PV temporário 0,
+  deslocamento 9 m, dados de vida cheios etc.).
+
+CONTROLES (mouse e toque)
+- Mover personagem: ferramenta "Mover" (esquerda) e
+  ARRASTE o token. No celular, arraste com o dedo.
+- Clicar/tocar no token: abre o editor (PV, dano, cura).
+- Mover o mapa: arrastar o fundo, Espaço+arrastar ou
+  botão do meio do mouse.
+- Zoom: roda do mouse, botões Aproximar/Afastar ou
+  PINÇA com dois dedos. "Enquadrar" mostra tudo.
+- Régua mede distância; ferramentas de Névoa e
+  Desenhar são do mestre; Ping é de todos (cada botão
+  da esquerda tem nome e dica ao passar o mouse).
+  Botão "Ajuda" no topo explica tudo.
+- Setas do teclado: movem o token selecionado.
+  Clique direito no token: menu rápido (PV, condições,
+  ocultar). Alt+clique: ping.
+- Delete: remove o token selecionado (só o mestre).
+- Dados d4-d100 com vantagem/desvantagem; combate com
+  iniciativa (pela ficha) e anel dourado no turno.
+  Perícias/resistências rolam clicando na ficha.
+- Tudo salva sozinho no navegador (IndexedDB, com
+  selo "Salvo" no topo; ver SALVAMENTO acima).
+  Exportar/Importar no topo = backup em JSON com
+  as imagens dentro.
+
+NÉVOA DE GUERRA, VIDA NA TELA E EXTRAS (estilo Foundry)
+Névoa (só o mestre, ferramentas da esquerda):
+1. Clique em "Cobrir tudo": o mapa inteiro cobre e a
+   ferramenta "Revelar área" já fica ativa.
+2. Arraste o pincel para revelar só onde os jogadores
+   já foram. Ajuste o tamanho em "Pincel névoa".
+   "Cobrir área" pinta névoa de volta.
+3. "Revelar caixa"/"Cobrir caixa": arraste um
+   retângulo para abrir/fechar uma sala de uma vez.
+   "Revelar tudo" limpa a névoa da cena.
+Para o mestre a névoa é translúcida (vê o mapa
+embaixo); para o jogador é preta sólida e tokens em
+área coberta não aparecem. A névoa é por cena e vai
+junto na sincronização online. É névoa MANUAL e
+continua como camada separada, por cima da visão
+dinâmica descrita abaixo — quem revela é o mestre.
+
+Mover tokens: ferramenta "Mover" (já vem selecionada)
+e arraste o token (mouse ou dedo). Com o token
+selecionado, as SETAS do teclado movem 1 quadrado.
+Duplo clique no token abre a ficha dele em janela
+flutuante sobre o mapa (arrastável/redimensionável).
+
+Vida (PV) na tela: a barra de PV fica sobre cada
+token (verde > amarelo > vermelho); selecionando ou
+passando o mouse aparece "PV atual/máx". PV zerado
+marca o token como caído/morto (caveira + X). Na aba
+"Cena" o mestre pode ocultar barras de PV e nomes
+para os jogadores.
+
+Menu rápido do token (CLIQUE DIREITO no token):
+editar PV/CA, dano e cura rápidos, condições
+(envenenado, caído, atordoado, invisível,
+concentrando, morto — viram selinhos no token),
+marcar como alvo, enviar para a iniciativa e, para o
+mestre, ocultar/mostrar, duplicar e excluir. Jogador
+só abre o menu do próprio token (sem ocultar/excluir).
+
+Esconder coisas: token oculto (menu > Ocultar) fica
+translúcido para o mestre e invisível para jogadores,
+inclusive na iniciativa. Jogador só vê a cena ativa.
+Botão "Ver como jogador" no topo mostra ao mestre
+exatamente o que os amigos veem; "Voltar" retorna.
+
+Extras: PING (ferramenta Ping ou Alt+clique) marca um
+círculo pulsante que todos veem online; PAUSAR (topo)
+mostra "Jogo pausado" e trava o movimento dos
+jogadores; barra de MACROS embaixo do mapa estilo
+Foundry, com as habilidades da ficha escolhidas por
+você (ver BARRA DE MACROS no fim); no canto do mapa,
+a lista de quem está logado.
+
+MULTIPLAYER (opcional, grátis com Firebase)
+Sem configurar nada, a mesa funciona 100% local.
+Para jogar online, o MESTRE faz uma vez:
+1. Acesse console.firebase.google.com e crie um
+   projeto (pode ser o mesmo dos seus outros apps).
+2. No projeto: "Criação" > "Realtime Database" >
+   "Criar banco de dados" > escolha um local >
+   "Iniciar no modo bloqueado" > Ativar.
+   NÃO use o "modo de teste": nele, qualquer pessoa
+   com o endereço do banco lê e escreve TUDO por
+   até 30 dias. O modo bloqueado nega tudo até você
+   colar as regras do passo 4 — é assim mesmo, a
+   mesa só conecta depois das regras publicadas.
+3. LIGUE O LOGIN ANÔNIMO (obrigatório): no menu do
+   console, "Authentication" > "Começar" > na lista
+   de métodos, "Anônimo" > ative a chave > "Salvar".
+   É esse login que a mesa usa para entrar no banco;
+   sem ele, o multiplayer mostra o erro e a mesa
+   segue local.
+4. COLE AS REGRAS ENDURECIDAS DO BANCO: "Realtime
+   Database" > aba "Regras" > apague o que estiver
+   lá, cole o texto abaixo, TESTE NO SIMULADOR DE
+   REGRAS (botão "Simulador de regras"/Playground
+   na mesma aba: simule leitura/escrita em
+   salas/qualquer-sala/estado com um usuário
+   AUTENTICADO — tem que permitir; e sem
+   autenticação — tem que negar) e só então clique
+   em "Publicar":
+
+{
+  "rules": {
+    "salas": {
+      "$sala": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "estado": {
+          ".validate": "newData.isString()"
+        },
+        "syncV4": {
+          "meta": {
+            ".validate": "newData.isString()"
+          },
+          "cena": {
+            ".validate": "newData.isString()"
+          },
+          "nevoa": {
+            ".validate": "newData.isString()"
+          },
+          "combate": {
+            ".validate": "newData.isString()"
+          },
+          "usuarios": {
+            ".validate": "newData.isString()"
+          },
+          "pendencias": {
+            ".validate": "newData.isString()"
+          },
+          "midia": {
+            ".validate": "newData.isString()"
+          },
+          "tokens": {
+            "$token": {
+              ".validate": "newData.isString()"
+            }
+          },
+          "fichas": {
+            "$ficha": {
+              ".validate": "newData.isString()"
+            }
+          },
+          "chat": {
+            "$msg": {
+              ".validate": "newData.isString()"
+            }
+          }
+        },
+        "syncPedidos": {
+          "$pedido": {
+            ".validate": "newData.hasChildren(['ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "presenca": {
+          "$cliente": {
+            ".validate": "newData.hasChildren(['nome','papel','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "pings": {
+          "$ping": {
+            ".validate": "newData.hasChildren(['x','y','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "efeitos": {
+          "$efeito": {
+            ".validate": "newData.hasChildren(['ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "acoes": {
+          "$acao": {
+            ".validate": "newData.hasChildren(['type','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "loginTentativas": {
+          "$tentativa": {
+            ".validate": "newData.hasChildren(['userId','ts'])",
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "loginRespostas": {
+          "$resposta": {
+            ".validate": "newData.hasChildren(['ok','ts'])",
+            "ok": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "imagens": {
+          "$imagem": {
+            ".validate": "newData.isString()"
+          }
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}
+
+   (Esse mesmo texto está no arquivo
+   database.rules.json, na raiz desta pasta, e na
+   mesa, em 🌐 Multiplayer, aparece pronto com o
+   botão "Copiar regras" — os três são idênticos.)
+   Assim, só quem entrou pelo login anônimo lê e
+   escreve, e só dentro de uma sala; cada nó
+   conhecido ainda tem validação de formato (o
+   estado e os nós do syncV4 são texto JSON;
+   pedidos/presença/pings/ações/login exigem os
+   campos mínimos com ts numérico) e o resto do
+   banco fica fechado.
+   ATENÇÃO: as regras só protegem DEPOIS de
+   coladas e publicadas no console — este arquivo
+   e o botão da mesa só entregam o texto. Se o seu
+   banco foi criado em "modo de teste" ou está com
+   as regras antigas (só auth != null, sem as
+   validações), repita este passo com o texto
+   novo. Limite honesto: o Realtime Database não
+   sabe quem é "o mestre" — as validações barram
+   escrita fora do formato do app, mas quem tiver
+   o código da sala continua alcançando os nós
+   dela (ver "Limite honesto" no fim desta seção).
+5. Engrenagem > "Configurações do projeto" > role até
+   "Seus aplicativos" > ícone </> (Web) > registre um
+   app (apelido qualquer) e copie a configuração
+   (apiKey, authDomain, databaseURL, projectId, appId).
+   Se o databaseURL não aparecer, copie o endereço
+   mostrado no topo da tela do Realtime Database.
+6. Na mesa (logado como Mestre): botão "Multiplayer"
+   no topo > cole a configuração > clique em
+   "🎲 Gerar código novo" (código de sala longo e
+   aleatório — ele é o SEGREDO da sala, não
+   publique nem mande para ninguém além dos
+   jogadores pelo link) > "Conectar". Código curto
+   ou antigo (ex.: chaves-2026) não é mais aceito:
+   ao conectar, a mesa gera um forte sozinha.
+   Gerar código novo faz os LINKS ANTIGOS pararem
+   de funcionar; a mesa, os mundos e as fichas são
+   preservados e republicados na sala nova.
+7. Escolha a VALIDADE do convite (1 hora, 6 horas,
+   24 horas ou 7 dias; padrão 24h) e clique em
+   "Gerar novo link de convite". Mande para os
+   jogadores, junto com o nome de login e a senha
+   de cada um (criados em 👥 Usuários). Eles abrem o
+   link, entram como jogador, escolhem o nome
+   deles, digitam a senha e entram já no personagem
+   deles. Não criam conta e não configuram nada.
+   O LINK EXPIRA: abrindo link vencido ou antigo,
+   o jogador vê "convite expirado — peça um novo
+   link ao mestre" e não entra. Gerar um link novo
+   INVALIDA o anterior (quem estiver com o antigo
+   é recusado, inclusive nas ações que o mestre
+   valida). No painel Multiplayer aparece até
+   quando o link atual vale.
+   LIMITE HONESTO DA REVOGAÇÃO: gerar convite novo
+   revoga o link antigo para ENTRAR na tela de
+   login, LOGAR, AGIR e PEDIR SINCRONIZAÇÃO — e o
+   jogador com o link antigo vê o aviso "convite
+   revogado — peça o link atual". Mas quem já está
+   DENTRO da sala (abriu a mesa com o código dela)
+   não é expulso à força pelo convite: para cortar
+   esse acesso de vez, gere um CÓDIGO DE SALA NOVO
+   (passo 6) — aí sim os links antigos morrem e a
+   mesa é republicada na sala nova.
+Limite honesto: login anônimo qualquer um faz — a
+tranca de verdade é o código de sala longo e
+aleatório somado às regras novas e ao convite que
+expira. Quem tiver a configuração do Firebase E o
+código da sala ainda alcança a sala; por isso não
+publique o link de convite nem o código em lugar
+público. Se vazar, gere código novo, convite novo
+e troque as senhas dos usuários.
+O mestre é a fonte da verdade e precisa estar com a
+mesa aberta (inclusive para validar o login dos
+jogadores). O que vai para a rede é só a VERSÃO DO
+JOGADOR da mesa: a cena ATIVA (mapa, névoa, paredes
+visíveis, tokens visíveis), o combate de quem está
+visível, o chat público, as fichas dos personagens
+de jogador e os usuários só com nome/papel/personagem
+e "tem senha sim/não". NÃO vão para a rede: tokens
+ocultos, cenas inativas (nem as imagens delas),
+ficha/PV exato/CA/atributos/notas de NPC e monstro
+(o jogador vê só nome, imagem, posição, condições
+visíveis e a faixa de PV: inteiro/leve/ferido/grave/
+caído), paredes invisíveis, diário, mundos, missões,
+segredos, rolagens secretas e hash de senha de
+ninguém. Inspecionar os dados no navegador do
+jogador não mostra nada oculto. Os jogadores enviam
+movimento do próprio token, edições e rolagens da
+própria ficha, dados e chat, identificados pelo
+usuário e pelo login aprovado, e validados pelo
+mestre. Use só UM mestre logado por vez.
+Nós da sala no banco: "estado" (retrato de
+compatibilidade), "syncV4" (sincronização leve por
+nós), "syncPedidos", "presenca", "pings", "efeitos",
+"acoes", "imagens" e "loginTentativas"/
+"loginRespostas" (a prova de senha e o sim/não do
+mestre, apagados logo depois). As regras endurecidas
+do passo 4 cobrem todos eles, com validação de
+formato por nó. Se o seu banco ainda está com as
+regras ANTIGAS (só "auth != null" na sala, sem as
+validações) ou em "modo de teste", REPUBLIQUE as
+regras novas do passo 4 — sem isso, as validações
+não existem no seu banco. Limite honesto que
+continua: com essas regras, quem tiver a
+configuração do Firebase E o código longo da sala
+alcança os nós da sala (é por isso que o código é
+o segredo e o convite expira); o que mudou é que,
+mesmo alcançando, a pessoa só encontra a versão do
+jogador — sem segredo do mestre e sem hash de
+senha.
+
+PAREDES, PORTAS, VISÃO DINÂMICA E LUZ (mestre)
+Ferramentas da esquerda (só o mestre, cada uma com
+nome e dica): Parede, Porta, Janela e Invisível.
+Clique nos pontos para desenhar os segmentos (pode
+encadear vários); Enter, duplo clique ou Esc encerra.
+O encaixe nos cantos da grade liga/desliga no painel
+que aparece no mapa ou na aba Cena.
+- Parede: bloqueia visão e movimento.
+- Porta: fechada bloqueia visão e movimento; aberta
+  não bloqueia. No mapa ela é marrom com maçaneta;
+  aberta fica tracejada e deslocada. Com a ferramenta
+  Mover, clique na porta para abrir/fechar: o mestre
+  sempre pode; o jogador só adjacente a ela e se a
+  aba Cena permitir ("Jogador abre portas").
+- Janela e Parede invisível: bloqueiam movimento,
+  mas não a visão.
+O jogador NÃO vê as linhas de parede — só as portas
+que estiverem dentro da visão dele. Para editar:
+ferramenta "Sel. parede", clique no segmento, mude o
+tipo/aberta no painel ou aperte Delete. "Apagar
+paredes da cena" (painel ou aba Cena) limpa tudo,
+com confirmação. Paredes são por cena, salvam no
+navegador, vão no backup JSON e na sincronização
+online (a abertura de porta pelo jogador é validada
+pelo mestre: adjacência e permissão).
+
+Visão dinâmica (aba Cena, por cena): ligada, o
+jogador vê só a partir do token dele, bloqueado por
+paredes e portas fechadas. Área já explorada fica
+escurecida (memória por personagem e cena, salva no
+aparelho do jogador), o resto é preto sólido. Token
+fora da visão não aparece, nem na iniciativa. O
+mestre vê tudo, com as paredes desenhadas; o botão
+"Ver como jogador" mostra a visão dinâmica de
+verdade (a partir do token de jogador selecionado,
+ou do primeiro). A névoa manual continua por cima.
+
+Luz e escuridão (aba Cena): Claro = visão só
+limitada por paredes. Penumbra = alcance em metros
+configurável (a luz do token amplia). Escuro = o
+jogador só vê dentro do raio de luz do token dele
+(e de aliados visíveis) ou da visão no escuro.
+No editor do token (clique nele) o mestre define luz
+clara + penumbra extra em metros, usa o preset
+"Tocha 6m+6m" ou "Sem luz", e a visão no escuro
+(darkvision, também editável na ficha; ex.: 18 m).
+O jogador acende/apaga a tocha no editor do token
+dele ou no menu do clique direito. Grade padrão:
+1 quadrado = 1,5 m (configurável na aba Cena).
+
+Movimento bloqueado: arrastar o token e as setas do
+teclado não atravessam parede, porta fechada, janela
+nem parede invisível — o token para antes do
+segmento. O mestre atravessa paredes por padrão;
+na aba Cena, "Mestre atravessa paredes" pode
+desligar isso e bloquear o mestre também.
+
+ATAQUES, MAGIAS COM ALCANCE E ÁREA, COMPÊNDIO, DESCANSOS E TESTES DE MORTE
+MODO DE MIRA (novo): clicar num ataque ou numa magia de alvo único
+(ataque, resistência, dano ou cura) SEM alvo marcado entra no modo de
+mira: aparece "🎯 Clique no alvo", o cursor vira mira, o círculo de
+alcance mostra até onde alcança e é só clicar no token que a ação
+executa nele (e ele fica marcado como alvo). Esc, o botão Cancelar ou
+clicar de novo no mesmo ataque/magia cancela sem gastar ação nem
+espaço. Vale na barra de ações e nos botões da ficha. Com alvo já
+marcado, executa direto nele, como antes.
+
+MÍSSIL MÁGICO (novo): ao conjurar, você distribui os dardos clicando
+nos alvos — 3 dardos (+1 por nível de espaço acima do 1º), podendo
+repetir no mesmo alvo. O painel mostra quantos restam e quem já foi
+escolhido (selo ✨ no token); "Desfazer" tira o último e "Confirmar"
+conjura quando todos estiverem distribuídos. Cada dardo causa
+1d4+1 de força com acerto automático, respeitando alcance (36 m) e
+linha de visão: alvo fora do alcance ou atrás de parede não aceita o
+dardo e avisa. O dano segue a aprovação do mestre, e online os alvos
+escolhidos vão para o mestre recalcular.
+
+Marcar alvo (jeito antigo, continua valendo): clique direito no
+token > 🎯 Marcar alvo, ou o seletor "Alvo atual" na seção ⚔️ Ataques
+da ficha expandida. O alvo ganha mira vermelha no mapa e a ficha
+mostra a distância até ele.
+
+Ataques (ficha expandida > ⚔️ Ataques): lista editável por personagem
+(nome, bônus, fórmula de dano ex. 1d8+3, tipo, alcance em metros,
+propriedades). "➕ Adicionar ataque" cria; 🗑️ remove; "✏️ Editar"
+abre os campos. Mestre edita tudo; jogador só a própria ficha.
+Botão ⚔️ Atacar: rola d20 + bônus e o dano no chat. 20 natural =
+crítico e dobra os DADOS de dano (não o modificador); 1 natural erra.
+Com alvo marcado, mostra acertou/errou contra a CA do alvo e o botão
+de aplicar o dano. Shift+clique = vantagem, Alt+clique = desvantagem
+(ou o seletor da ficha; inspiração armada também vale).
+
+Aplicar dano/cura: o mestre escolhe o modo no topo da aba
+Personagens: "Mestre aprova" (padrão — o jogador propõe e o mestre
+confirma com um clique no chat, ou recusa) ou "Automático" (aplica
+direto). Ataque/magia do próprio mestre sempre aplica direto. O dano
+respeita o PV temporário primeiro.
+
+Magias (ficha expandida > ✨ Magias e espaços): lista por personagem
+(nome, nível 0-9, escola, alcance em metros ou Toque/Pessoal,
+duração, concentração, componentes V/S/M, efeito — ataque mágico /
+teste de resistência com CD / dano direto / cura / utilidade —, área
+opcional círculo/cone/linha/cubo + tamanho, dano extra por nível de
+espaço acima, metade do dano se passar). Atributo de conjuração
+(INT/SAB/CAR) por personagem: CD = 8 + proficiência + modificador e
+ataque mágico = proficiência + modificador, calculados, com campos
+de ajuste manual. Espaços de magia por nível 1-9: total editável e
+bolinhas clicáveis (vermelha = gasto; clique para gastar/devolver).
+Conjurar gasta 1 espaço do nível escolhido no seletor ao lado da
+magia, que já nasce no menor espaço livre suficiente; truque
+(nível 0) não gasta. Magia de nível menor sai com espaço maior
+automaticamente (ampliada: o efeito escala pelo nível do espaço —
+é assim que o Bruxo conjura magia de 1º nível com o pacto de nível
+maior, ex.: Armadura de Agathys com pacto de 2º nível dá 10 PV
+temporários). Na barra de ações o botão da magia mostra o espaço
+que vai gastar. Sem nenhum espaço de nível suficiente, bloqueia
+com aviso (o mestre pode forçar). Concentração: conjurar
+magia de concentração marca a condição 🧠 e avisa se já concentrava
+em outra (troca); ao sofrer dano concentrando, o chat pede teste de
+CON CD máximo(10, metade do dano) com botão para rolar — falhar ou
+zerar o PV encerra a concentração.
+
+ALCANCE (conferido de verdade): ao atacar/conjurar com alvo marcado,
+a distância é medida entre os CENTROS dos tokens, euclidiana em
+metros (grade configurável na aba Cena; padrão 1 quadrado = 1,5 m),
+arredondada a 0,5 m — é esse valor que aparece na tela/chat e vale
+na checagem. Se passar do alcance, BLOQUEIA com aviso no chat e na
+tela ("Alvo a 24m — alcance é 18m"); o mestre pode clicar
+"⚡ Forçar (mestre)" no chat. Toque = adjacente (até 1,5 m ou
+1 quadrado). Se parede ou porta fechada bloquear o segmento
+conjurador -> alvo, avisa "sem linha de visão" e bloqueia (mestre
+força). Sem alvo marcado, ataque/magia de alvo único abre o modo de
+mira para você clicar no alvo. Passar o mouse sobre o ataque/magia na ficha, ou clicar
+"◎ Alcance", desenha o círculo de alcance em volta do token.
+
+Área: magia com área abre o modo posicionar molde (círculo/cone/
+linha/cubo do tamanho cadastrado) seguindo o mouse/toque. Círculo:
+tamanho = raio, centrado onde apontar. Cubo: tamanho = lado,
+centrado onde apontar, alinhado à grade. Cone: sai do conjurador na
+direção apontada, comprimento = tamanho (largura na ponta igual ao
+comprimento). Linha: sai do conjurador, comprimento = tamanho,
+largura cadastrada (padrão 1,5 m). Cone/linha não pegam o próprio
+conjurador na origem; círculo/cubo pegam quem estiver dentro,
+inclusive aliados e o próprio conjurador — o painel avisa com ⚠️ e
+lista quem está dentro (anel vermelho no mapa). Confirmar (clique,
+✅ Confirmar ou Enter): o dano é rolado UMA vez, cada atingido faz
+o teste de resistência (CD e atributo da magia) rolado no chat,
+metade do dano se passar (se a magia for desse tipo), com botões de
+aplicar por atingido ou "Aplicar todos", respeitando a aprovação do
+mestre. Token atrás de parede/porta fechada fica fora por linha de
+visão. Cancelar com Esc ou ✕ Cancelar não gasta espaço. O centro de
+círculo/cubo também respeita o alcance da magia.
+
+Compêndio SRD (aba 📚 Compêndio): ~20 magias de níveis 0-3 (Raio de
+Fogo, Luz, Mãos Mágicas, Orientação, Chama Sagrada, Rajada Mística,
+Míssil Mágico, Escudo Arcano, Curar Ferimentos, Palavra de Cura,
+Sono, Armadura de Mago, Detectar Magia, Bênção, Passo Nebuloso,
+Invisibilidade, Teia, Esfera Flamejante, Bola de Fogo, Relâmpago) e
+~15 monstros (goblin, lobo, lobo atroz, esqueleto, zumbi, orc,
+aranha gigante, bandido, guarda, cultista, ogro, bugbear,
+hobgoblin, kobold, rato gigante), com dados mecânicos resumidos.
+Mestre e jogador consultam e buscam; o mestre adiciona magia à
+ficha (escolhendo o personagem no topo da aba) e monstro à cena
+(botão cria token + ficha NPC prontos, com ataques funcionando;
+repetir cria "Goblin 2" etc.). Luz acende a luz do token e
+Invisibilidade marca a condição; outras utilidades são anunciadas
+no chat e o efeito é conduzido na mesa.
+
+Descansos (ficha expandida > 🌙 Descansos e recursos): curto por
+personagem — recupera recursos cadastrados de descanso curto e
+permite gastar dados de vida para curar (botão na mesma seção).
+Longo por personagem e "🌙 Descanso longo do grupo" (mestre, topo da
+aba Personagens, só personagens de jogador): PV cheio, PV temporário
+zera, espaços de magia voltam, metade dos dados de vida (mín. 1)
+volta, inspiração mantém, testes de morte zeram, concentração
+encerra. Recursos simples (nome, usados/total, volta no curto ou no
+longo) são cadastrados na mesma seção. O chat anuncia os descansos.
+
+Testes de morte: personagem de jogador com PV zerado fica
+caído/inconsciente; painel na ficha e no menu do token (clique
+direito) com sucessos/falhas (3 cada) e botão de rolar: d20 10+ =
+sucesso, 9- = falha, 1 = 2 falhas, 20 = volta com 1 PV. Dano
+sofrido a 0 PV = 1 falha (crítico = 2). 3 sucessos estabiliza
+(inconsciente, fora de perigo), 3 falhas marca morto. Cura acima de
+0 PV zera os testes e levanta. O mestre pode ajustar os pontinhos
+clicando neles na ficha. NPC a 0 PV continua caído/morto como antes.
+Simplificação da mesa: curar ou descansar longo também levanta quem
+foi marcado morto pelos testes (o mestre decide se vale na história).
+
+Multiplayer: ataques, magias, descansos e testes de morte do
+jogador vão como ações validadas pelo mestre — só a própria ficha/
+token, com alcance, linha de visão, espaços e bônus recalculados no
+cliente do mestre (os dados rolados pelo jogador são conferidos e
+reaproveitados). Aplicar dano no modo "mestre aprova" é clique do
+mestre no chat. Rolagem secreta do mestre vale para ataques/magias
+de NPC (não vão para os jogadores). O diário continua fora da rede.
+Fichas de versões anteriores são migradas sem perder dados: ataques
+e magias começam vazios (adicione pelo Compêndio ou na ficha),
+espaços zerados, sem concentração e sem testes de morte. Mesas
+novas já vêm com ataques/magias de exemplo nos Jogadores 1 e 2 e no
+Goblin do clã — edite ou apague à vontade.
+
+LIMITAÇÕES
+- Visão dinâmica simplificada: polígono a partir do
+  centro do token (sem "espiar pela fresta"), luz de
+  aliado só conta se o aliado estiver à vista, e a
+  visão no escuro usa um véu cinzento (não é preto e
+  branco de verdade). A memória explorada é por
+  quadrado da grade.
+- Névoa de guerra manual continua separada: ela não
+  se revela sozinha com a visão dinâmica.
+- Alcance/área usam o centro do token: token grande (2x2, 3x3) mede
+  do centro, e a área pega o token se o centro estiver dentro.
+  Cone/linha não pegam o conjurador na origem; círculo/cubo pegam
+  aliados e o próprio conjurador se estiverem dentro (o painel avisa).
+- Magias de utilidade em geral só anunciam no chat (Luz e
+  Invisibilidade mexem no token); efeitos como Sono, Bênção e
+  Escudo Arcano são conduzidos na mesa pelo mestre.
+- Sem multiplayer configurado, cada aparelho tem sua
+  própria cópia local da mesa (usuários e senhas
+  valem só naquele aparelho).
+- Jogador precisa que o mestre esteja com a mesa
+  aberta e conectado para receber atualizações.
+- A memória de áreas exploradas fica salva no
+  aparelho de cada jogador (não vai para a rede);
+  trocar de aparelho começa a memória do zero.
+- Imagens de fundo enviadas por upload ficam salvas
+  no IndexedDB do navegador do mestre (separadas do
+  estado, por ID) e vão junto na sincronização, já
+  reduzidas (máx. 4096 px, WebP quando possível);
+  mapa ainda pesado pode deixar a sala lenta.
+
+
+TOKENS COM RETRATO (25/12/2026)
+- A pasta "tokens" traz 12 retratos: Jogador 1, Jogador 2,
+  Bram, Capitã Helena, Brakk, goblin do clã, Durgan,
+  Irmã Lina, Pip, lobo atroz, homem de capa preta e
+  guarda da vila.
+- Eles entram sozinhos pelo nome do token/ficha, inclusive
+  numa mesa já salva de versão anterior: é só abrir a nova
+  versão que os retratos aparecem nas cenas e nas fichas.
+- Jogador 1 e 2 são retratos provisórios. Quando os amigos
+  criarem os personagens, clique no token e use "Imagem do
+  token" no editor para trocar pelo retrato deles (vale para
+  todos os tokens da ficha). "Sem imagem" volta às iniciais.
+- Ao publicar no Netlify, arraste a pasta inteira de novo
+  (com "tokens" dentro) para os retratos irem junto.
+
+MOVIMENTO E MEDIDA (25/12/2026)
+- Setas do teclado E WASD movem o token selecionado
+  1 quadrado por vez (1,5 m no padrao).
+- Arrastando o token, ou andando pelo teclado, aparece SEMPRE a
+  distancia andada em quadrados e metros (ex.: 4,0 quadrados ·
+  6,0 m · deslocamento 9 m) e, em combate, quanto do deslocamento
+  do turno ja foi usado. Em combate o movimento BLOQUEIA ao acabar
+  o deslocamento (Disparada soma outro). Fora de combate e livre por
+  padrao, mas o mestre pode ligar na aba Cena: "Limitar movimento
+  fora de combate" (cada arrasto para no deslocamento) e "Mestre
+  tambem limitado pelo deslocamento" (tokens movidos pelo mestre
+  tambem param). Os dois vem desligados.
+- A ferramenta Regua continua medindo qualquer distancia
+  no mapa, e ataque/magia ja conferem o alcance sozinhos.
+
+ACOES DO TURNO E BARRA DE ACOES (25/12/2026)
+- Clicar num token que voce controla abre, a direita do
+  mapa, a barra de acoes: ataques da ficha (inclusive
+  Ataque desarmado, sempre disponivel), magias, acoes
+  basicas (Disparada, Desengajar, Esquiva, Ajudar,
+  Esconder, Procurar, Preparar, Usar objeto), gastar
+  acao bonus/reacao e Encerrar turno.
+- Em combate cada turno tem 1 acao, 1 acao bonus,
+  1 reacao e o deslocamento da ficha. O movimento
+  BLOQUEIA ao acabar o deslocamento: para andar mais,
+  Disparada gasta a acao e soma outro deslocamento
+  (9 m vira 18 m). Jogador so move no proprio turno.
+  Fora de combate, movimento livre e a barra so anuncia.
+- Atacar gasta a acao (Ataque Extra: campo "Ataques por
+  acao" na ficha). Magia gasta acao/bonus/reacao conforme
+  a descricao dela. Atacar fora do turno gasta a reacao
+  (ataque de oportunidade).
+- Online, o mestre valida turno, deslocamento, parede,
+  acoes e encerramento de turno do jogador.
+- O jogador troca o retrato do proprio personagem no
+  editor do token dele e edita nome/ficha (menos nivel e
+  classe, que sao do mestre); tudo sincroniza.
+
+MODO SIMPLES, MIRA E MISSIL MAGICO (26/12/2026)
+- Botao "Modo simples" no topo: esconde ferramentas da esquerda
+  e abas secundarias — fica so mapa + chat + barra de acoes +
+  barra de macros, para nao se perder com informacao demais. A preferencia
+  fica salva neste navegador (se ligar, continua ligado nas
+  proximas visitas; nao afeta os outros jogadores). Clique de novo
+  para voltar ao normal.
+- Modo de mira e distribuicao de dardos do Missil Magico: ver a
+  secao ATAQUES, MAGIAS COM ALCANCE E AREA acima.
+- A medida do movimento agora aparece sempre (quadrados e metros),
+  tambem fora de combate; os interruptores de limite ficam na
+  aba Cena (ver MOVIMENTO E MEDIDA acima).
+
+CONDICOES, EXAUSTAO, CRIACAO GUIADA, LUZ DINAMICA, EFEITOS E COMPENDIO (26/12/2026)
+- Condicoes completas do D&D 5e na ficha (secao "Condicoes e exaustao")
+  e no menu de clique direito do token: selo no token, descricao ao
+  passar o mouse, sincroniza. Automatico: deslocamento 0 bloqueia
+  o movimento tambem fora de combate e para o mestre (forcar:
+  segurar Shift arrastando ou andando), vantagem/
+  desvantagem em ataques (nota no chat), incapacitado nao age.
+- Exaustao 0-6 na ficha com efeitos mecanicos (desvantagens,
+  deslocamento metade/0, PV maximo metade sem perder o base, morte).
+- Magias de varios alvos (Bencao ate 3, Ajuda, curas em massa...):
+  clique marca/desmarca ate o limite (espaco maior aumenta onde a
+  regra diz) e Confirmar; Bencao/Perdicao marcam a condicao nos
+  alvos e o 1d4 entra sozinho em ataques e resistencias. Magia de
+  utilidade de 1 alvo (Invisibilidade, Armadura de Mago...) entra na
+  mira: clique no alvo. Missil Magico: clicar varias vezes no MESMO
+  inimigo distribui os dardos nele.
+- Criacao guiada D&D 5e (mestre e jogador): raca (bonus padrao ou
+  distribuido pelo jogador) -> classe -> atributos (conjunto padrao,
+  compra de pontos ou rolar 4d6 descartando o menor) -> proficiencias
+  da classe -> equipamento -> magias -> nome. Jogador cria vinculado
+  ao proprio usuario, nivel da mesa (5); mestre ajusta depois.
+- Luz dinamica: interruptor "Escuridao / luz dinamica" na aba Cena.
+  Fonte por token (tocha 6+6 m, lamparina 4,5+4,5, vela 1,5+1,5,
+  magia Luz 6+6, personalizada), dono/mestre liga e desliga, segue o
+  token, parede/porta fechada bloqueia, visao no escuro enxerga como
+  penumbra. Mestre ve tudo com o escuro sombreado e o brilho/aneis
+  da luz ao redor da fonte; "Ver como jogador" mostra o escuro com
+  so a area iluminada. Nevoa manual segue por cima.
+- Efeitos animados de magia no mapa (projetil, explosao, relampago,
+  cura, anel), para todos no multiplayer, sem travar. Botao "Efeitos"
+  no topo desliga neste navegador.
+- Compendio com TODAS as magias do SRD (truques ao 9o nivel), filtro
+  por nivel e classe, busca por nome. Dados mecanicos resumidos.
+- PV nunca abaixo de 0 nem acima do maximo; chat sem HTML cru;
+  selecionar/digitar na ficha nao faz a rolagem voltar ao inicio.
+
+BARRA DE MACROS ESTILO FOUNDRY (26/12/2026)
+- Embaixo do mapa: 10 slots numerados (teclas 1 a 0, quando nao
+  estiver digitando) com as habilidades que VOCE escolher da ficha:
+  ataques, magias, pericias, resistencias, testes de atributo,
+  iniciativa, acoes do turno (Disparada, Esquiva...) e recursos
+  (Furia, Ki...; clicar usa 1 e anuncia no chat). Inventario e
+  texto livre, entao consumivel entra como recurso ou rolagem livre.
+- Montar a barra: botao de alfinete ao lado da habilidade na ficha
+  ou na barra de acoes (funciona no celular, sem arrastar), ou
+  arrastar a habilidade para um slot no PC. Magia fixada guarda o
+  nivel do espaco escolhido na ficha. Clicar no slot executa igual
+  ao botao original: ataque/magia entra na mira/distribuicao/area,
+  acao gasta a economia do turno, tudo respeitando permissao e
+  multiplayer (jogador pelo caminho normal, mestre recalcula).
+- Remover: clique direito no slot, ou lapis (modo editar) e clicar
+  no slot — pensado para o celular. Arrastar um slot para outro
+  troca de lugar; arrastar habilidade por cima de um slot substitui.
+  Botao + adiciona rolagem livre no formato Nome|formula
+  (ex.: Ataque|1d20+5, Vantagem|1d20adv).
+- A barra fica SALVA NO PERSONAGEM e sincroniza: cada jogador tem
+  a sua e acha a mesma barra em outro PC. O mestre ve a barra do
+  token selecionado (selecionar nao quebra a barra do jogador) e,
+  sem personagem selecionado, uma barra pessoal dele neste
+  navegador (aproveita os macros antigos, se existirem). Quem
+  nunca configurou comeca com os atalhos classicos (d20, Ataque,
+  Dano, Dano arco, Cura, Vantagem) nos 6 primeiros slots,
+  substituiveis. Habilidade apagada da ficha vira slot cinza com
+  "?" ate remover. A barra continua visivel no Modo simples.
+
+EFEITOS DE MAGIA DE VERDADE + DESTINOS CLICAVEIS (26/12/2026)
+- Motor de efeitos persistentes: magia com duracao vira EFEITO ATIVO
+  na ficha (secao "Efeitos ativos": nome, conjurador, duracao,
+  concentracao, botao Encerrar) e selo no token. Sincroniza no
+  multiplayer e o mestre recalcula a conjuracao do jogador. Com
+  iniciativa, expira sozinho no turno certo (fim/inicio do proximo
+  turno, rodadas, minutos curtos); sem iniciativa, encerra na
+  ficha, ao perder concentracao ou no descanso longo (efeitos de
+  ate 8 horas). Descanso curto nao encerra concentracao.
+- Escuridao: clicar no ponto posiciona circulo persistente de
+  4,5 m de raio desenhado no mapa (jogador ve preto opaco, mestre
+  translucido com rotulo). Luz comum dentro nao ilumina; visao no
+  escuro comum NAO atravessa (visao diabolica/percepcao as
+  cegas/visao verdadeira nos tracos atravessam). Quem nao enxerga
+  o alvo ataca com desvantagem; quem nao e enxergado da vantagem
+  ao atacante; se nenhum dos dois enxerga o outro, vantagem e
+  desvantagem se anulam (regra). Token de outro dentro some para
+  quem nao enxerga. Some ao acabar concentracao/duracao. Nevoa
+  Obscurecente, Teia, Silencio, Crescimento de Espinhos e Graxa
+  tambem ficam desenhados como area persistente.
+- Armadura de Agathys: PV temporario 5 x nivel do espaco (nao
+  acumula com outro temporario, fica o maior); quem acerta corpo
+  a corpo sofre dano de frio igual enquanto o temporario durar;
+  o efeito encerra quando o temporario acaba.
+- Protecao contra Laminas: resistencia a contundente/cortante/
+  perfurante de armas (metade automatica) ate o fim do proximo
+  turno. Pele de Pedra idem (concentracao). Dano manual sem tipo
+  nao sofre a resistencia - so ataque com arma tipado.
+- Escudo Arcano: se um ataque acerta quem tem a magia, espaco e
+  reacao livres, o dano fica pendente e o chat oferece o botao
+  "Usar Escudo Arcano (reacao)": +5 CA ate o inicio do proximo
+  turno, pode fazer o ataque errar e bloqueia Missil Magico.
+  Tambem da para conjurar direto pelo botao da ficha.
+- Armadura de Mago: CA 13 + DES enquanto durar, so sem armadura
+  no inventario (nao empilha com base maior). Escudo da Fe +2 CA,
+  Aceleracao +2, Lentidao -2 etc. entram na CA efetiva mostrada
+  na ficha com a quebra.
+- Bencao/Perdicao: 1d4 automatico + duracao/concentracao; somem
+  ao perder a concentracao. Orientacao soma 1d4 no proximo teste
+  de atributo/pericia e consome; Resistencia soma 1d4 na proxima
+  resistencia e consome. Heroismo: PV temporario = mod. de
+  conjuracao no inicio de cada turno + imune a amedrontado.
+  Ajuda: PV maximo e atual +5 por nivel do espaco (ampliar NAO
+  da alvo extra); ao encerrar, o maximo volta e o atual limita.
+  Invisibilidade cai ao atacar/conjurar (a Maior nao cai).
+- Passo Nebuloso (9 m), Porta Dimensional e Passo de Arvore
+  (150 m): clicar na magia mostra o circulo de alcance e espera
+  clicar no PONTO DE DESTINO. Valida distancia, espaco livre,
+  linha de visao e escuridao/nevoa no destino; invalido avisa o
+  motivo e nao gasta espaco (Esc cancela). Gasta acao bonus/acao
+  e o espaco. Porta Dimensional tenta levar o aliado marcado
+  adjacente junto.
+- Teia/Sono/Paralisar Pessoa/Imobilizar Monstro/Cegueira-Surdez/
+  Enfeiticar Pessoa/Medo/Lentidao/Confusao etc.: condicao aplicada
+  em quem falha na resistencia, nova resistencia no fim do turno
+  quando a regra da (Medo so se terminar o turno sem ver o
+  conjurador), remocao ao passar. Teia/Enredar tem botao
+  "Escapar (acao)" na ficha; Cegueira/Surdez troca cego/surdo na
+  ficha. Sono usa o total de PV rolado (5d8 + 2d8 por nivel
+  acima), menor PV atual primeiro, acorda com dano. Condicao
+  incapacitante encerra a concentracao na hora.
+- Concentracao: so uma por vez (nova encerra efeitos/areas da
+  anterior com aviso). Dano pede teste de CON CD max(10, metade
+  do dano pos-resistencia) com botao no chat; Conjurador de
+  Guerra rola com vantagem. Falhar remove os efeitos
+  concentrados daquele conjurador (Bencao, Escuridao, Teia...).
+- Restante do compendio: dano/resistencia/cura/condicao quando a
+  magia impoe; utilidade complexa fica registrada como efeito
+  ativo com duracao/concentracao e nota, parte fina conduzida
+  pelo mestre. Dissipar Magia remove efeitos do alvo, Restauracao
+  Menor tira cego/surdo/paralisado/envenenado, Estabilizar para
+  testes de morte. Protecao contra Energia entra resistindo a
+  fogo por padrao (outro tipo: encerrar e reconjurar combinando).
+  Luz do Dia nao dissipa Escuridao sozinha: encerrar na ficha.
+
+FRENTES ANTERIORES (resumo, 25-26/12/2026)
+- Proficiencias por classe na criacao guiada e na ficha: escolhas
+  da classe com limite, especializacao, bonus de proficiencia
+  automatico pelo nivel; bloqueio com aviso no chat quando a
+  acao nao pode (sem espaco, fora do turno, sem linha de visao,
+  alcance, incapacitado, acao/bonus/reacao ja usados) - mestre
+  pode forcar com o botao proprio.
+- Combate/movimento: economia do turno (acao, bonus, reacao,
+  deslocamento medido em metros com grade, Disparada libera
+  andar mais, movimento bloqueia ao acabar o deslocamento em
+  combate), jogador so move no proprio turno, mestre reposiciona
+  e forca com Shift, WASD/setas e arrasto com medida, paredes e
+  portas bloqueiam movimento e visao.
+- Subclasses/progressao/XP: criacao guiada no nivel 1 (mestre
+  pode criar em nivel maior, ex. 5) ja com subclasse no nivel
+  certo, caracteristicas, recursos, espacos e magias concedidas
+  (dominio/patrono/circulo). XP na ficha com barra (tabela
+  oficial); so o mestre concede (individual ou grupo, igual ou
+  dividido). Ninguem sobe sozinho: assistente de subida mostra a
+  previa (PV media ou rolado, caracteristicas, espacos/magias,
+  Ataque Extra, atributo ou talento, recursos que escalam) e o
+  jogador confirma o proprio personagem quando pronto por XP ou
+  liberado pelo mestre - no online o mestre recalcula e valida.
+  Efeitos automaticos: Campeao crita 19-20, Discipulo da Vida
+  soma 2 + nivel da magia na cura, Resiliencia Draconica +1
+  PV/nivel e CA 13 + DES sem armadura, Bencao do Infero PV
+  temporario ao derrubar inimigo.
+
+TODAS AS MAGIAS COM EFEITO (26/12/2026, auditoria completa)
+- Cobertura das 336 magias do compendio: 233 com regra mecanica
+  propria (condicao, buff/debuff, area persistente, invocacao,
+  teleporte, dano continuo, limiar de PV), 28 genericas corretas
+  por tipo (dano/resistencia/cura rolam e aplicam) e 75 narrativas
+  sinalizadas no chat como "Efeito narrativo - mestre conduz"
+  (sem fingir que aplicaram algo).
+- Areas persistentes de verdade: Fome de Hadar (cega quem esta
+  dentro - selo no token, vantagem/desvantagem pela regra, visao
+  no escuro nao atravessa -, terreno dificil com custo de
+  movimento dobrado, 2d6 gelido ao comecar o turno dentro e
+  2d6 acido ao terminar se falhar em DES), Espiritos Guardioes
+  (segue o conjurador, nao fere ele), Nuvem de Adagas, Esfera
+  Flamejante, Nevoa Fetida, Tentaculos de Evard, Muralha de
+  Fogo/Barreira de Laminas/Nevoa Mortal/Praga de Insetos/Nuvem
+  Incendiaria e outras: dano ao entrar, comecar ou terminar o
+  turno dentro, com resistencia quando a regra pede e aviso no
+  chat. Cegueira de area some ao sair (nao gruda no token).
+- Terreno dificil (Teia, Graxa, Espinhos, Hadar, Enredar...):
+  mover dentro custa o dobro do deslocamento; Espinhos ainda
+  fere 1d4 por quadrado andado dentro.
+- Empurrar/puxar automatico: Onda Trovejante, Lufada de Vento,
+  Sussurros Dissonantes e Chicote de Espinhos movem o token de
+  quem falha (ou acerta, no chicote).
+- Invocacoes criam token + ficha NPC ao lado do conjurador
+  (Familiar, Montaria, Animais, Elementais, Arma Espiritual,
+  Mao Arcana, Fada, Celestial, Morto-Vivo, Simulacro...).
+- Limiar de PV: Palavra de Poder Matar (<=100 morre), Atordoar
+  (<=150 atordoado), Curar (PV cheio + limpa condicoes), Palavra
+  Divina por faixa de PV, Dano nao mata (deixa 1 PV), Desintegrar
+  vira po ao cair a 0.
+- Dano extra automatico ao acertar: Bruxaria, Marca do Cacador,
+  Favor Divino, Maldicao; desvantagem no proximo ataque
+  (Zombaria), sem reacoes (Toque Chocante/Bracos de Hadar),
+  metade do dano de arma (Raio do Enfraquecimento), sem cura
+  (Toque Gelido), dano continuo por turno (Metal Escaldante,
+  Flecha Acida, Assassino Fantasmagorico, Geas), regeneracao
+  por turno (Regenerar), PV da forma (Polimorfia/Metamorfose).
+
+SUBCLASSES E RACAS COMPLETAS (26/12/2026)
+- Todas as subclasses do Livro do Jogador nas 12 classes (47 opcoes
+  no total), escolhiveis na criacao guiada e na subida de nivel, com
+  busca na lista, livro de origem e caracteristicas por nivel em
+  resumo proprio: Barbaro Berserker/Totem (escolha de totem)/
+  Guardiao Ancestral (Xanathar); Bardo Conhecimento/Bravura; Bruxo
+  Infero/Arquifada/Grande Antigo/Lamina Maldita (Xanathar) + pactos
+  Lamina/Corrente/Tomo no nivel 3; Clerigo Vida/Luz/Tempestade/
+  Natureza/Conhecimento/Trapaca/Guerra/Forja/Tumulo (Xanathar);
+  Druida Terra (terreno)/Lua; Feiticeiro Draconica/Magia Selvagem/
+  Alma Divina (Xanathar); Guerreiro Campeao/Mestre de Batalha
+  (manobras + dados de superioridade)/Cavaleiro Arcano (magias de
+  mago, conjurador de um terco)/Samurai (Xanathar); Ladino Ladrao/
+  Assassino/Trapaceiro Arcano (magias)/Batedor (Xanathar); Mago nas
+  8 escolas; Monge Mao Aberta/Sombra/Quatro Elementos (disciplinas);
+  Paladino Devocao/Ancioes/Vinganca (magias de juramento);
+  Patrulheiro Cacador/Mestre das Feras (companheiro animal vira
+  token + ficha ao lado do dono). Magias concedidas de dominio,
+  juramento, patrono e circulo entram sozinhas na ficha.
+- 55 racas com bonus de atributo, deslocamento, tamanho, idiomas,
+  visao no escuro, tracos resumidos e ganchos mecanicos (resistencia
+  a dano aplicada sozinha, magia inata com recurso 1x/dia, ataque
+  natural como os chifres do Minotauro, CA natural, pericia):
+  variacoes de Anao/Elfo (Drow, Mar)/Halfling/Gnomo (Profundezas)/
+  Tiefling (infernal/abissal), Humano Variante, Genasi Terra/Ar/
+  Fogo/Agua, Aasimar Protetor/Caido/Flagelador, Golias, Firbolg,
+  Kenku, Tabaxi, Tritao, Bugbear, Goblin, Hobgoblin, Kobold, Orc,
+  Yuan-ti, Minotauro, Centauro, Loxodonte, Vedalken, Hibrido Simic,
+  Metamorfo, Changeling, Kalashtar, Forjado Belico, Leonino, Satiro,
+  Fada, Harengon, Corujino, Githyanki/Githzerai, Tortle, Povo
+  Lagarto e Grung. Busca na lista de racas, bonus padrao,
+  distribuido ou flexivel +2/+1 para qualquer raca. Ficha antiga
+  continua valida (migracao sem quebrar).
+
+CONTEUDO DO MESTRE: MONSTROS, MAPAS E MUNDO (26/12/2026)
+- Compendio de monstros SO DO MESTRE (aba Compendio): 208 criaturas
+  ND 0 a 24 - dragoes por cor e idade (filhote/jovem/adulto/anciao),
+  mortos-vivos, goblinoides, gigantes, demonios, diabos, aberracoes,
+  feras, elementais, fadas, celestiais, constructos, plantas, limos
+  e humanoides NPC (guarda, cultista, bandido, cavaleiro, mago,
+  sacerdote, pirata...). Busca + filtros por ND, tipo e ambiente.
+  Ficha completa: CA, PV medio e formula, deslocamento, atributos,
+  resistencias de salvaguarda, pericias, resistencias/imunidades/
+  vulnerabilidades a dano, sentidos, idiomas, ND/XP, tracos em
+  frase propria e acoes com ataque/dano. "Colocar no mapa" cria
+  token (emoji + cor por tipo; mestre troca a imagem no editor do
+  token) + ficha NPC funcional: ataques na barra de acoes,
+  iniciativa, condicoes e efeitos de magia valem, e resistencia/
+  imunidade/vulnerabilidade a dano sao aplicadas automaticamente.
+  Jogador nao ve o compendio de monstros nem recebe no multiplayer
+  (nem na previa "ver como jogador").
+- Botao "Gerar mapa" (aba Cena, so mestre): masmorra, caverna,
+  floresta, taverna, vila, castelo, pantano, deserto, navio,
+  cemiterio, templo e estrada. Cena jogavel na hora, fundo
+  desenhado no canvas, paredes e portas ja desenhadas (visao/luz
+  funcionam), grade alinhada, nome sugerido e opcao de povoar com
+  monstros/NPCs do compendio adequados ao tema, com encontro
+  equilibrado por ND/XP conforme nivel e tamanho do grupo.
+  Regenerar troca a cena gerada; depois e cena normal e editavel
+  (nevoa, paredes, tokens). Tokens dos jogadores podem ser trazidos
+  junto.
+- Botao "Criar mundo/campanha" (aba Cena, so mestre): duas opcoes.
+  (a) "Mundo em branco (do zero)": nome do mundo/campanha e nasce
+  VAZIO de verdade — uma cena em branco editavel (sem mapa, sem
+  NPCs, sem missoes), diario do mestre vazio e quadro de missoes
+  vazio, para o mestre colocar os proprios mapas, NPCs e
+  variacoes. (b) Mundo gerado pronto: nome, tema/tom
+  (fantasia classica, sombrio, pirata, deserto, floresta feerica,
+  guerra) e nivel inicial geram um pacote AO LADO do mundo atual,
+  sem apagar nada: 4 cenas tematicas interligadas e povoadas, 5 NPCs
+  prontos (nome/papel/traco), quadro de missoes com ganchos e
+  monstros tipicos do tema. Tudo editavel depois; o mestre ativa o
+  mundo quando quiser. Trocar entre mundos (o principal
+  As Chaves de Cinza, gerados e em branco) NAO apaga nenhum: cada
+  mundo guarda suas cenas, NPCs, missoes e diario separados, e o
+  mundo ativo aparece no topo da tela (🌍 nome). Missoes, segredos
+  e notas ficam so no Diario do mestre e NAO sincronizam para os
+  jogadores.
+- Botao "NPC / nomes" (aba Cena, so mestre): NPC rapido com nome,
+  raca, profissao, traco e segredo (segredo vai so para o diario do
+  mestre) + gerador de nomes por estilo (humano, elfico, anao, orc,
+  tiefling, halfling/gnomo). "Colocar na cena" cria ficha + token.
+
+
+VERSÃO 2026.12.27-p0p1 (correções P0/P1 da auditoria + classes)
+==============================================================
+- SINCRONIZAÇÃO CONFIÁVEL: se a escrita online falhar, a mesa
+  reenvia tudo sozinha (antes a tela do jogador podia congelar
+  sem erro). O retrato p/ versão antiga só sai depois que a
+  sincronização nova confirma, e para de sair quando todos na
+  sala estão na versão atual (economia de banda do Firebase).
+- SEGURANÇA: chat que vem da rede é limpo antes de aparecer
+  (sem HTML escondido); login do jogador é conferido pelo
+  aparelho/login aprovado (não dá p/ falsificar); gerar convite
+  novo REVOGA o anterior na hora; pedido de ressincronizar sem
+  convite válido é ignorado. Regras do banco endurecidas no
+  arquivo database.rules.json (passo no console é seu — ver a
+  seção do Firebase; nada foi publicado por aqui).
+- NÉVOA DE VERDADE: o jogador só recebe os tokens que o
+  personagem dele enxerga e a ficha completa só dos personagens
+  DELE (dos outros jogadores, só o público: nome, PV, CA...).
+- RELÓGIO: se o relógio do PC do mestre estiver muito errado,
+  a mesa avisa na tela em vez de travar a sincronização calada.
+- IMAGENS: imagens que nenhum mapa/token usa mais são apagadas
+  do aparelho (poda) e o mapa abre sem carregar todas as fotos
+  de uma vez (carrega ao mostrar). O navegador pede p/ manter
+  os dados guardados (storage.persist).
+- REGRAS 5e QUE FALTAVAM: regra das 2 magias (ação bônus com
+  espaço trava a da ação, e vice-versa; truque continua livre);
+  Levantar de Caído custa metade do deslocamento; Desengajar
+  impede ataque de oportunidade de verdade (Sentinela ignora);
+  Preparar dispara fora do turno gastando a reação; Ajudar dá
+  vantagem real ao próximo aliado que atacar o inimigo marcado.
+- CLASSES COMPLETAS: 57 talentos (Livro do Jogador + Tasha) nos
+  marcos de ASI, cada um com efeito real (✅) ou selo 📖
+  "mestre conduz" na escolha e na ficha; 96 subclasses (entraram
+  as que faltavam, ex.: Bruxo Gênio, Celestial e Insondável,
+  Domínios do Crepúsculo/Paz/Ordem, Círculo dos Esporos etc.);
+  TODAS as 49 Invocações Místicas com pré-requisito de nível/
+  pacto/magia na escolha — magias de invocação entram na ficha
+  utilizáveis (à vontade sem gastar espaço, ou com recurso
+  próprio 1×/descanso). Rajada Mística agora rola 1 feixe por
+  nível (2 no 5º, 3 no 11º, 4 no 17º): Rajada Agonizante soma
+  CAR em CADA feixe, Repulsora empurra 3 m por acerto, Garra de
+  Hadar puxa, Lança da Letargia corta 3 m e Lança Sobrenatural
+  leva o alcance a 90 m.
+- PACTO DA LÂMINA (estilo BG3): na ficha do bruxo, conjure a
+  arma do pacto escolhendo a forma (proficiência automática e
+  CAR no ataque/dano) ou vincule uma arma sua por ritual (vira
+  mágica, some/aparece, conta como foco); Arma do Pacto
+  Aprimorada dá +1 se não for mágica; Lâmina Sedenta (nv 12)
+  libera o Ataque Extra com ela e Devorador de Vidas soma CAR
+  de dano necrótico 1×/turno. Pacto da Corrente coloca
+  Encontrar Familiar na ficha; o do Tomo, os 3 truques.
+- Toda característica de classe/subclasse mostra o selo na
+  ficha: ✅ mecânica ativa ou 📖 mestre conduz — nada fica
+  listado sem fazer nada em silêncio.
+
+
+VERSÃO 2026.12.27-fix2 (duplicar token + busca do compêndio)
+==============================================================
+- DUPLICAR TOKEN NÃO DIVIDE MAIS A VIDA: duplicar um token com
+  ficha (ex.: Goblin do clã) agora cria uma ficha NOVA e
+  independente para a cópia, com os valores atuais (PV, CA,
+  atributos, condições, efeitos, magias/espaços e inventário
+  copiados). Dano e cura num deles NÃO afetam o outro. Colocar o
+  mesmo monstro do compêndio várias vezes e invocar criaturas
+  já criavam fichas separadas — conferido e mantido.
+- BUSCA DO COMPÊNDIO: agora ignora acentos e maiúsculas
+  ("protecao" acha Proteção, "missil magico" acha Míssil
+  Mágico) e o termo é texto puro — "(", "cura+", ".*" não dão
+  erro nem travam a lista.
+- NADA FICA ESCONDIDO NO TOPO DA LISTA: magias e monstros têm
+  botão "Mostrar mais" até aparecer TUDO (344 magias e 208
+  monstros), com contador "mostrando X de Y". Trocar a busca ou
+  qualquer filtro volta à primeira página sozinho.
+- Botão "Limpar busca e filtros" (aba Compêndio): apaga o termo
+  e reseta nível, classe, ND, tipo e ambiente de uma vez.
+- Adicionar magia à ficha não reinicia mais a sua busca: o termo,
+  os filtros e o quanto você já expandiu da lista continuam.
+
+
+VERSÃO 2026.12.27-fix3 (auditoria: o que o jogador vê do monstro)
+================================================================
+- BARRA DE VIDA DO MONSTRO: o jogador VÊ a barra no mapa (se a
+  opção "Barras de PV" do mestre estiver ligada, que é o padrão),
+  mas ela mostra só a PROPORÇÃO por faixa: inteiro / levemente
+  ferido / ferido / gravemente ferido / caído (quartos da barra).
+  Números exatos de PV de NPC/monstro NÃO vão para o jogador:
+  nem no token, nem na plaquinha, nem no menu do token (lá aparece
+  a faixa em palavras), nem no seletor de alvo da ficha.
+- FICHA DO MONSTRO É SÓ DO MESTRE: clicar no token do monstro
+  mostra ao jogador só nome e condições visíveis ("A ficha dele é
+  do mestre"). Ele não abre a ficha, não edita nada, não vê
+  atributos, CA, magias, PV exato nem notas — e nem recebe esses
+  dados escondidos: o que sai do computador do mestre (syncV4 e
+  retrato legado) leva só um cartão mínimo do NPC (nome, imagem,
+  posição, condições e a faixa de PV).
+- CHAT TAMBÉM NÃO CONTA MAIS O PV DO MONSTRO: mensagens públicas
+  que mostravam PV/CA exatos de NPC foram ajustadas — dano/cura
+  aprovado pelo mestre (mostra a faixa), monstro colocado na
+  cena, criatura invocada, Palavras de Poder (só o limite da
+  magia, sem o PV atual), Sono/Leque Cromático (faixa por alvo),
+  Auxílio e NPC caído que volta a ficar de pé. O dano/cura em
+  personagem de jogador continua com os números, como sempre.
+- O QUE CONTINUA APARECENDO (de propósito, é a mesa jogando):
+  resultado de ataque no chat mostra a CA do alvo ao atacar
+  ("contra CA 15: acertou") e notas de resistência/vulnerabi-
+  lidade quando o golpe bate ("imune a fogo") — é o que o grupo
+  descobre jogando, igual na mesa presencial.
+
+
+VERSÃO 2026.12.27-anim2 (animações, turno, áreas, tokens, cores
+e o app agora se chama VTT BALTHAZAR)
+================================================================
+- NOME DO APP: "VTT Balthazar" (título, tela de entrada, nome do
+  app instalado/PWA). A campanha continua "As Chaves de Cinza";
+  link, Firebase, códigos de sala e dados NÃO mudaram.
+- JANELA FLUTUANTE DE TURNO: botão "⚔️ Turno" (canto da tela) ou
+  "Janela" na aba Combate abre o rastreador SOBRE o mapa:
+  arrastável, com rodada, turno destacado, Próximo turno e
+  Encerrar. É a mesma lista da aba (um estado só, duas vistas).
+- ANIMAÇÕES DE ATAQUE POR ARMA: cada ataque desenha o gesto da
+  arma no mapa (espada=corte, machado, arco=flecha voando,
+  adaga/lança=estocada, maça/martelo/clava/cajado=pancada,
+  garra/mordida de monstro, sopro). Ao acertar, o alvo treme,
+  pisca vermelho e a BARRA DE PV encolhe animada. Toca também
+  na tela do jogador, pelos eventos de efeito já sincronizados.
+- DADOS NA TELA: toda rolagem (ataque, dano, teste, iniciativa)
+  mostra os dados caindo sobre o mapa por alguns segundos,
+  para todos que podem ver aquela rolagem.
+- DANO DE MONSTRO ESCONDIDO: no chat e nos dados na tela, o
+  jogador vê só "ACERTOU/ERROU" e o TOTAL do dano do monstro.
+  Dados, fórmula e detalhamento aparecem SÓ para o mestre.
+  A CA continua visível ("contra CA X: acertou") — decisão do
+  Nathan. Dano de personagem continua público normal.
+- CRÍTICOS (auditado e provado em teste): 20 natural = crítico
+  que DOBRA OS DADOS de dano (modificadores não dobram), de
+  personagem e de monstro, em arma, desarmado e magia de
+  ataque; 1 natural = falha automática, mesmo se o total
+  passaria da CA.
+- MULTIATAQUE EXECUTÁVEL: dos 208 monstros, 4 têm o traço
+  "Ataque múltiplo" (Veterano, Cavaleiro, Gladiador e Capitão
+  Bandido). A sequência vira botão "🔁 Multiataque" na barra de
+  ações do monstro: 1 clique executa todos os ataques no alvo
+  marcado 🎯 (ex.: Veterano = 2× espada longa + 1× curta),
+  gastando 1 ação. Ataque Extra de personagem segue como era.
+- ALTITUDE/VOO: campo "🪽 Altitude" no HUD do token e botão na
+  barra de ações (0 = chão, some o selo). O token mostra
+  "🪽+9m" ao lado do nome para todos; a distância vira 3D;
+  voando a 3 m ou mais, o movimento passa POR CIMA de paredes
+  e portas. Magia de voo (Voo etc.) já sobe o token para +9 m
+  ao ser aplicada; quando o voo acaba, ele desce.
+- ATAQUE DE OPORTUNIDADE COM OPÇÃO: ao SAIR do alcance de um
+  inimigo (arrastando ou por WASD/setas), quem tem direito
+  recebe a janela Usar/Passar (igual às reações) — nunca é
+  automático. Desengajar não provoca (Sentinela provoca);
+  inconsciente/atordoado não recebe; aceitar gasta a reação.
+  No multiplayer o mestre valida a oferta.
+- PAREDES AUTOMÁTICAS (sugestão, nunca silenciosa): mapas
+  gerados pelo VTT (🎲 Gerar mapa) já nascem com paredes que
+  bloqueiam movimento e visão. Para mapa importado (imagem),
+  o botão "🪄 Detectar paredes da imagem" (aba Cena) analisa
+  os pixels no navegador e desenha a sugestão em TRACEJADO
+  LARANJA: o mestre confere e clica em Aplicar ou Descartar.
+  Limite honesto: a detecção acerta melhor em mapas de
+  contraste forte (parede escura/fundo claro); mapa pintado/
+  fotográfico pode gerar sugestão ruim — por isso nada é
+  aplicado sem o clique do mestre. Movimento no chão respeita
+  parede (a opção "mestre atravessa paredes" da cena continua
+  existindo e vem ligada — desligue para testar a colisão).
+- ENCERRAR MAGIA/ÁREA (Fome de Hadar e similares): três
+  caminhos — (1) ficha do conjurador: "🧠 Encerrar
+  concentração" ou "✕ Encerrar área" na seção de efeitos;
+  (2) aba Cena do mestre: lista "🌑 Áreas de magia ativas"
+  com ✕ por área (funciona até para área antiga sem espelho
+  na ficha); (3) clicar no ✕ do efeito-espelho. Ao encerrar:
+  a área some do mapa, param os danos/gatilhos de turno,
+  saem as condições que ela criou e o chat registra.
+- TOKENS VISUAIS P/ TODOS: monstro com retrato na pasta
+  tokens/ usa o retrato (Goblin, Lobo Atroz...). Sem retrato,
+  o token é gerado: monstros por TIPO de criatura (cor+ícone:
+  dragão 🐲, morto-vivo 💀, fera 🐺...), NPC rápido por FUNÇÃO
+  (taverneiro 🍺, guarda 🛡️, cultista 🕯️, ferreiro 🔨...),
+  personagem sem foto pelo ícone da CLASSE (bruxo 🔮,
+  guerreiro ⚔️...) e iniciais do nome (2 palavras). O mestre
+  pode trocar a imagem de qualquer token no editor do token;
+  a troca é só daquele token/ficha.
+- COR POR PERSONAGEM: a cor da ficha aparece no anel do
+  token, na borda e no cabeçalho da janela de ficha, na faixa
+  da ficha na lista, no nome do rastreador de combate/janela
+  de turno e na barra de macros. Troque em "Cor do token" na
+  ficha (ou "Cor do anel" no editor do token): reflete em
+  tudo e sincroniza. Personagens novos já nascem com cores
+  distintas (paleta rotativa na criação guiada; monstro pela
+  cor do tipo; NPC rápido pela cor da função).
+
+
+VERSÃO 2026.12.27-anim4 (ataque de oportunidade na mesa REAL)
+================================================================
+Bug reportado pelo Nathan em batalha de verdade: ele arrastava
+um token para fora do alcance de um inimigo adjacente, em
+combate, e a oferta Usar/Passar do ataque de oportunidade NÃO
+aparecia — nem sinal. O recurso existia desde a anim2 e o
+teste dele passava, mas o teste chamava a função de movimento
+direto, num cenário idealizado. Na mesa real, TRÊS condições
+da detecção derrubavam a oferta em silêncio:
+
+1. INIMIGO FORA DA INICIATIVA NÃO OFERECIA. A detecção exigia
+   que o inimigo tivesse entrada no rastreador de combate;
+   token colocado depois que o combate começou (ou fora do
+   "adicionar todos") era descartado sem aviso. Agora: sem
+   entrada = reação DISPONÍVEL (só não oferece se a entrada
+   existe E a reação já foi gasta).
+2. DIAGONAL NÃO CONTAVA COMO ADJACENTE. O alcance era medido
+   em distância euclidiana arredondada: token na diagonal fica
+   a 2,0 m por essa conta, acima do alcance de 1,5 m — o
+   inimigo nunca era considerado "dentro do alcance", então
+   sair dele não disparava nada. Agora o alcance é medido na
+   GRADE (regra de quadrados do 5e: diagonal = 1 quadrado).
+3. TOKEN SEM FICHA NÃO PROVOCAVA. Quem andava sendo um token
+   sem personagem vinculado (ex.: cópia só de token) abortava
+   a detecção inteira no primeiro teste. Agora token sem
+   ficha provoca OA de qualquer inimigo com ficha — a oferta
+   continua sendo só uma pergunta; quem decide é o dono/mestre.
+
+De quebra, uma REDE DE SEGURANÇA: ao soltar o arrasto, a
+saída do alcance é reavaliada da posição inicial até a final
+(a proteção "1 oferta por par" impede duplicar quando a
+detecção passo a passo já ofereceu).
+
+Teste novo (test-oa-real): reproduz o cenário do Nathan pelo
+ARRASTAR de verdade no canvas (pointerdown/mousemove/
+pointerup) — inimigo fora da iniciativa, diagonal, token sem
+ficha, o inverso (monstro saindo do alcance do personagem) e
+o negativo (andar dentro do alcance não oferece). Falhava
+antes nas três variantes; passa depois. Bateria completa
+verde (15 arquivos de teste).
+
+VERSÃO 2026.12.27-anim3 (✕ da área NO MAPA + aba Cena consertada)
+================================================================
+- ✕ DIRETO NO MAPA: toda área de magia ativa (Fome de Hadar,
+  Escuridão, Teia...) mostra um botão ✕ vermelho colado à direita
+  do RÓTULO da área, sempre visível para o MESTRE durante o
+  combate — sem abrir ficha nem aba. Clicar no ✕ encerra a área
+  na hora (mesma ação dos outros caminhos: some do mapa, param
+  os danos/gatilhos, saem as condições, chat registra e
+  sincroniza). O clique no ✕ NÃO seleciona nem arrasta token
+  que esteja embaixo dele, e o cursor vira mãozinha sobre o ✕.
+  Jogador não vê o ✕ em área alheia (o conjurador continua
+  podendo encerrar a própria área pela ficha); a prévia "Ver
+  como jogador" também esconde o ✕.
+- ABA CENA — LISTA DE ÁREAS VOLTOU: a lista "🌑 Áreas de magia
+  ativas" (topo da aba Cena, com ✕ por área) existia, mas só
+  renderizava ao conjurar/encerrar uma área: com a mesa
+  recarregada e uma área já ativa, ela ficava VAZIA (nem o
+  título aparecia). Agora ela se atualiza ao ABRIR a aba Cena
+  e sempre que o formulário da cena é montado (recarregar a
+  mesa, trocar de cena).
+- PAINEL LATERAL — SCROLL VOLTOU: as abas do painel (Cena,
+  Chat, Combate...) não rolavam além da primeira tela: a página
+  crescia por baixo e o rodapé ficava inalcançável. Corrigido
+  o CSS (min-height:0 na página da aba): agora TODAS as abas
+  rolam até o fim normalmente, no PC e no celular.
+
+
+VERSÃO 2026.12.27-anim7 (ataque de oportunidade NPC x NPC +
+diagnóstico com motivo + janela de turno opt-in)
+================================================================
+- ⚔️ OA ENTRE MONSTROS (o bug real do Nathan): ele testou a
+  batalha com monstros lutando entre si — arrastou o Bugbear
+  (NPC) para longe da Mantícora (NPC) — e NADA acontecia. A
+  detecção tinha um filtro de "lado" pelo tipo da ficha
+  (jogador x NPC): dois NPCs eram tratados como ALIADOS e a
+  oferta morria em silêncio. Como não existe sistema de facção
+  no VTT, agora NPC x NPC TAMBÉM oferece o ataque de
+  oportunidade — quem decide é o mestre, que pilota os dois
+  lados (a janela é só uma pergunta: Atacar/Passar). Jogador x
+  jogador continua aliado, sem oferta. Os testes antigos não
+  pegavam porque só testavam personagem x monstro.
+- 🕵️ DIAGNÓSTICO DO OA (silêncio nunca mais): a varredura de
+  saída de alcance foi unificada (oaScanEnemies) — a MESMA
+  medida borda a borda decide a oferta e o diagnóstico. Se um
+  token sai do alcance de uma criatura e a oferta NÃO sai, o
+  mestre recebe no chat (mensagem secreta, só ele vê) o MOTIVO
+  exato: reação já gasta, Desengajar do alvo, token sem ficha
+  vinculada, criatura incapacitada/caída, sem ataque corpo a
+  corpo na ficha, diferença de altitude, ou aliado. No máximo
+  1 aviso igual a cada 8 segundos, para o chat não virar
+  enxurrada durante o arrastar.
+- 🪟 JANELA FLUTUANTE DE TURNO OPT-IN: ela estava atrapalhando
+  (o botão ⚔️ Turno fixo ficava SOBRE as abas do painel, no
+  canto superior direito). Agora: o botão ⚔️ Turno fica no
+  topo do MAPA (no celular, embaixo à esquerda); a janela
+  começa FECHADA sempre — só abre pelo botão e, ao fechar,
+  some de vez até abrir de novo; a posição é presa à área do
+  mapa (não cobre o painel) e posição/tamanho/minimizada são
+  lembrados neste navegador; minimizar reduz a janela à
+  barrinha do título; e o fundo da janela não captura clique
+  nenhum — só a janelinha em si, então as abas Chat/Combate/
+  Personagens/Compêndio/Diário/Cena clicam normalmente com
+  ela aberta. A barra de turno no topo (anim6) continua sendo
+  a vista principal do combate.
+
+
+VERSÃO 2026.12.27-anim6 (barra de turno no topo + foto da
+espécie definida pelo mestre)
+================================================================
+- ⚔️ BARRA DE TURNO NO TOPO (estilo Foundry): com o combate
+  ativo, uma faixa aparece no TOPO do mapa com os RETRATOS de
+  todos os combatentes na ordem da iniciativa, o número da
+  RODADA e o turno atual destacado (anel dourado). Vale para
+  mestre e jogadores (o jogador só vê quem ele pode ver no
+  mapa). O JOGADOR encerra o PRÓPRIO turno pela barra, com o
+  botão "⏭ Encerrar meu turno" quando é a vez dele; o MESTRE
+  clica num retrato para selecionar o token e avança o turno
+  pelo botão "⏭ Próximo". Ao encerrar o combate, a barra some.
+  É só uma vista nova do MESMO combate da aba ⚔️ Combate e da
+  janela flutuante de turno — nada de estado duplicado.
+- 🖼️ FOTO DA ESPÉCIE DEFINIDA PELO MESTRE: no Compêndio (só o
+  mestre vê), cada monstro ganhou "Definir/Trocar foto da
+  espécie": você envia UMA imagem e ela vale para todos os
+  monstros daquela espécie. A foto da espécie tem precedência
+  sobre o retrato padrão (ex.: a arte pintada do Ogro) e sobre
+  o token gerado; "↩️ Remover foto" volta ao padrão. Monstros
+  colocados DEPOIS já nascem com a foto, e os que JÁ ESTÃO em
+  cena usando a arte da espécie são atualizados na hora —
+  retrato individual trocado à mão num monstro específico NÃO
+  é sobrescrito. A foto fica salva no acervo da mesa
+  (S.monsterPhotos) e sincroniza: o jogador vê a foto nos
+  tokens e na barra de turno (o acervo em si é só do mestre).
+  A imagem enviada é reduzida para 256×256, como os retratos
+  de token.
+
+
+VERSÃO 2026.12.27-anim5 (multiataque personalizado + alcance
+com criatura Grande)
+================================================================
+- 🔁 MULTIATAQUE PERSONALIZADO (pedido do Nathan): além dos 4
+  monstros com o traço oficial "Ataque múltiplo" (Veterano,
+  Cavaleiro, Gladiador, Capitão Bandido), agora o MESTRE monta
+  a própria sequência em QUALQUER ficha de NPC/monstro. Na
+  ficha, logo abaixo dos ataques, a seção "🔁 Multiataque
+  personalizado": escolhe ataques que o monstro JÁ TEM, define
+  a quantidade de cada um (ex.: 2× Cimitarra + 1× Mordida),
+  adiciona/remove passos e ajusta as quantidades. Fica salvo
+  NAQUELA ficha — um Goblin chefe com multiataque não muda os
+  outros goblins. Com a sequência salva, o botão 🔁 Multiataque
+  aparece na barra de ações do token igual ao oficial: 1 clique
+  executa todos os ataques no alvo 🎯, gastando 1 ação, com
+  animações, dados na tela e o dano de monstro escondido dos
+  jogadores como sempre.
+  PRECEDÊNCIA: se o monstro tem traço oficial E o mestre monta
+  um personalizado, vale o PERSONALIZADO (é a vontade do mestre
+  naquela ficha); apagando o personalizado (🧹 na seção), o
+  oficial volta a valer. Nunca aparecem dois botões.
+  Personagem de jogador NÃO ganha multiataque personalizado —
+  ele tem Ataque Extra pelas regras da classe. O jogador não
+  vê nem edita a configuração: no pacote que chega pra ele, a
+  ficha do monstro continua sendo só o cartão visível de
+  sempre; ele só vê o resultado em combate.
+- 📏 ALCANCE COM CRIATURA GRANDE (bug do Nathan): o ataque do
+  Bugbear não funcionava encostado numa Mantícora porque a
+  distância era medida pelo CENTRO do token grande. Agora a
+  distância entre tokens é medida na GRADE, BORDA A BORDA
+  entre os espaços ocupados: Médio ocupa 1×1, Grande 2×2,
+  Enorme 3×3. Tokens estão adjacentes (1,5 m) quando qualquer
+  quadrado de um encosta — inclusive na diagonal — em qualquer
+  quadrado do outro; a 1 quadrado real de distância da borda,
+  são 3,0 m (fora do corpo a corpo). A medida nova vale em
+  TUDO que usa distância: ataque corpo a corpo e à distância,
+  ataque de oportunidade (sem regredir o conserto da diagonal
+  da anim4), magias de toque/alcance e a distância exibida na
+  ficha. A altitude (voo) continua contando em 3D como antes.
+- 🎨 RETRATOS PINTADOS POR ESPÉCIE (lote 1): Mantícora,
+  Bugbear, Ogro e Minotauro ganharam retrato pintado de
+  verdade (pasta tokens/monstros/), registrado como retrato
+  padrão da espécie no mesmo mecanismo dos retratos que já
+  existiam (TOKEN_ART): todo monstro dessas espécies colocado
+  no mapa já nasce com a foto, e tokens antigos sem imagem
+  própria herdam o retrato ao carregar a mesa. Os próximos
+  lotes de arte entram do mesmo jeito, espécie por espécie.
+
+VERSÃO 2026.12.27-anim8 (ataque de oportunidade gasta a REAÇÃO,
+não a ação + OA para todos os inimigos ao redor)
+- ⚔️ OA NÃO COBRA AÇÃO (bug do Nathan, com print): a janela de
+  oportunidade abria, ele clicava "Atacar (reação)" e o sistema
+  bloqueava — "já usou a ação neste turno". A execução caía no
+  pipeline normal de ataque, que cobra a ação quando é o turno
+  do atacante. Agora o ataque vindo de uma oferta de OA aceita
+  é marcado como ataque de REAÇÃO do começo ao fim:
+  * NÃO é bloqueado por "já usou a ação" — nem quando o inimigo
+    se moveu durante o turno do próprio atacante (o mestre
+    arrasta a Mantícora na vez do Bugbear, que já atacou, e o
+    OA dele sai);
+  * gasta a REAÇÃO de quem ataca (uma vez) e NÃO consome a
+    ação nem os ataques do turno — aceitar um OA com a ação
+    livre deixa a ação livre;
+  * segue valendo o resto: alcance, Desengajar do alvo (salvo
+    Sentinela), rolagem/animação/dados e crítico normais.
+  A marca de reação só nasce dentro do fluxo legítimo: a
+  oferta pendente é validada em resolveOA (dono da ficha,
+  oferta, alcance) e o caminho remoto de ataque comum monta
+  os parâmetros SEM a marca — jogador não forja ataque grátis.
+  Ataque normal pela barra de ações continua cobrando ação.
+  As outras reações ofensivas (Repreensão Infernal,
+  Contramágica, Escudo Arcano, Absorver Elementos, Queda
+  Suave) já passavam pelo caminho de magias de reação, que só
+  bloqueia com a reação já gasta — conferido, sem mudança.
+- 👥 OA PARA TODOS OS INIMIGOS AO REDOR: se quem se move sai
+  do alcance de vários inimigos, TODOS os elegíveis recebem a
+  oferta — um por inimigo, cada um com a sua reação. Ex.:
+  personagem sai do meio de 3 monstros → 3 ofertas; cada um
+  decide Atacar/Passar; quem ataca gasta a própria reação,
+  quem passa não gasta nada, e nenhuma oferta se perde
+  resolvendo outra. A detecção varre todos os tokens (não
+  para no primeiro) e a dedupe é por par (quem sai × inimigo).
+- 🚫 REAÇÃO GASTA NÃO RECEBE OFERTA: quem já usou a reação
+  neste turno é pulado em silêncio — a janela não abre pra
+  ele; só o diagnóstico secreto do mestre registra o motivo
+  "reacao-gasta". Vale também depois de atacar num OA: a
+  mesma criatura não recebe 2ª oferta no mesmo turno, nem
+  quando um OUTRO personagem sai do alcance dela (a trava é
+  a reação gasta, não a dedupe por par).
+- ↖️ FERRAMENTA SELECIONAR (pedido do Nathan, padrão Foundry):
+  botão novo no TOPO da barra de ferramentas da esquerda.
+  Com ela ativa: clicar num token seleciona SÓ ele (a ficha e
+  a barra de ações abrem, como no clique do Mover), arrastar
+  num token NÃO move ele (selecionar ≠ mover), e arrastar no
+  fundo faz a caixa de seleção múltipla direto, sem precisar
+  de Shift. Ctrl/Cmd+clique alterna token no grupo, igual ao
+  Mover. Mover token continua exclusivo da ferramenta Mover;
+  o ✕ de encerrar área no mapa funciona nas duas.
+
+VERSÃO 2026.12.27-anim9 (modo de mira: atacar SEM ficar
+marcando e desmarcando o alvo 🎯)
+- 🎯➡️🖱️ MIRA DIRETA (pedido do Nathan): clicar num ATAQUE
+  (arma, desarmado), numa MAGIA ofensiva/de alvo ou no
+  MULTIATAQUE, SEM alvo marcado, entra no MODO DE MIRA:
+  * os tokens DENTRO DO ALCANCE daquele ataque/magia ficam
+    DESTACADOS no mapa com um anel lima brilhante (diferente
+    da seleção ciano, do alvo 🎯 vermelho e do turno âmbar);
+  * os tokens FORA do alcance ficam ESMAECIDOS;
+  * clicar DIRETO num token destacado executa o ataque/magia
+    nele, na hora — sem marcar 🎯 antes;
+  * com vários alvos possíveis, é só clicar no que você quer;
+  * Esc, botão direito ou clicar de novo no mesmo ataque
+    CANCELA a mira sem gastar ação, espaço nem rolagem.
+  Vale na barra de ações do token, na ficha (ataques e
+  magias), nas macros e nos ataques de monstro/NPC do mestre.
+  O alcance é o de sempre (borda a borda, com altitude 3D) e
+  todas as validações continuam valendo (economia do turno,
+  linha de visão, CA, espaços) — a mira só troca o JEITO de
+  escolher o alvo, não as regras.
+- 🔁 MULTIATAQUE PELA MIRA: o botão 🔁 sem alvo marcado
+  entra na mira com o alcance da sequência; clicar no alvo
+  executa a sequência inteira nele, gastando 1 ação. Com
+  alvo 🎯 marcado, continua executando direto nele.
+- 🌋 MAGIAS DE ÁREA: seguem com o molde no mapa (clicar na
+  magia posiciona o centro), agora com a MESMA aparência da
+  mira de alvo: mesmo cursor de mira e mesmo bloqueio dos
+  painéis enquanto posiciona; Esc cancela sem gastar espaço.
+- 🎯 O alvo 🎯 NÃO morreu: quem já tiver um alvo marcado
+  ataca/conjura direto nele, como antes (e ele continua sendo
+  o alvo padrão de macros e do multiataque). A mira é local:
+  não sincroniza — só o ataque resolvido vai pros jogadores,
+  e o jogador só vê destacado na mira o que ele pode ver
+  (token oculto ou na névoa nem aparece, nem esmaecido).
+
+VERSÃO 2026.12.27-anim10 (alvo 🎯 de UM USO: a marca some
+sozinha depois que o ataque/magia resolve)
+- 🎯🧹 MARCA QUE SE LIMPA (pedido do Nathan): antes, o alvo
+  marcado FICAVA marcado — o ataque seguinte caía no alvo
+  antigo e era preciso desmarcar na mão. Agora, quando um
+  ataque (arma ou desarmado), uma magia de alvo ou um
+  MULTIATAQUE RESOLVE de verdade contra o alvo marcado, a
+  marca daquele atacante sobre aquele token some sozinha:
+  o próximo ataque volta a entrar em mira (ou executa no
+  próximo alvo que você marcar/clicar), sem desmarcar nada.
+  Vale também p/ o alvo que a própria mira marca ao clicar:
+  ele executa e já sai limpo.
+- 🎯🧲 QUANDO NÃO LIMPA: se o ataque/magia for BLOQUEADO
+  antes de acontecer (fora de alcance, sem linha de visão,
+  ação já usada, sem espaço de magia) ou a mira for
+  cancelada (Esc), a marca FICA — nada foi gasto nem rolado.
+  Míssil Mágico e magias de vários alvos limpam só no FIM,
+  ao confirmar a distribuição e a magia resolver. Magia
+  segurada por uma janela de Contramágica só limpa quando
+  ela realmente resolve (se for contramagicada, a marca fica).
+- 🎯👥 MARCA É POR USUÁRIO: a marca guarda quem marcou
+  (mestre e cada jogador têm a sua). Resolver um ataque só
+  limpa a marca de quem atacou, sobre o token atingido —
+  a marca de outro jogador sobre o mesmo monstro, e as suas
+  marcas sobre outros tokens, continuam intactas.
+
+VERSÃO 2026.12.27-anim11 (compêndio de monstros fora da visão
+do jogador de verdade + LIMITE de personagens por jogador)
+- 👁️🚫 COMPÊNDIO NA VISÃO DO JOGADOR (correção do relato do
+  Nathan: "to na visão do jogador e ele vê o compêndio"):
+  a lista de monstros já não renderizava p/ jogador desde a
+  fix3, MAS a prévia "👁️ Ver como jogador" mostrava os
+  controles do compêndio de monstros ESMAECIDOS (filtros de
+  ND/tipo/ambiente com todas as opções legíveis e o seletor
+  "Adicionar magia à ficha de") — dava p/ ver a estrutura
+  inteira do compêndio de monstros, e o mesmo valia p/ as
+  abas Diário e Cena. Agora a prévia é FIEL: tudo que é do
+  mestre some de verdade (display:none), igual à sessão real
+  do jogador. E a aba do compêndio ganhou trava própria:
+  fora da visão do mestre, os controles de monstro/mestre
+  somem por regra da própria aba, sem depender da classe do
+  body; o seletor de ficha nem é montado no DOM do jogador.
+  Resultado: jogador (real ou prévia) consulta as MAGIAS
+  normalmente e não vê NADA de monstro — sem seção, sem
+  busca/filtros de monstro, sem foto de espécie, sem botão
+  de adicionar magia à ficha nem de colocar monstro no mapa.
+  Na visão do mestre, tudo continua igual.
+- 🧙🔢 LIMITE DE PERSONAGENS POR JOGADOR (estilo Roll20):
+  cada jogador pode ter NO MÁXIMO 1 personagem de jogador.
+  Tentou criar outro, a criação é bloqueada com a mensagem
+  "Você já tem 1 personagem — seu limite é 1. Peça ao
+  mestre para liberar outro (👥 Usuários)." O bloqueio vale
+  na abertura do assistente guiado, na criação em si e na
+  VALIDAÇÃO DO MESTRE: um charCreate enviado por fora é
+  recusado pelo cliente do mestre, com aviso secreto no
+  chat dele — não dá p/ furar pelo console/rede.
+- 👥🎚️ CONTROLE DO MESTRE: no cartão de cada jogador em
+  👥 Usuários há o campo "Limite de personagens deste
+  jogador" (padrão 1, até 10) mostrando quantos ele tem.
+  Subiu p/ 2, ele cria o segundo; o terceiro volta a
+  bloquear. O limite viaja na sincronização, então o
+  aparelho do jogador já sabe o dele.
+- 🧾 DONO DO PERSONAGEM: personagem criado pelo jogador
+  (local ou validado pelo mestre) e personagem vinculado
+  a ele em 👥 Usuários ganham dono registrado — é isso que
+  o limite conta, mesmo se o vínculo "atual" trocar.
+  Desvincular pelo painel devolve o personagem à mesa.
+- ⬇️ REDUZIR NÃO APAGA: se o mestre baixar o limite de
+  quem já tem mais personagens, ninguém é apagado — o
+  jogador só não cria outro enquanto estiver acima.
+  NPCs e monstros são do mestre e NÃO contam: o mestre
+  cria quantos quiser, como sempre.
+
+VERSÃO 2026.12.27-anim12 (características de classe FUNCIONAIS
++ ficha estilo Foundry com 📌 fixados + CA/ataques calculados)
+- ⚡ CARACTERÍSTICAS DE CLASSE QUE APLICAM (auditoria completa
+  a partir do relato do Nathan: a FÚRIA não aparecia e o que
+  existia era só contador + texto 📖 "mestre conduz"). Agora
+  cada classe tem botões que APLICAM o efeito, na barra de
+  ações do token (seção ⚡ Características de classe) e na
+  ficha (seção ⬆️ Progressão):
+  🔥 Bárbaro: FÚRIA como ação bônus (usos por nível — 3 no
+  nv 5; +2/+3/+4 de dano corpo a corpo com FOR; resistência
+  a contundente/perfurante/cortante; vantagem em testes e
+  salvaguardas de FOR; dura 1 min e acaba sozinha se passar
+  o turno sem atacar nem sofrer dano; botão de encerrar;
+  descanso longo repõe) e Ataque Descuidado (vantagem nos
+  ataques, inimigos com vantagem contra ele até o próximo
+  turno); Crítico Brutal entra automático no crítico.
+  ⚔️ Guerreiro: Surto de Ação devolve a ação no turno;
+  Retomar o Fôlego cura 1d10+nível como ação bônus.
+  🥷 Ladino: Ação Ardilosa (Disparada/Desengajar/Esconder
+  como AÇÃO BÔNUS) e Ataque Furtivo AUTOMÁTICO (acuidade ou
+  distância + vantagem OU aliado adjacente ao alvo; 1×/turno).
+  👊 Monge: ataque desarmado com o DADO de Artes Marciais
+  por nível (nada de 📖), Golpe bônus após Atacar, e Ki:
+  Rajada de Golpes (2 golpes), Defesa Paciente (Esquiva) e
+  Passo do Vento (Disparada+Desengajar), 1 ki cada.
+  🎵 Bardo: Inspiração concede o dado (d6→d12 por nível) ao
+  aliado marcado, usos = mod. CAR.
+  ✝️ Clérigo: Canalizar Divindade = Expulsar Mortos-Vivos
+  automático (resistência de SAB de cada morto-vivo a 9 m;
+  quem falha fica expulso; Destruir Mortos-Vivos por nível
+  entra junto). Paladino: Imposição de Mãos cura da reserva
+  e Canalizar gasta o uso (efeito do juramento é do mestre).
+  🐺 Druida: Forma Selvagem DE VERDADE — vira a fera (PV,
+  CA, deslocamento e ataques da forma; dano cai nos PV da
+  forma e o excedente atravessa; forma cai a 0 PV ou pelo
+  botão de voltar). Formas por ND/nível (Círculo da Lua
+  amplia e usa ação bônus).
+  ✨ Feiticeiro: Fonte de Magia converte pontos↔espaços nos
+  dois sentidos (espaço criado some no descanso longo).
+  📖 Mago: Recuperação Arcana devolve espaços no descanso
+  curto (soma até metade do nível).
+  Bruxo: Invocações e Pacto da Lâmina já eram funcionais e
+  continuam. O genuinamente narrativo segue 📖 (Sentido de
+  Perigo, Evasão, Indomável, Frenesi do Berserker etc.).
+  Tudo validado também no cliente do MESTRE: característica
+  de jogador passa pela mesma checagem de classe/nível/
+  recurso/economia — não dá p/ forjar pela rede.
+- 📌 FICHA ESTILO FOUNDRY: característica, magia e ataque
+  têm botão 📌 na ficha p/ FIXAR na barra de ações do token,
+  na ordem fixada, sempre à mão no combate. O personagem já
+  NASCE com as habilidades principais da classe fixadas
+  (bárbaro nasce com a Fúria fixada). Desafixar só tira da
+  barra — a habilidade continua na ficha. Fixados salvam
+  na ficha e sincronizam.
+- 🛡️ CA SEMPRE CALCULADA (especificação do Nathan, teste com
+  bárbaro Golias nv 5): CA = armadura equipada + escudo +
+  atributos, com DEFESA SEM ARMADURA (bárbaro 10+DES+CON;
+  monge 10+DES+SAB, sem escudo). Na ficha, "🛡️ Armadura
+  equipada" + checkbox de escudo: trocar armadura/escudo ou
+  mudar DES/CON/SAB recalcula a CA na hora, na ficha E no
+  token. Sem armadura → Defesa sem Armadura; com armadura →
+  CA da armadura (+ DES conforme o tipo); escudo +2 nos
+  dois modos. Nada de CA fixa antiga guardada.
+- 🗡️ ATAQUE E DANO SEMPRE CALCULADOS: arma do catálogo usa
+  o atributo ATUAL (FOR; DES em arma de acuidade quando
+  maior; monge usa o maior nas armas dele; arma do pacto
+  usa CAR) + proficiência no acerto e o mesmo modificador
+  no dano. Mudou a FOR, o acerto e o dano mudam sozinhos,
+  sem editar a arma. Editar bônus/dano na mão na ficha
+  desvincula a arma do catálogo de propósito (vira ataque
+  personalizado, avisado na tela). Ataque desarmado: FOR +
+  proficiência, dano 1+FOR (monge: dado de artes marciais).
+- 🧭 SUBCLASSE É A DA FICHA: o Caminho Primordial (e os
+  equivalentes das outras classes) mostra a subclasse
+  SALVA na ficha — nome e texto dela. Corrigida a causa do
+  "apareceu Totem sem eu escolher": criação, subida de
+  nível e até a validação do mestre IMPUNHAM a primeira
+  subclasse da lista quando vinha vazio. Agora: sem escolha
+  explícita, fica sem subclasse e a ficha convida a
+  escolher — nunca assume caminho nenhum. Trocar a
+  subclasse na ficha troca nome e características juntos.
+- 🖼️ RETRATOS LIGADOS: os retratos pintados de goblin,
+  hobgoblin, orc, kobold, troll, esqueleto, zumbi, aparição,
+  carniçal, espectro, múmia e lobo atroz viraram o retrato
+  padrão da espécie (pasta tokens/monstros/), e os retratos
+  de papel cultista, bandido, assassino e guarda real
+  (tokens/npcs/) idem — monstro/NPC colocado com esse nome
+  já nasce com a foto. A foto de espécie definida pelo
+  mestre no Compêndio continua tendo precedência.
+
+VERSÃO 2026.12.27-anim13 (FICHA PERGAMINHO obrigatória +
+auditoria de metades: Fúria 10 rodadas, Metamagia de verdade)
+- 🪟 FICHA DO PERSONAGEM REFEITA (pedido do Nathan com print
+  do modelo Foundry: "se a ficha continuar igual, a tarefa
+  não foi feita"). A janela da ficha agora é CLARA:
+  fundo pergaminho #e9e4d8, texto escuro #1f1b16, detalhes
+  em vinho #7a2e1f — só a barra de título continua escura.
+  Cabeçalho: retrato QUADRADO, nome grande, linha com
+  raça · classe (subclasse) · antecedente e a linha de
+  status PV · CA · Iniciativa · Deslocamento · Proficiência.
+  ABAS de verdade: Principal, Inventário, Características
+  e Biografia — só o conteúdo da aba ativa aparece.
+  Na PRINCIPAL: os 6 atributos numa única linha (modificador
+  grande, valor embaixo) e, abaixo, PERÍCIAS à esquerda e
+  ATAQUES E RECURSOS à direita (ataques, desarmado, Fúria e
+  as demais características usáveis, com contadores e o
+  📌 fixar de sempre). Todos os campos que existiam
+  continuam, redistribuídos entre as abas: equipamentos,
+  armadura/escudo e magias no Inventário; características
+  de classe/raça, talentos e textos em Características;
+  notas e história na Biografia.
+  ARQUIVOS MUDADOS NESTA VERSÃO (ficha + auditoria):
+  css/vtt.css (tema pergaminho, abas e colunas da ficha),
+  js/05-classes-criacao.js (charCardHtml: monta a ficha
+  nova com cabeçalho, abas e as duas colunas),
+  js/03-combate-magias.js (Fúria/Metamagia/economia abaixo),
+  js/01-base-dados.js (uid sem colisão — ver abaixo),
+  js/02-mapa-interacao.js (seletor de Metamagia na
+  barra de ações), js/06-login-rede.js (APP_BUILD
+  2026.12.27-anim13 e repasse validado do campo
+  metamagic nas ações remotas do jogador),
+  sw.js (cache vtt-balthazar-v20-20261227-anim13),
+  LEIA-ME.txt (esta seção).
+- 🔥 FÚRIA — TETO DE 10 RODADAS PROVADO: a duração de
+  1 minuto já era registrada na ativação (expira no início
+  do turno em que completam 10 rodadas, com o aviso
+  "a fúria acabou (1 minuto)" no chat). O que faltava era
+  a fúria SOBREVIVER até lá: a checagem de ociosidade
+  lia as marcas de ataque/dano com `||-1`, e o turno 0
+  (o da ativação) é falsy — dano sofrido no turno em que
+  entrou em fúria era lido como "nenhum" e a fúria caía
+  no turno seguinte. Corrigido com leitura nullish das
+  marcas. Fúria Persistente (nv 15+) segue respeitada.
+- 🎯 ATAQUE DESCUIDADO conferido nos DOIS sentidos (já
+  estava certo desde a anim12): o bárbaro ataca com
+  vantagem E quem ataca ele também rola com vantagem
+  até o próximo turno dele. Teste com os dois lados.
+- 🔮 METAMAGIA DO FEITICEIRO DE VERDADE (auditoria
+  pedida pelo Nathan): as 8 opções APLICAM o efeito e
+  cobram os pontos oficiais — Acelerada 2 (magia de
+  1 ação vira ação bônus; é a metamagia que paga pela
+  2ª magia com espaço no turno, então não cai na regra
+  das 2 magias — magia de ação bônus natural continua
+  travada por ela), Sutil 1, Distante 1 (alcance ×2;
+  toque vira 9 m), Duplicada = nível da magia (mira de
+  2 alvos), Intensificada 1 (rerrola até mod. de CAR
+  dados de dano, do menor), Cuidadosa 1 (aliado passa
+  no save), Elevada 3 (desvantagem no save do alvo),
+  Prolongada 1 (duração ×2). Validação anti-forja no
+  mestre, como as demais ações de jogador.
+- 🐛 UID SEM COLISÃO (js/01): o uid era só
+  Math.random — duas magias/fichas sem id podiam ganhar
+  o MESMO id e o find por id resolvia a magia errada
+  (a auditoria pegou: conjurar a magia de save executou
+  a de ataque, a primeira da lista). Agora o uid junta
+  relógio + contador + aleatório.
+- 🎵 INSPIRAÇÃO DE BARDO SOMÁVEL SOZINHA: o dado de
+  inspiração concedido a um aliado agora SOMA sozinho
+  na próxima rolagem dele (teste de atributo/perícia/
+  salvaguarda/ataque) e é consumido — antes ficava só
+  marcado "o mestre soma".
+- ✋ IMPOSIÇÃO DE MÃOS completa: além de curar da
+  reserva, cura ENVENENADO (ou doença, pela condução
+  do mestre) gastando 5 PV da reserva, sem curar PV.
+- 🌙 FORMA SELVAGEM — Círculo da Lua NÃO é mais isento
+  das travas: forma com voo só no nv 8+ e natação no
+  nv 4+, para TODO druida (a Lua só melhora o ND e usa
+  ação bônus, como já estava).
+- 🔍 PENTE-FINO DAS OUTRAS CLASSES (conferido item a
+  item no código e nas suítes anim12/anim13): Ataque
+  Furtivo (vantagem OU aliado adjacente, acuidade ou
+  distância, 1×/turno, dobra no crítico) ✅ já tinha;
+  Ação Ardilosa como ação bônus ✅; Ki completo —
+  Golpe bônus pós-Atacar, Rajada (1 ki, 2 golpes),
+  Defesa Paciente (1 ki, Esquiva), Passo do Vento
+  (1 ki, Disparada+Desengajar) ✅; Expulsar
+  Mortos-Vivos (save de SAB de cada morto-vivo a 9 m,
+  Destruir por ND) ✅; Surto de Ação devolve SÓ a ação
+  (não devolve a ação bônus) ✅; Retomar o Fôlego como
+  ação bônus, 1× por descanso curto ✅. Segue 📖 de
+  propósito (narrativo, sem efeito objetivo simples):
+  efeito específico do Canalizar de cada Juramento do
+  Paladino, Sentido Divino, Indomável (só contador) e
+  os passivos já marcados com 📖 na ficha.
+
+============================================================
+VERSÃO 2026.12.27-anim14 (LAYOUT LIMPO da mesa + ficha sem
+grade de espaços p/ quem não conjura)
+============================================================
+O Nathan aprovou trocar o layout pelo modelo mais limpo
+("muita informação na tela"). A ficha pergaminho da anim13
+fica como está; este pacote é a MESA/interface geral.
+
+- 🗺️ MAPA RESPIRANDO: os dois painéis laterais RECOLHEM de
+  verdade — o ✕ no topo da barra de ferramentas (esquerda)
+  e o ✕ ao lado das abas do painel (direita) fazem o painel
+  SUMIR e o mapa ocupar o espaço. Para reabrir, abinhas
+  discretas nas bordas do mapa: 🧰 Ferramentas (esquerda)
+  e 💬 Painel (direita). A escolha fica salva neste
+  navegador. No celular nada muda (lá o painel já é gaveta
+  e as ferramentas já são sobrepostas).
+- 🎯 SÓ O ESSENCIAL FIXO no combate: mapa, barra de ações
+  do token selecionado e a barra de turno compacta. A
+  janela de turno continua opt-in (não abre sozinha).
+- 🏷️ ABAS COM NOME ESCRITO no painel direito: Chat,
+  Combate, Personagens, Compêndio, Diário e Cena (antes a
+  primeira chamava "Chat/Dados"; os nomes agora são os
+  combinados, com ícone + texto).
+- ☰ TOPO ENXUTO: os botões secundários do topo moram no
+  menu ☰ Mesa — Multiplayer, Pausar, Carta (handout),
+  Trilha, Usuários, Efeitos, Modo simples, Ajuda,
+  Exportar, Importar, Reiniciar, trocar o Fundo da cena e
+  o aviso "Mestre sem senha". No topo ficam só: mundo,
+  cenas, status online/versão/salvo, 👁️ Ver como jogador,
+  ☰ Mesa, quem está logado e Sair. NADA se perdeu: é os
+  mesmos botões (mesmos ids e funções), só mudaram de lugar.
+- 🧹 MODO SIMPLES continua funcionando igual.
+- 👁️ JOGADOR: mesma limpeza, sem ganhar acesso a nada de
+  mestre (botões de mestre seguem escondidos p/ ele, agora
+  dentro do menu).
+
+- ✨ FICHA — MAGIAS SÓ P/ QUEM CONJURA (item do print do
+  Bárbaro): a seção "✨ Magias e espaços" só mostra a grade
+  de espaços Nível 1–9, o bloco de conjuração (atributo,
+  CD, ataque mágico) e a Metamagia para quem conjura de
+  verdade: classe/subclasse conjuradora (incl. Cavaleiro
+  Arcano e Trapaceiro Arcano), Bruxo (pacto) ou quem TEM
+  magia/espaço com total > 0 na ficha. Bárbaro e outros
+  não-conjuradores NÃO veem mais a grade 1–9 toda zerada:
+  fica só o botão discreto "➕ Adicionar magia" (e a lista,
+  se um dia ele tiver alguma magia). Efeitos ativos
+  continuam aparecendo p/ qualquer um que esteja sob efeito.
+- 🎨 PERGAMINHO COERENTE: os cartões da grade de espaços
+  (.slotbox) tinham ficado ESCUROS sobre o fundo claro da
+  ficha — agora seguem o tema: fundo claro #f4efe3, borda
+  #b8ab90, bolinha de espaço com borda vinho #7a2e1f
+  (gasto = vermelho escuro). Conferida a ficha inteira:
+  os demais cartões já estavam no tema claro da anim13.
+
+ARQUIVOS MUDADOS (anim14):
+  index.html (botões ✕ Recolher/✕ do painel, abinhas
+  🧰 Ferramentas e 💬 Painel no palco, aba "Chat",
+  texto da Ajuda),
+  css/vtt.css (regras do layout limpo + .slotbox clara),
+  js/07-etapas4567.js (setupMesaMenu agrupando os
+  secundários no ☰ Mesa; nova setupLayoutPanels),
+  js/05-classes-criacao.js (seção de magias condicional
+  por isCasterChar),
+  js/06-login-rede.js (APP_BUILD 2026.12.27-anim14),
+  sw.js (cache vtt-balthazar-v21-20261227-anim14),
+  LEIA-ME.txt.
+
+BACKUP DO LAYOUT ANTIGO (p/ voltar se não gostar):
+  o zip íntegro da anim13 está guardado como
+  "layout-antigo" em
+  ~/workspace/rpg-tokens/antes-layout-anim14/vtt-layout-antigo-anim13.zip
+  (e a pasta completa em .../antes-layout-anim14/vtt-backup/).
+  Voltar = publicar esse zip no mesmo link, como sempre.
+
+TESTES: suíte nova test-layout-anim14.js (abas com nome,
+menu Mesa com os botões funcionando por clique real,
+painéis recolhendo/expandindo com clique real e a
+preferência salva, bárbaro sem grade e mago com grade
+clara funcional) + bateria completa verde.
+
+============================================================
+VERSÃO 2026.12.27-anim15 (TEMA DE CORES VINHO — fora o
+roxo da interface)
+============================================================
+Pedido do Nathan com print: várias coisas da interface
+estavam ROXAS (ex.: o botão "Normal" no cartão do
+personagem, destaques e seleções) e destoavam do tema
+novo (pergaminho + vinho). Agora o destaque da interface
+inteira é o VINHO #7a2e1f, com o tom de apoio #c65a3a
+(vinho claro) onde o vinho puro ficaria escuro demais
+sobre o fundo escuro (gradientes do título, da barra de
+XP e da logo).
+
+- 🍷 DESTAQUE VINHO EM TUDO: botões de estado ativo
+  (Normal/Vantagem/Desvantagem e qualquer botão ".on"),
+  aba de cena ativa, passos do assistente de criação,
+  escolhas marcadas (grade do assistente, subida de
+  nível), bordas de hover, bordas das janelas e painéis
+  (ficha, barra de ações, HUD do token, barra de
+  paredes, menu ☰ Mesa, modal de login/caixas, janela
+  de turno flutuante, gaveta do celular), brilhos e a
+  alça de redimensionar da ficha.
+- 🪟 DIÁLOGOS QUE TINHAM ROXO PRÓPRIO (estilo inline):
+  a JANELA DE REAÇÃO (borda, divisórias e o botão
+  "Usar reação"), o MODAL de gerar mapa/mundo, o BANNER
+  de "versão antiga" (fundo, botão Recarregar e o ✕) e
+  os botões de escolha do assistente (modo de bônus e
+  método de atributos) — todos em vinho agora.
+- 🗺️ MOLDURA DO MAPA: a GRADE e a BORDA da cena, que
+  eram roxo translúcido sobre o mapa, viraram vinho
+  translúcido — combinam com os mapas em tons quentes.
+- ✅ O QUE **NÃO** MUDOU (de propósito — cor com
+  significado, não enfeite):
+  * cores dos TIPOS DE DANO (necrótico e força são
+    lilás/roxo no dado e nos efeitos — é o código de
+    cor do tipo, igual em qualquer VTT);
+  * o projétil roxo do MÍSSIL MÁGICO (é dano de força);
+  * a zona de PERIGO (hazard) roxa no mapa, as PONTAS
+    das paredes roxas no editor e o retângulo de
+    COBRIR névoa roxo (revelar = ciano; trocar
+    confundiria a leitura);
+  * o CIANO da seleção/alcance no mapa, o LIMA da
+    mira, o VERDE/VERMELHO/ÂMBAR de cura/dano/turno;
+  * as CORES DE CADA PERSONAGEM/MONSTRO: a cor do
+    token é identidade de cada um (anel, retrato e
+    título da ficha usam a cor dele — quem já era
+    roxo continua roxo porque a cor é DELE, e dá p/
+    trocar na ficha em "Cor do token"); idem cores
+    de CLASSE (Bruxo roxo, Mago índigo...) e de TIPO
+    de monstro (morto-vivo lilás, aberração magenta)
+    no compêndio.
+
+ARQUIVOS MUDADOS (anim15):
+  css/vtt.css (--pur vira #7a2e1f; novo --pur2 #c65a3a
+  nos gradientes; aba de cena ativa; brilhos rgba
+  vinho; fundos quentes do botão da gaveta e da
+  janela de turno),
+  js/02-mapa-interacao.js (grade e borda da cena em
+  vinho translúcido),
+  js/03-combate-magias.js (janela de reação em vinho),
+  js/04-monstros-mundos.js (borda do modal de geração),
+  js/05-classes-criacao.js (botões de escolha do
+  assistente em vinho),
+  js/07-etapas4567.js (banner de versão antiga em
+  vinho),
+  js/06-login-rede.js (APP_BUILD 2026.12.27-anim15),
+  sw.js (cache vtt-balthazar-v22-20261227-anim15),
+  LEIA-ME.txt.
+  (Nas suítes de teste, só as strings de versão
+  anim14→anim15, como nos pacotes anteriores.)
+
+BACKUP pré-edição: pasta completa da anim14 em
+~/workspace/rpg-tokens/antes-tema-vinho-anim15/vtt-backup/.
+
+TESTES: suíte nova test-tema-vinho-anim15.js (varredura
+do CSS sem nenhum roxo de acento, estilo COMPUTADO do
+botão .on e da aba de cena ativa = vinho no DOM,
+diálogos inline sem roxo) + bateria completa: 31/31
+verdes (smoke + 30 suítes), sem regressão.
+
+============================================================
+ETAPA 7 — MULTICLASSE (PHB 2014, cap. 6)
+============================================================
+A ficha agora guarda a LISTA de classes: c.classes =
+[{key, level, subclass}] é a fonte da verdade. Nível total =
+soma das classes; bônus de proficiência pelo TOTAL. Os campos
+antigos (clsKey/cls/subclass/level/hitDiceType/hitDiceLeft)
+viram espelhos sincronizados da 1ª classe e do total — fichas
+antigas de classe única migram sozinhas, sem perder nada
+(atributos, PV, magias, recursos, subclasse, equipamento,
+pins e retrato ficam), e a migração é reversível (backup em
+antes-etapa7).
+
+- Subida de nível: o assistente abre a ESCOLHA de classe —
+  subir numa classe atual ou pegar uma classe NOVA (multiclasse).
+  Criação guiada continua com 1 classe.
+- Pré-requisitos do cap. 6 valem dos DOIS lados: p/ SAIR de
+  cada classe atual e p/ ENTRAR na nova (ex.: Guerreiro pede
+  FOR ou DES 13; Monge DES e SAB 13; Paladino FOR e CAR 13).
+  Sem o 13, a escolha é bloqueada com o motivo, inclusive na
+  validação do mestre (anti-forja).
+- Proficiências da multiclasse: SÓ as da tabela do PHB
+  (ex.: Ladino = armadura leve, 1 perícia da lista, ferramentas
+  de ladrão; Guerreiro = leve/média, escudos, armas simples e
+  marciais). NENHUMA resistência nova. A perícia concedida é
+  escolhida no assistente e validada.
+- PV e dados de vida POR CLASSE: subir usa o dado da classe
+  escolhida + CON; os dados restantes são controlados por tipo
+  (ex.: 3d10 + 2d8) e o gasto usa o maior dado disponível;
+  descanso longo devolve metade do total (mín. 1) aos pools.
+- Características, recursos, magias conhecidas/preparadas,
+  subclasse (uma por classe) e ASI/talento seguem o nível EM
+  CADA CLASSE (Guerreiro 3/Ladino 2 não tem o ASI de Guerreiro
+  4). Ataque Extra NÃO soma entre classes (vale o maior).
+- Conjuração combinada: nível de conjurador = completas ×1 +
+  Paladino/Patrulheiro ÷2 (p/ baixo) + EK/AT ÷3 (p/ baixo),
+  espaços pela tabela de multiclasse do PHB. Com UMA classe
+  conjuradora só, vale a tabela própria dela. Magias
+  conhecidas/preparadas continuam por classe.
+- Magia de Pacto do Bruxo fica SEPARADA: pool próprio
+  (c.pactSlots) exibido à parte na ficha, conjura qualquer
+  magia conhecida até o nível do pacto (seletor da ficha tem a
+  opção 🔮 pacto; sem espaço combinado livre, o pacto é o
+  transbordo automático) e volta TODO no descanso curto.
+- Defesa sem Armadura: só UMA fórmula vale — a da primeira
+  classe que a concede. Canalizar Divindade de Clérigo e
+  Paladino NÃO soma: viram dois recursos separados por origem
+  ("Canalizar Divindade (Clérigo)" / "(Paladino)"), exibidos
+  separados, e cada efeito gasta do pool da própria classe.
+
+============================================================
+CORREÇÃO FINAL 1 (29/12/2026) — build 2026.12.29-final1
+============================================================
+1) ARQUEIRO COMEÇA JOGANDO: quem cria personagem com arma de
+munição (arco, besta, funda) já nasce com 20 da munição dela no
+inventário (20 de cada, se tiver duas armas de munição). Ficha
+nova também nasce com as moedas médias do pacote da classe
+(Bárbaro 50 po, Bardo 125, Bruxo 100, Clérigo 125, Druida 50,
+Feiticeiro 75, Guerreiro 125, Ladino 100, Mago 100, Monge 13,
+Paladino 125, Patrulheiro 125) somadas às do
+antecedente. Ficha SALVA com arma de munição e zero dela ganha
+20 uma única vez (migração marcada); moeda NÃO é retroativa.
+2) SUSSURRO DE VERDADE FORA DO ESTADO: o texto do /s não viaja
+mais no estado da sala. Ele vai CIFRADO para o nó próprio
+sussurros (chave derivada da senha de cada usuário: cópia do
+remetente + cópia do destinatário; o mestre lê as duas) e cada
+aparelho só mostra os sussurros em que você é remetente,
+destinatário ou o mestre. PARA VALER NO FIREBASE: republique
+as regras (database.rules.json deste pacote) no console —
+passo a passo no relatório da entrega. Sem republicar, o app
+funciona igual (as regras antigas já liberam a sala inteira
+p/ quem está autenticado), só a validação de formato do nó
+novo fica de fora.
+3) ARMAS PADRONIZADAS: arma que ENTRA no personagem (criação,
+presente do mestre, loja, item mágico equipado, seletor
+"Adicionar arma" da ficha) já cria o ATAQUE dela pronto e
+calculado; arma que SAI leva o ataque gerado junto (ataque
+editado à mão fica). Na ficha, adicionar à mão é só o
+"Ataque especial/personalizado".
+3A) FIXAR MAIS: TODOS os botões de característica de
+classe/subclasse (incl. manobras do Mestre de Batalha e
+multiclasse) e as ações básicas (Disparada, Desengajar,
+Esquivar, Esconder-se, Ajudar, Preparar, Agarrar/Empurrar/
+Derrubar) têm 📍 p/ fixar na barra de ações e executam pelo
+mesmo caminho.
+3B) ÍCONES DAS ARMAS: cada arma tem um ícone desenhado (SVG)
+do seu tipo/tamanho — aparece na ficha, na barra de ações e
+no seletor. Ataque especial/personalizado escolhe o ícone
+numa galeria (armas + genéricos: fogo, gelo, raio, cura,
+veneno, magia, escudo, estrela, punho, flecha, caveira,
+folha) no campo "Ícone" do editor do ataque.
+
+============================================================
+CORREÇÃO FINAL 2 (29/12/2026) — build 2026.12.29-final2
+============================================================
+PACTO DO BRUXO: O LIVRO DAS SOMBRAS É SÓ DO TOMO.
+Bug: bruxo nível 3 que escolhia o Pacto da CORRENTE (o do
+familiar) era cobrado pelos 3 truques do TOMO no meio da
+subida/criação — o grupo de escolha dos truques nascia com
+"pacto ainda não escolhido" e o fluxo tratava isso como
+Tomo. Corrigido na fonte (choiceGroupsFor ganhou o pacto
+que está sendo escolhido no fluxo):
+- Corrente: NENHUM pedido de truque do Tomo — em troca, a
+  subida/criação pede a FORMA DO FAMILIAR (morcego, gato,
+  coruja... e as especiais da Corrente: Pseudodragão,
+  Diabrete, Quasit e Sprite). Ao conjurar Encontrar
+  Familiar, ele nasce na forma escolhida (as especiais
+  usam PV/CA/atributos/ataques do compêndio de monstros).
+- Lâmina: nenhum pedido de truque; a arma do pacto segue
+  como estava (nada muda).
+- Tomo: o pedido dos 3 truques aparece normal, os truques
+  entram na ficha funcionando; se ficar p/ depois, a
+  próxima subida reoferece.
+- Ficha SALVA de Corrente/Lâmina que ficou com o registro
+  dos truques do Tomo pendurado: ele some sozinho ao
+  carregar a ficha — sem apagar nenhum truque que o
+  personagem tenha de verdade por outra fonte (classe,
+  Iniciado em Magia, raça...).
+Teste: test-correcao-final2.js (38 verificações pelo
+caminho real, incl. o diálogo de subida clicando nos
+botões de pacto e a invocação do familiar Quasit).
+
+RAJADA MÍSTICA E A ESCALA DOS TRUQUES (mesma correção).
+Bug: a Rajada Mística do bruxo nível 10 saía com UM feixe
+só no uso comum, e os truques de dano NÃO escalavam — a
+fórmula rolava plana em qualquer nível (Raio de Fogo nv 17
+rolava 1d10). Duas frentes corrigidas:
+- Rajada Mística: os feixes seguem o nível TOTAL do bruxo
+  (1 até o 4, 2 no 5–10, 3 no 11–16, 4 no 17+), cada feixe
+  com ataque e dano próprios (1d10 de força). Sem alvo
+  marcado, conjurar abre a DISTRIBUIÇÃO de feixes (o mesmo
+  fluxo do Míssil Mágico): clica alvo por feixe, pode
+  repetir no mesmo ou espalhar. Com alvo marcado, todos os
+  feixes vão nele. Invocações valem POR FEIXE: Agonizante
+  soma CAR em cada um, Repulsora empurra 3 m por acerto,
+  Garra de Hadar puxa 3 m 1×/turno, Lança da Letargia corta
+  3 m de quem foi atingido.
+- Truques de dano ganham DADOS nos níveis 5/11/17 do
+  PERSONAGEM (nível total — multiclasse conta o total):
+  Raio de Fogo, Raio de Gelo, Toque Chocante, Toque Gélido,
+  Produzir Chama, Chicote de Espinhos (ataque); Chama
+  Sagrada, Jato Venenoso, Respingo Ácido, Zombaria Viciosa
+  (resistência). A rolagem mostra a nota "truque escalado".
+  Bordão Místico não escala (é dano de arma — certo assim).
+Teste: test-rajada-escala-final2.js (11 blocos pelo caminho
+real, incl. a mira de distribuição clicando nos tokens e
+multiclasse mago 3/guerreiro 2 escalando pelo total 5).
+
+CONCENTRAÇÃO AO TOMAR DANO — VERIFICADA, já funcionava.
+Pedido de conferência do Nathan: testado de ponta a ponta
+e estava COMPLETO, sem correção de código: dano em quem
+concentra gera o teste de CON com CD = maior entre 10 e
+metade do dano, um teste por instância de dano; falhou, a
+concentração cai (efeito nos aliados encerra, selo sai e a
+ÁREA some do mapa — testado com a Teia); Conjurador de
+Guerra dá vantagem; proficiência em CON e Resiliente (CON)
+somam no bônus; monstro/NPC concentrando também testa
+(mestre rola); PV zerado derruba na hora, sem teste; dano
+de Matador de Magos impõe desvantagem (anula com a
+vantagem do Conjurador de Guerra). O que faltava era um
+teste dedicado: test-concentracao-final2.js (9 blocos).
+
+CORREÇÃO FINAL 3 (29/12/2026) — build 2026.12.29-final3
+Cinco correções (NÃO publicada — aguardando revisão):
+1) SINCRONIZAÇÃO / MODO LOCAL (a prioridade): a config do
+   Firebase e o código da sala moram no localStorage DESTE
+   navegador (ou chegam pelo link de convite). Quem abre o
+   link puro num navegador novo entra em MODO LOCAL sem
+   perceber: cria a "senha do mestre", joga, e tudo fica só
+   no IndexedDB daquele navegador — em casa aparece outra
+   mesa. Agora: a tela de login avisa o modo local com a
+   consequência; dentro da mesa, um BANNER fixo mostra
+   "⚠️ MODO LOCAL — nada sincroniza" (ou "SEM CONEXÃO"
+   quando o Firebase está configurado mas bloqueado: auth
+   recusada ou CDN fora, que antes ficava em "Conectando…"
+   eterno). E uma GUARDA DE CONFLITO: navegador com mesa
+   local própria que conecta numa sala que já tem OUTRA
+   mesa NÃO publica por cima — a 1ª publicação espera a
+   assinatura da sala (fichas publicadas) e, havendo
+   divergência, fica segurada com banner de decisão
+   (exportar backup / manter a online / publicar a local
+   com confirmação forte). Nada é sobrescrito em silêncio.
+   RESGATE: o que foi criado num navegador local só existe
+   nele — ☰ Mesa → Exportar naquele navegador gera o
+   backup; Importar no navegador certo traz a mesa (o
+   Importar SUBSTITUI a mesa inteira: exporte a atual
+   antes). Não há fusão automática das duas mesas.
+2) CENA NOVA sem imagem travava em "Carregando mapa…":
+   o fundo agora distingue sem-imagem (aviso imediato
+   "Cena sem mapa — envie uma imagem ou desenhe", grade
+   usável com tokens/paredes/desenho), carregando de
+   verdade, carregada e ERRO de imagem (aviso, sem travar).
+   Vale p/ cena nova, troca de cena, jogador no sync e
+   mapa .uvtt sem imagem embutida (nasce cena em branco).
+3) CARACTERÍSTICAS DE CLASSE espremidas na barra de ações:
+   o pino de fixar das características nasceu sem a classe
+   que limita a largura dele (herdava 100% da barra) e
+   espremia o botão. Pino corrigido + listas da ficha
+   (classe/subclasse) com botão largo e pino estreito.
+4) BARRA DE ABAS quebrada: abas em linha única (rolam na
+   horizontal em tela estreita, sem quebrar/sobrepor);
+   botões de ação de cada aba numa linha própria abaixo
+   das abas; o "🛒 Loja e distribuição" mora dentro da
+   aba Cena (era ele o texto vazando sob as abas).
+5) ABA PERSONAGENS estourando a largura: a grade de 6
+   atributos em linha e as duas colunas da ficha eram da
+   JANELA flutuante (larga) e valiam também no painel de
+   330px — agora são só da janela; no painel, 3 colunas e
+   seções em largura cheia. Páginas de aba sem rolagem
+   horizontal; cartões/cabeçalhos/editores ajustados.
+   Causa comum dos itens 3–5: larguras mínimas maiores
+   que o painel sem regra de contenção.
+Testes: test-correcao-final3.js (itens 2–5, 49
+verificações) e test-sync-local-final3.js (item 1:
+rotas de modo local, banner, online com 2 clientes e a
+guarda de conflito, 27 verificações). Suíte completa
+verde (ver relatório vtt-final3-relatorio.md).
+
+CORREÇÃO FINAL 4 (29/12/2026) — build 2026.12.29-final4
+Barra de abas do painel (NÃO publicada — aguardando revisão):
+a rolagem horizontal que a final3 pôs na barra de abas
+escondia as abas DIÁRIO e CENA fora da tela (o print do
+Nathan mostrava só Chat, Combate, Personagens e Compêndio).
+Agora a barra é em DUAS LINHAS de 3 abas (flex-wrap):
+cada aba ocupa 1/3 da linha (flex:1 1 28%), as 6 ficam
+SEMPRE visíveis nos ~330px do painel, sem rolagem
+horizontal e sem voltar à sobreposição de rótulos de antes
+(rótulo em nowrap, fonte/padding menores nos painéis
+estreitos). A aba ativa virou VINHO cheio (fundo vinho,
+texto branco), óbvia nas duas linhas; o ✕ de recolher o
+painel fica no fim da segunda linha. As linhas de ações
+de cada aba (.tab-actions) seguem iguais.
+Auditoria: dentro do painel não restou nenhuma rolagem
+horizontal escondendo função — os únicos overflow-x:auto
+do CSS são overlays do MAPA (#turnBar e #macros, com
+barra de rolagem visível), que já eram assim.
+Teste: test-correcao-final4.js (41 verificações: CSS,
+largura estimada de cada rótulo na aba de ~110px, clique
+real nas 6 abas e a auditoria de rolagem). Pins de CSS
+da final3/etapa3 atualizados p/ a regra nova (mudança
+intencional). Suíte completa verde (ver relatório
+vtt-final4-relatorio.md).

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VTT Balthazar — As Chaves de Cinza</title>
+<meta name="theme-color" content="#e9e4d8">
+<meta name="description" content="Mesa virtual de RPG D&D 5e em português, com mapa, fichas, combate e multiplayer opcional.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<link rel="stylesheet" href="css/vtt.css">
+</head>
+<body>
+<div id="topbar">
+  <h1>⚔️ VTT Balthazar</h1>
+  <div id="topMenu">
+  <span id="worldChip" class="gm-only" title="Mundo/campanha ativo (troque em Cena → Criar mundo/campanha)" style="font-size:12px;color:#7a2e1f;border:1px solid var(--line);border-radius:20px;padding:5px 10px;white-space:nowrap">🌍 As Chaves de Cinza</span>
+  <span id="sceneTabs" class="row" style="flex:none" title="Cenas da mesa (o mestre troca de cena)"></span>
+  <button id="btnNewScene" class="gm-only" title="Criar uma cena nova (só o mestre)">+ Cena</button>
+  <label class="gm-only" style="margin:0" title="Trocar a imagem de fundo da cena atual">Fundo: <input type="file" id="bgUpload" accept="image/*" style="width:170px"></label>
+  <span style="flex:1"></span>
+  <span id="syncStatus" title="Estado da conexão multiplayer">⚪ Local</span>
+  <button id="btnMulti" class="gm-only" title="Configurar multiplayer (Firebase) e convidar jogadores">🌐 Multiplayer</button>
+  <button id="btnPause" class="gm-only" title="Pausar o jogo: jogadores veem 'Jogo pausado' e não conseguem mover (só o mestre)">⏸️ Pausar</button>
+  <button id="btnPreview" class="gm-only" title="Ver o mapa exatamente como os jogadores veem: névoa preta sólida e sem tokens ocultos (só o mestre)">👁️ Ver como jogador</button>
+  <span id="mesaMenuWrap"><button id="btnMesaMenu" aria-haspopup="menu" aria-expanded="false" aria-controls="mesaMenu" title="Menu da mesa: usuários, backup, reiniciar e ajuda">☰ Mesa</button><span id="mesaMenu" role="menu" aria-label="Menu da mesa"></span></span>
+  <button id="btnHandout" class="gm-only" title="Mostrar uma imagem ou carta aos jogadores (só o mestre)">🖼️ Carta</button>
+  <button id="btnAudio" class="gm-only" title="Trilha e sons de ambiente controlados pelo mestre">🎵 Trilha</button>
+  <span id="audioNow" title="Trilha de ambiente atual"></span>
+  <button id="btnShop" title="Loja da mesa (Etapa 8/9): comprar itens com suas moedas; o mestre monta a vitrine e distribui itens e moedas">🛒 Loja</button>
+  <button id="btnUsers" class="gm-only" title="Usuários da mesa: criar logins dos jogadores, senhas e personagens vinculados (só o mestre)">👥 Usuários</button>
+  <button id="btnFx" title="Efeitos animados de magia no mapa (projéteis, explosões, curas). Desligue em celular fraco. A preferência fica salva neste navegador">✨ Efeitos</button>
+  <button id="btnSimple" title="Modo simples: esconde ferramentas e abas secundárias — fica só mapa, chat, barra de ações e barra de macros. A preferência fica salva neste navegador">🧹 Modo simples</button>
+  <button id="btnTv" title="Modo TV (Etapa 11): tela só com o mapa, visão somada do grupo, sem menus, e a câmera segue o turno. Ideal para a TV da mesa presencial. Sair: Esc ou o ✕ no canto">📺 TV</button>
+  <button id="btnControl" title="Modo controle (Etapa 11): painel de botões grandes para jogar pelo celular — personagem, mover (D-pad), ataques, magias e dados">🎮 Controle</button>
+  <button id="btnSummary" class="gm-only" title="Resumo da sessão (Etapa 12): texto pronto para copiar no WhatsApp — combates, quem caiu, XP, itens e onde pararam. Sem segredos do mestre (só o mestre)">📜 Resumo</button>
+  <button id="btnTutorial" title="Tutorial de 1 minuto (Etapa 12): passo a passo rápido para jogador novo — mover, atacar, magias, turno e dados">🎓 Tutorial</button>
+  <button id="btnHelp" title="Ajuda: como mover personagens, como o jogador entra, atalhos">❓ Ajuda</button>
+  <button id="btnExport" class="gm-only" title="Baixar backup da mesa em JSON (só o mestre)">Exportar</button>
+  <label class="gm-only" style="margin:0"><button id="btnImport" title="Restaurar backup JSON (só o mestre)">Importar</button><input type="file" id="importFile" accept=".json" hidden></label>
+  <button id="btnReset" class="gm-only" title="Apagar tudo e voltar ao início (só o mestre)">Reiniciar</button>
+  <span id="gmPassWarn" class="gm-only" style="display:none" title="Defina uma senha para o usuário Mestre em Usuários">⚠️ Mestre sem senha</span>
+  <span id="userChip" title="Quem está logado nesta tela">👤 —</span>
+  <button id="btnLogout" title="Sair e voltar à tela de login (trocar de usuário)">🚪 Sair</button>
+  </div>
+  <span id="saveStatus" class="busy" role="status" aria-label="Carregando mesa" title="Salvamento local da mesa (IndexedDB): imagens grandes ficam guardadas separadas, referenciadas por ID">💾 Carregando mesa…</span>
+  <button id="btnMobileMenu" aria-label="Abrir menu da mesa" aria-expanded="false" aria-controls="topMenu" title="Menu: cenas, multiplayer, usuários, ajuda, backup e sair">☰</button>
+</div>
+<div id="storageLoading"><div>💾<br>Carregando a mesa salva…<br><span class="small">Estado e imagens vêm do IndexedDB deste navegador.</span></div></div>
+<div id="main">
+  <div id="tools">
+    <button id="toolsHide" title="Recolher a barra de ferramentas: ela some e o mapa ocupa o espaço. Reabra pela abinha 🧰 Ferramentas na borda esquerda do mapa">✕<small>Recolher</small></button>
+    <button data-tool="pick" title="Selecionar: clique num token para selecionar só ele (sem mover); arraste no fundo para selecionar vários com a caixa. Mover token é na ferramenta Mover">↖️<small>Selecionar</small></button>
+    <button data-tool="select" class="on" title="Selecionar e mover: arraste um token para mover o personagem; arraste o fundo para mover o mapa">🖱️<small>Mover</small></button>
+    <button data-tool="ruler" title="Régua: arraste no mapa para medir distância em quadrados e metros">📏<small>Régua</small></button>
+    <button data-tool="ping" title="Ping: clique no mapa para marcar um ponto pulsante que todos veem (ou Alt+clique)">📍<small>Ping</small></button>
+    <button data-tool="fogReveal" class="gm-only" title="Névoa — Revelar área (só o mestre): arraste o pincel para apagar a névoa e mostrar o mapa aos jogadores">👁️<small>Revelar área</small></button>
+    <button data-tool="fogCover" class="gm-only" title="Névoa — Cobrir área (só o mestre): arraste o pincel para pintar névoa e esconder o mapa dos jogadores">🌫️<small>Cobrir área</small></button>
+    <button data-tool="fogRectReveal" class="gm-only" title="Névoa — Revelar retângulo (só o mestre): arraste uma caixa para revelar uma sala inteira de uma vez">⬜<small>Revelar caixa</small></button>
+    <button data-tool="fogRectCover" class="gm-only" title="Névoa — Cobrir retângulo (só o mestre): arraste uma caixa para cobrir uma sala inteira">⬛<small>Cobrir caixa</small></button>
+    <div class="brushrow gm-only"><label for="brushSize">Pincel névoa</label><input type="range" id="brushSize" min="1" max="5" step="1" value="2" title="Tamanho do pincel de névoa (em quadrados)"></div>
+    <button data-tool="draw" class="gm-only" title="Desenhar no mapa (só o mestre): arraste para riscar">✏️<small>Desenhar</small></button>
+    <div class="sep gm-only"></div>
+    <button data-tool="wall" class="gm-only" title="Parede (só o mestre): clique nos pontos para desenhar segmentos; Enter, duplo clique ou Esc encerra. Bloqueia visão e movimento">🧱<small>Parede</small></button>
+    <button data-tool="door" class="gm-only" title="Porta (só o mestre): clique nos pontos do vão; Enter/duplo clique/Esc encerra. Fechada bloqueia visão e movimento; clique nela com Mover para abrir/fechar">🚪<small>Porta</small></button>
+    <button data-tool="window" class="gm-only" title="Janela (só o mestre): clique nos pontos; bloqueia movimento, mas não a visão">🪟<small>Janela</small></button>
+    <button data-tool="invisible" class="gm-only" title="Parede invisível (só o mestre): clique nos pontos; bloqueia movimento, mas não a visão e o jogador não vê a linha">👻<small>Invisível</small></button>
+    <button data-tool="wallSelect" class="gm-only" title="Selecionar parede (só o mestre): clique num segmento para mudar o tipo ou apagar com Delete">👆<small>Sel. parede</small></button>
+    <div class="sep gm-only"></div>
+    <button data-tool="luz" class="gm-only" title="Luz fixa (só o mestre, Etapa 9): clique no mapa para plantar uma luz com raio e cor — respeita paredes na visão/luz dinâmica">💡<small>Luz</small></button>
+    <button data-tool="nota" class="gm-only" title="Nota do mapa (só o mestre, Etapa 9): clique para criar um pino ligado ao Diário — secreta ou pública">📌<small>Nota</small></button>
+    <button data-tool="peca" class="gm-only" title="Peça solta (só o mestre, Etapa 9): clique para colocar móvel/armadilha; arrastar move, Shift+arrastar gira, Alt+arrastar redimensiona">🧩<small>Peça</small></button>
+    <button data-tool="molde" class="gm-only" title="Molde de área (só o mestre, Etapa 9): círculo, cone, linha ou cubo avulso que destaca os alvos dentro">📐<small>Molde</small></button>
+    <button data-tool="som" class="gm-only" title="Som posicionado (só o mestre, Etapa 9): clique para plantar uma fonte de áudio; o volume cai com a distância do token">🔊<small>Som</small></button>
+    <button data-tool="objetos" class="gm-only" title="Objetos da Etapa 9 (só o mestre): selecionar e arrastar luzes, notas, peças, moldes e sons; Delete apaga">🎯<small>Objetos</small></button>
+    <div class="sep"></div>
+    <button id="zoomIn" title="Zoom: aproximar o mapa">＋<small>Aproximar</small></button>
+    <button id="zoomOut" title="Zoom: afastar o mapa">－<small>Afastar</small></button>
+    <button id="zoomFit" title="Enquadrar o mapa inteiro na tela">⛶<small>Enquadrar</small></button>
+    <div class="sep gm-only"></div>
+    <button id="fogAll" class="gm-only" title="Névoa: cobrir o mapa inteiro (depois revele só as áreas que os jogadores já viram)">⬛<small>Cobrir tudo</small></button>
+    <button id="fogClear" class="gm-only" title="Névoa: revelar o mapa inteiro para os jogadores">⬜<small>Revelar tudo</small></button>
+    <button id="drawClear" class="gm-only" title="Apagar todos os desenhos da cena">🧹<small>Apagar riscos</small></button>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <button id="toolsShow" title="Mostrar a barra de ferramentas">🧰 Ferramentas</button>
+    <button id="sideShow" title="Mostrar o painel (chat, combate, personagens, compêndio)">💬 Painel</button>
+    <div id="hud">Arrastar token: mover mostrando os metros (paredes bloqueiam) · Setas ou WASD: mover 1 quadrado · Clique numa porta adjacente: abrir/fechar · Clique direito no token: menu rápido · Alt+clique: ping · ❓ Ajuda</div>
+    <div id="onlineBox" title="Quem está logado na mesa">👥 —</div>
+    <div id="pauseBanner">⏸️ Jogo pausado pelo mestre</div>
+    <div id="previewBanner"><span>👁️ Você está vendo como jogador</span><button id="btnPreviewBack" title="Voltar à visão do mestre">Voltar</button></div>
+    <div id="wallBar"></div>
+    <div id="stage9Bar"></div>
+    <div id="wallSuggestBar" style="display:none"></div>
+    <div id="areaBar"></div>
+    <div id="aimBar"></div>
+    <div id="toast"></div>
+    <div id="actionBar"></div>
+    <div id="tokenHud"></div>
+    <div id="sheetWindows"></div>
+    <div id="combatWindow"></div>
+    <div id="turnBar" style="display:none" title="Barra de turno: retratos na ordem da iniciativa (estilo Foundry)"></div>
+    <div id="diceOverlay" style="display:none"></div>
+    <div id="macros" title="Barra de macros estilo Foundry: suas habilidades favoritas da ficha em 10 slots (teclas 1-0)"></div>
+  </div>
+  <div id="side">
+    <button id="drawerHandle" aria-label="Fechar painel" title="Fechar o painel (chat, combate, personagens, compêndio)">fechar painel</button>
+    <div id="tabs">
+      <button data-tab="chat" class="on" title="Chat da mesa e rolador de dados">🎲 Chat</button>
+      <button data-tab="combat" title="Rastreador de iniciativa e turnos">⚔️ Combate</button>
+      <button data-tab="chars" title="Fichas dos personagens e NPCs">🧙 Personagens</button>
+      <button data-tab="compendium" title="Compêndio SRD: magias e monstros para consultar e adicionar">📚 Compêndio</button>
+      <button data-tab="journal" class="gm-only" title="Diário e segredos do mestre">📜 Diário</button>
+      <button data-tab="scene" class="gm-only" title="Configurações da cena: grade, tokens (só o mestre)">🗺️ Cena</button>
+      <button id="sideHide" style="flex:none;width:40px" title="Recolher o painel: ele some e o mapa ocupa o espaço. Reabra pela abinha 💬 Painel na borda direita do mapa">✕</button>
+    </div>
+
+    <div class="tabpage on" id="tab-chat">
+      <div class="row">
+        <div><label>Quantidade</label><input type="number" id="diceQty" value="1" min="1" max="50"></div>
+        <div><label>Modificador</label><input type="number" id="diceMod" value="0"></div>
+        <div><label>Modo d20</label><select id="diceMode"><option value="normal">Normal</option><option value="adv">Vantagem</option><option value="dis">Desvantagem</option></select></div>
+      </div>
+      <div class="dicegrid" id="diceBtns"></div>
+      <label class="secretrow gm-only" title="Ligado: suas rolagens de dados e de ficha aparecem só para você (não vão para os jogadores)"><input type="checkbox" id="secretRollChat"> 🤫 Rolagem secreta (só o mestre vê)</label>
+      <div class="row"><input id="chatName" placeholder="Seu nome" value="Mestre" title="Nome que aparece no chat (definido pelo login)"><input id="chatText" placeholder="Mensagem... (Enter envia)"></div>
+      <p class="small" style="margin:6px 0">Comandos no chat: <b>/r 2d6+3</b> rola dados · <b>/r d20 vantagem</b> (ou desvantagem) · <b>/s Nome mensagem</b> sussurra — só os envolvidos e o mestre veem.</p>
+      <div style="height:10px"></div>
+      <div id="chatlog"></div>
+    </div>
+
+    <div class="tabpage" id="tab-combat">
+      <div class="tab-actions gm-only">
+        <button id="btnCombatStart" title="Iniciar ou encerrar o combate (só o mestre)">▶ Iniciar combate</button>
+        <button id="btnNextTurn" title="Passar para o próximo turno (só o mestre)">Próximo turno ⏭</button>
+        <button id="btnCombatWin" title="Abrir o rastreador de combate como janela flutuante sobre o mapa (arrastável): você acompanha o turno sem ficar abrindo esta aba">🪟 Janela flutuante de turno</button>
+      </div>
+      <p class="small" style="margin:8px 0">Rodada: <b id="roundNum">1</b></p>
+      <div class="tab-actions gm-only"><button id="btnAddAllInit" title="Colocar todos os tokens da cena na iniciativa">Adicionar todos os tokens</button><button id="btnRollInit" title="Rolar d20 + modificador para todos">🎲 Rolar iniciativas</button></div>
+      <div style="height:8px"></div>
+      <div id="initList"></div>
+      <button id="btnClearInit" class="gm-only" title="Esvaziar o rastreador de iniciativa">Limpar rastreador</button>
+    </div>
+
+    <div class="tabpage" id="tab-chars">
+      <button id="btnCreateMyChar" style="width:100%;margin-bottom:6px" title="Criar seu personagem pelo assistente guiado D&D 5e: raça, classe, atributos, proficiências, equipamento e magias">🧙 Criar meu personagem (guiado D&D 5e)</button>
+      <div class="gm-only">
+        <button id="btnAddPlayerChar" style="width:100%;margin-bottom:6px" title="Criar personagem de jogador (depois vincule a um usuário em Usuários para ele logar)">➕ Criar personagem de jogador</button>
+        <button id="btnAddChar" style="width:100%;margin-bottom:8px" title="Criar ficha de NPC/monstro (só o mestre vê e controla)">+ Novo NPC</button>
+        <p class="small" style="margin-bottom:8px">Para o amigo logar, crie um usuário para ele em 👥 Usuários (menu ☰ Mesa) e vincule o personagem. Use 🎯 na ficha para colocar o token na cena.</p>        <label>Aplicar dano/cura de ataques e magias</label>
+        <select id="optDamageApproval" title="Automático: dano de jogador aplica na hora. Mestre aprova: jogador propõe e o mestre confirma com um clique no chat (ataque do mestre sempre aplica direto)">
+          <option value="gm">Mestre aprova (jogador propõe, mestre confirma no chat)</option>
+          <option value="auto">Automático (aplica direto)</option>
+        </select>
+        <button id="btnGroupLongRest" style="width:100%;margin-top:6px" title="Descanso longo para todos os personagens de jogador: PV cheio, espaços de magia e metade dos dados de vida de volta">🌙 Descanso longo do grupo</button>
+        <label>⭐ Conceder XP ao grupo (só o mestre)</label>
+        <div class="row">
+          <input type="number" id="groupXpAmount" value="300" min="0" step="10" title="Quantidade de XP" style="flex:.7">
+          <select id="groupXpMode" title="Igual para cada um: cada personagem recebe o valor cheio. Total dividido: o valor é repartido igualmente entre os personagens de jogador" style="flex:1.3">
+            <option value="each">valor igual p/ cada um</option>
+            <option value="split">total dividido igualmente</option>
+          </select>
+        </div>
+        <button id="btnGroupXp" style="width:100%;margin-top:6px" title="Conceder XP a todos os personagens de jogador de uma vez. Quem atingir o limiar fica 'pronto para subir de nível' — ninguém sobe sozinho">⭐ Conceder XP ao grupo</button>
+      </div>
+      <label class="secretrow gm-only" title="Ligado: suas rolagens de ficha e de dados aparecem só para você (não vão para os jogadores)"><input type="checkbox" id="secretRollSheet"> 🤫 Rolagem secreta (só o mestre vê)</label>
+      <p class="small" style="margin-bottom:8px">Clique numa <b>perícia</b>, <b>resistência</b> ou <b>modificador</b> para rolar no chat. <b>Shift+clique</b> = vantagem · <b>Alt+clique</b> = desvantagem (ou use o seletor na ficha).</p>
+      <div class="row" style="margin-bottom:6px"><input id="charSearch" placeholder="🔎 Buscar ficha (nome, classe ou pasta)..." title="Busca na lista de personagens (Etapa 10): filtra por nome, classe ou pasta, sem diferenciar acento"></div>
+      <div id="charList"></div>
+    </div>
+
+    <div class="tabpage" id="tab-compendium">
+      <p class="small" style="margin-bottom:6px">Magias (truques ao 9º nível) para todos consultarem. O <b>compêndio de monstros é só do mestre</b> — jogador não vê nem recebe no multiplayer. O mestre adiciona magia à ficha e coloca monstro no mapa (token + ficha NPC funcional).</p>
+      <label>Buscar no compêndio</label><input id="compSearch" placeholder="Ex.: fogo, goblin, cura...">
+      <button id="compClear" class="mini" style="margin-top:6px" title="Apagar a busca e voltar todos os filtros ao padrão">🧹 Limpar busca e filtros</button>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <select id="compLevel" title="Filtrar magias por nível" style="flex:1"><option value="">Todos os níveis</option><option value="0">Truques</option><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option><option value="6">Nível 6</option><option value="7">Nível 7</option><option value="8">Nível 8</option><option value="9">Nível 9</option></select>
+        <select id="compClass" title="Filtrar magias por classe" style="flex:1"><option value="">Todas as classes</option><option value="bardo">Bardo</option><option value="clerigo">Clérigo</option><option value="druida">Druida</option><option value="feiticeiro">Feiticeiro</option><option value="mago">Mago</option><option value="paladino">Paladino</option><option value="patrulheiro">Patrulheiro</option><option value="bruxo">Bruxo</option></select>
+      </div>
+      <div class="gm-only" style="display:flex;gap:6px;margin-top:6px">
+        <select id="compCr" title="Filtrar monstros por ND (só mestre)" style="flex:1"><option value="">Monstros: todos os ND</option></select>
+        <select id="compType" title="Filtrar monstros por tipo (só mestre)" style="flex:1"><option value="">Todos os tipos</option></select>
+        <select id="compEnv" title="Filtrar monstros por ambiente (só mestre)" style="flex:1"><option value="">Todos os ambientes</option></select>
+      </div>
+      <div class="gm-only"><label>Adicionar magia à ficha de</label><select id="compCharSel" title="Personagem que recebe a magia ao clicar em Adicionar à ficha"></select></div>
+      <div id="compList" style="margin-top:10px"></div>
+    </div>
+
+    <div class="tabpage" id="tab-journal">
+      <label>Buscar no diário</label>
+      <div class="row">
+        <input id="journalSearch" placeholder="🔎 Buscar no diário..." title="Busca no texto do diário (Etapa 10): mostra as ocorrências e navega entre elas" style="flex:1">
+        <button id="journalPrev" class="mini" title="Ocorrência anterior">⬆</button>
+        <button id="journalNext" class="mini" title="Próxima ocorrência">⬇</button>
+      </div>
+      <p class="small" id="journalCount" style="margin:4px 0"></p>
+      <div class="row">
+        <select id="journalSections" title="Seções do diário (Etapa 10): linhas começando com #, 📁 ou 🌍 viram seções — escolha e clique em Ir" style="flex:1"><option value="">📑 Seções do diário…</option></select>
+        <button id="journalGo" class="mini" title="Pular para a seção escolhida">Ir</button>
+      </div>
+      <div id="tablesPanel"></div>
+      <label>Notas da campanha (salva automaticamente)</label>
+      <textarea id="journal" rows="28"></textarea>
+    </div>
+
+    <div class="tabpage" id="tab-scene">
+      <div class="tab-actions">
+        <button id="btnGenMap" title="Gerar cena jogável na hora: masmorra, caverna, floresta, taverna, vila, castelo, pântano, deserto, navio, cemitério, templo ou estrada — com paredes/portas e encontro opcional">🎲 Gerar mapa</button>
+        <button id="btnDetectWalls" class="gm-only" title="Detectar paredes da imagem do mapa: analisa os pixels no navegador e SUGERE segmentos (tracejado laranja) p/ você conferir, aplicar ou descartar — nada é aplicado sozinho. Mapas gerados pelo VTT já nascem com paredes">🪄 Detectar paredes da imagem</button>
+        <button id="btnGenWorld" title="Criar um pacote de campanha ao lado do atual: cenas, NPCs, missões e monstros típicos (segredos só no diário do mestre)">🌍 Criar mundo/campanha</button>
+        <button id="btnGenNpc" title="NPC rápido com nome, raça, profissão, traço e segredo + gerador de nomes">🧑 NPC / nomes</button>
+      </div>
+      <div id="sceneOrgPanel" class="gm-only">
+        <h3 style="font-size:14px;margin:6px 0 4px">📂 Cenas: pastas e busca</h3>
+        <input id="sceneSearch" placeholder="🔎 Buscar cena (nome ou pasta)..." title="Busca na lista de cenas (Etapa 10)">
+        <div class="row" style="margin-top:6px;align-items:center"><label style="margin:0;flex:none">Pasta da cena atual</label><input id="sceneFolder" list="sceneFolderList" placeholder="Sem pasta (ex.: Masmorra, Cidade)" title="Pasta da cena atual (Etapa 10): agrupa a lista de cenas" style="flex:1"><datalist id="sceneFolderList"></datalist></div>
+        <div id="sceneOrgList" style="margin-top:6px"></div>
+        <h3 style="font-size:14px;margin:12px 0 4px">📥 Importar mapa .uvtt / .dd2vtt</h3>
+        <input type="file" id="uvttFile" accept=".uvtt,.dd2vtt,.json" title="Importar mapa no formato Universal VTT (Etapa 10): cria uma cena nova com imagem, grade, paredes, portas e luzes">
+        <p class="small">Cria uma <b>cena nova</b> com a imagem, a grade, as paredes, as portas e as luzes do arquivo (DungeonDraft e outros programas que exportam .uvtt/.dd2vtt). Nada é sobrescrito.</p>
+      </div>
+      <div id="activeAreas" class="gm-only"></div>
+      <div id="stage9Panel" class="gm-only"></div>
+      <label>Nome da cena</label><input id="sceneName">
+      <div class="grid2">
+        <div><label>Tamanho da célula (px)</label><input type="number" id="gridSize" min="5" max="200" step="5"></div>
+        <div><label>Grade</label><select id="gridOn"><option value="1">Ligada</option><option value="0">Desligada</option></select></div>
+        <div><label>Encaixar na grade (snap)</label><select id="snapOn"><option value="1">Sim</option><option value="0">Não</option></select></div>
+        <div><label>Metros por quadrado</label><input type="number" id="metersPer" step="0.5" min="0.5"></div>
+      </div>
+      <h3 style="font-size:14px;margin:14px 0 4px">🧱 Paredes, visão e luz</h3>
+      <div class="grid2">
+        <div><label>🌑 Escuridão / luz dinâmica</label><select id="optDynLight" title="Ligado: jogadores só veem área iluminada por luz (tocha, lamparina, vela, magia Luz) ou dentro da visão no escuro deles; paredes e portas fechadas bloqueiam a luz. O mestre vê tudo, com o escuro indicado"><option value="1">Ligada (cena escura p/ jogadores)</option><option value="0">Desligada</option></select></div>
+        <div><label>Visão dinâmica (paredes)</label><select id="optDynVision" title="Ligada: jogador só vê a partir do token dele, bloqueado por paredes e portas fechadas"><option value="1">Ligada</option><option value="0">Desligada</option></select></div>
+        <div><label>Escuridão da cena</label><select id="optDarkness" title="Claro: visão só limitada por paredes. Penumbra: alcance limitado. Escuro: só luz do token ou visão no escuro"><option value="clear">Claro</option><option value="dim">Penumbra</option><option value="dark">Escuro</option></select></div>
+        <div><label>Alcance na penumbra (m)</label><input type="number" id="optDimRange" min="1.5" step="1.5" title="Distância máxima de visão na penumbra (a luz do token pode ampliar)"></div>
+        <div><label>Jogador abre portas</label><select id="optPlayerDoors" title="Se ligado, jogador adjacente à porta pode clicar para abrir/fechar"><option value="1">Permitir (adjacente)</option><option value="0">Só o mestre</option></select></div>
+        <div><label>Mestre atravessa paredes</label><select id="optGmThrough" title="Desligado (padrão): parede/porta fechada/janela bloqueiam o MOVIMENTO de todos, inclusive do mestre — para reposicionar, segure ALT ao arrastar ou andar. Ligado: tokens movidos pelo mestre ignoram paredes sempre"><option value="1">Sim (livre)</option><option value="0">Não (bloquear — ALT atravessa)</option></select></div>
+        <div><label>Encaixar parede na grade</label><select id="optWallSnap" title="Encaixar os pontos da parede nos cantos dos quadrados"><option value="1">Sim</option><option value="0">Não</option></select></div>
+        <div><label>Limitar movimento fora de combate</label><select id="optLimitOutCombat" title="Ligado: fora de combate, cada arrasto/sequência de teclas também para ao acabar o deslocamento da ficha. Desligado (padrão): fora de combate anda livre, mas a medida sempre aparece"><option value="1">Ligado (para no deslocamento)</option><option value="0">Desligado (livre, só mede)</option></select></div>
+        <div><label>Poções em combate (etapa8)</label><select id="optPotionBonus" title="Regra oficial: beber ou dar uma poção em combate gasta a AÇÃO. Regra da mesa (opcional): BEBER A PRÓPRIA poção gasta a AÇÃO BÔNUS — dar a poção a um aliado continua sendo ação"><option value="0">Ação (regra oficial)</option><option value="1">Ação bônus p/ beber a própria (regra da mesa)</option></select></div>
+        <div><label>Movimento do mestre</label><p class="small" style="margin:4px 0">Conta e bloqueia igual ao do jogador (em combate, no turno do token; fora do turno, 1 deslocamento por arrasto). <b>Shift</b> ao arrastar/andar força além do deslocamento. <b>Paredes bloqueiam o movimento de todos</b> (inclusive do mestre): segure <b>Alt</b> ao arrastar/andar para atravessar quando precisar reposicionar. Fora de combate, só mede (salvo limite ao lado).</p></div>
+      </div>
+      <p class="small" style="margin-top:6px">Desenhe com as ferramentas 🧱 Parede, 🚪 Porta, 🪟 Janela e 👻 Invisível (esquerda): clique nos pontos, <b>Enter</b>/duplo clique/<b>Esc</b> encerra. Luz e visão no escuro ficam no editor do token (clique no token) e na ficha. Confira com <b>👁️ Ver como jogador</b>.</p>
+      <div class="row" style="margin-top:6px">
+        <button id="btnClearWalls" title="Apagar todas as paredes e portas desta cena">🧹 Apagar paredes da cena</button>
+        <button id="btnClearExplored" title="Apagar a memória de áreas exploradas desta cena (todos os jogadores)">🌑 Limpar explorado</button>
+      </div>
+      <div style="height:10px"></div>
+      <button id="btnAddToken" style="width:100%">+ Adicionar token</button>
+      <div style="height:6px"></div>
+      <button id="btnDelScene" style="width:100%">🗑️ Excluir cena atual</button>
+      <div class="grid2">
+        <div><label>Barra de PV p/ jogadores</label><select id="optBars"><option value="1">Mostrar</option><option value="0">Ocultar</option></select></div>
+        <div><label>Nomes p/ jogadores</label><select id="optNames"><option value="1">Mostrar</option><option value="0">Ocultar</option></select></div>
+      </div>
+      <p class="small" style="margin-top:10px">Névoa: use <b>Cobrir tudo</b> e depois a ferramenta <b>Revelar área/caixa</b> para abrir só onde os jogadores já foram. Para você, mestre, a névoa é translúcida; para o jogador é preta sólida e tokens em área coberta somem. Tokens ocultos (olho no menu do clique direito) ficam translúcidos para você e invisíveis para jogadores. Confira com <b>👁️ Ver como jogador</b> no topo. Jogador só vê a cena ativa.</p>
+    </div>
+
+    <div id="tokenEditor"></div>
+  </div>
+</div>
+<button id="btnDrawer" aria-expanded="false" aria-controls="side" title="Abrir/fechar o painel: chat e dados, combate, personagens e compêndio">💬 Painel</button>
+<button id="btnCombatWinFloat" title="Janela flutuante de combate: acompanhe o turno sobre o mapa, sem abrir a aba Combate">⚔️ Turno</button>
+<div class="overlay" id="loginOverlay"><div class="panelbox">
+  <h2>⚔️ VTT Balthazar</h2>
+  <p style="margin-top:-6px;color:#7a2e1f">Mesa: <b>As Chaves de Cinza</b></p>
+  <p>Como você vai entrar na mesa?</p>
+  <div class="row" style="gap:8px">
+    <button class="bigbtn" id="loginAsGm" title="Entrada do mestre, com a senha do mestre">👑 Entrar como Mestre</button>
+    <button class="bigbtn" id="loginAsPlayer" title="Entrada do jogador, pelo link de convite do mestre">🧙 Entrar como jogador</button>
+  </div>
+  <div id="gmLoginBox" style="display:none;margin-top:12px">
+    <p class="small" id="gmLoginHint"></p>
+    <label id="gmPassLabel">Senha do mestre</label>
+    <input type="password" id="gmLoginPass" placeholder="Senha do mestre" autocomplete="current-password">
+    <div id="gmPassConfirmBox" style="display:none">
+      <label>Confirme a nova senha</label>
+      <input type="password" id="gmLoginPass2" placeholder="Repita a senha" autocomplete="new-password">
+    </div>
+    <button class="bigbtn" id="gmLoginBtn" title="Entrar como mestre">👑 Entrar como Mestre</button>
+  </div>
+  <div id="playerLoginBox" style="display:none;margin-top:12px">
+    <label>Usuário</label>
+    <select id="loginUser" title="Escolha o seu usuário (criado pelo mestre)"></select>
+    <label>Senha</label>
+    <input type="password" id="loginPass" placeholder="Senha" autocomplete="current-password" title="Senha definida pelo mestre para este usuário">
+    <p class="small" id="loginHint" style="margin-top:6px"></p>
+    <button class="bigbtn" id="loginBtn" title="Entrar na sessão da mesa como jogador">🧙 Entrar como jogador</button>
+  </div>
+  <p id="loginError"></p>
+  <p class="small" id="loginSync" style="margin-top:12px"></p>
+</div></div>
+
+<div class="overlay" id="charWizardOverlay"><div class="panelbox">
+  <button class="modal-x" data-close="charWizardOverlay">✕ Fechar</button>
+  <h2>🧙 Novo personagem — D&D 5e guiado</h2>
+  <p>Passo a passo: <b>raça → classe → atributos → antecedente (opcional) → proficiências → equipamento → magias → nome</b>. A ficha nasce montada e tudo continua editável depois.</p>
+  <div id="wizBody"></div>
+</div></div>
+
+<div class="overlay" id="levelUpOverlay"><div class="panelbox">
+  <button class="modal-x" data-close="levelUpOverlay">✕ Fechar</button>
+  <h2>⬆️ Subir de nível</h2>
+  <div id="levelUpBody"></div>
+</div></div>
+
+<div class="overlay" id="helpOverlay"><div class="panelbox">
+  <button class="modal-x" data-close="helpOverlay">✕ Fechar</button>
+  <h2>❓ Como jogar</h2>
+  <h3>📱 No celular</h3>
+  <ul><li>O <b>mapa ocupa a tela toda</b>: arraste o token com o dedo para mover, arraste o fundo para mover o mapa e faça <b>pinça com dois dedos</b> para dar zoom.</li>
+  <li>As <b>ferramentas</b> ficam na barrinha de ícones à esquerda (role para ver todas; jogador só vê as dele).</li>
+  <li>Os botões do topo (cenas, multiplayer, usuários, ajuda, exportar/importar, sair) ficam no <b>menu ☰</b>, no canto superior direito. Ao lado dele, o <b>💾</b> mostra se a mesa salvou (⚠️ = não salvou: exporte um backup).</li>
+  <li>Chat/dados, combate, personagens e compêndio ficam no <b>painel de baixo</b>: toque em <b>💬 Painel</b> para abrir a gaveta e em <b>✕ Fechar</b> (ou na alcinha no topo da gaveta) para fechar. A <b>barra de macros</b> continua embaixo do mapa, rolando de lado.</li>
+  <li>Funciona em pé e deitado, para mestre e jogador. A ficha aberta em janela ocupa a tela quase toda no celular.</li></ul>
+  <h3>🎯 Mover o personagem</h3>
+  <ul><li>Com a ferramenta <b>Mover</b> (esquerda, já vem selecionada), <b>arraste o token</b> do personagem pelo mapa. No celular, arraste com o dedo.</li>
+  <li>Com o token selecionado, as <b>setas do teclado ou WASD</b> movem 1 quadrado por vez (1,5 m no padrão), com o token <b>andando quadrado a quadrado</b> (sem pular/teleportar), igual no arrasto. Arrastando o token — ou andando pelo teclado — aparece <b>sempre a distância andada em quadrados e metros</b> (e, em combate, quanto do deslocamento do turno já foi), <b>para jogador e para o mestre</b>. <b>Em combate o movimento conta e bloqueia</b> ao acabar o deslocamento do turno (ex.: 9 m) também quando o mestre move o personagem: para andar mais, use <b>🏃 Disparada</b> na barra de ações, que gasta a ação e soma outro deslocamento (9 m → 18 m); o mestre pode <b>forçar segurando Shift</b> ao arrastar/andar. Fora do turno, o mestre reposiciona até 1 deslocamento por arrasto (Shift força além). Fora de combate o movimento é livre por padrão (só mede), mas o mestre pode ligar <b>Limitar movimento fora de combate</b> na aba 🗺️ Cena.</li>
+  <li><b>🧹 Modo simples</b> (no menu ☰ Mesa, no topo): esconde ferramentas e abas secundárias — fica só <b>mapa + chat + barra de ações + barra de macros</b>. A preferência fica salva neste navegador; clique de novo para voltar ao normal.</li>
+  <li><b>Painéis recolhíveis</b>: o <b>✕</b> no topo da barra de ferramentas (esquerda) e o <b>✕</b> ao lado das abas do painel (direita) recolhem cada painel — ele some e o <b>mapa ocupa o espaço</b>. Para reabrir, use as abinhas discretas <b>🧰 Ferramentas</b> e <b>💬 Painel</b> nas bordas do mapa. A escolha fica salva neste navegador. Os botões secundários do topo (Multiplayer, Pausar, Carta, Trilha, Usuários, Efeitos, Ajuda, Exportar/Importar, Reiniciar, fundo da cena) moram no menu <b>☰ Mesa</b>.</li>
+  <li><b>Duplo clique</b> no token abre a ficha dele em <b>janela flutuante</b> sobre o mapa (igual ao Foundry): arraste pela barra de título, redimensione pelo canto, minimize com <b>—</b> e feche no <b>✕</b>. Dá para abrir <b>várias fichas ao mesmo tempo</b> — também pelo botão <b>🧙 Abrir ficha</b> da barra de ações ou pelo botão <b>🪟 Janela</b> na lista de personagens. O painel lateral continua funcionando.</li>
+  <li><b>Criar personagem (mestre)</b>: botão <b>➕ Criar personagem de jogador</b> abre o assistente — escolha o <b>sistema (D&amp;D 5e)</b>, a <b>classe</b>, o nível e o nome, e a ficha já nasce montada: PV pela média do dado de vida, CA da armadura inicial, atributos, resistências e perícias da classe, ataques básicos, <b>Ataque Extra</b> no nível 5 para classes marciais, espaços de magia corretos (incl. pactos do Bruxo) e magias iniciais do compêndio. É só ponto de partida: tudo continua editável depois. Também dá para criar em branco.</li> <b>Clique direito</b> abre o menu rápido do token.</li>
+  <li>Jogador só move o próprio token. O mestre move todos. Se o mestre pausar, ninguém move.</li></ul>
+  <h3>❤️ Vida (PV) na tela e menu do token</h3>
+  <ul><li>A <b>barra de PV</b> fica sobre cada token (verde → amarelo → vermelho). Ao selecionar ou passar o mouse, aparece o número <b>PV atual/máx</b>.</li>
+  <li>PV zerado marca o token como <b>caído/morto</b> (💀) automaticamente.</li>
+  <li><b>Clique direito no token</b>: editar PV/CA, dano e cura rápidos, condições (envenenado, caído, atordoado, invisível, concentrando, morto — viram selinhos no token), marcar como <b>alvo 🎯</b>, mandar para a iniciativa e, para o mestre, <b>ocultar/mostrar</b>, duplicar e excluir.</li>
+  <li>O mestre pode ocultar barras de PV e nomes para os jogadores na aba 🗺️ Cena.</li></ul>
+  <h3>🌫️ Névoa de guerra (mestre)</h3>
+  <ul><li>Fluxo clássico: clique em <b>Cobrir tudo</b> — a ferramenta <b>Revelar área</b> já fica ativa — e arraste o pincel para abrir só as áreas que os jogadores já viram.</li>
+  <li><b>Revelar/Cobrir área</b>: pincel (ajuste o tamanho no controle "Pincel névoa"). <b>Revelar/Cobrir caixa</b>: arraste um retângulo para abrir/fechar uma sala de uma vez. <b>Revelar tudo</b> limpa a névoa.</li>
+  <li>Para o mestre a névoa é <b>translúcida</b> (dá para ver o mapa embaixo); para o jogador é <b>preta sólida</b> e tokens em área coberta não aparecem.</li>
+  <li>É névoa <b>manual</b> e continua funcionando como camada separada, por cima da visão dinâmica: quem revela é o mestre.</li></ul>
+  <h3>🧱 Paredes, portas, visão dinâmica e luz (mestre)</h3>
+  <ul><li><b>Desenhar</b>: ferramentas <b>🧱 Parede</b>, <b>🚪 Porta</b>, <b>🪟 Janela</b> e <b>👻 Invisível</b> (esquerda). Clique nos pontos do segmento (pode encadear vários); <b>Enter</b>, duplo clique ou <b>Esc</b> encerra. O encaixe nos cantos da grade pode ser ligado/desligado no painel que aparece no mapa ou na aba 🗺️ Cena.</li>
+  <li><b>Tipos</b>: Parede bloqueia visão e movimento · Porta fechada bloqueia os dois, aberta não bloqueia nada · Janela e Parede invisível bloqueiam movimento, mas não a visão. O jogador <b>não vê as linhas</b> de parede — só as portas que estiverem dentro da visão dele (marrom com maçaneta; aberta fica tracejada e deslocada).</li>
+  <li><b>Abrir/fechar porta</b>: com a ferramenta <b>Mover</b>, clique na porta. O mestre sempre pode; o jogador só se estiver <b>adjacente</b> e se a aba Cena permitir ("Jogador abre portas").</li>
+  <li><b>Editar</b>: ferramenta <b>👆 Sel. parede</b> → clique no segmento → mude o tipo/aberta no painel ou aperte <b>Delete</b>. "Apagar paredes da cena" (aba Cena ou painel) limpa tudo, com confirmação.</li>
+  <li><b>Visão dinâmica</b> (aba 🗺️ Cena, por cena): ligada, o jogador vê só a partir do token dele, bloqueado por paredes e portas fechadas. Área já explorada fica <b>escurecida</b> (memória por personagem e cena), o resto é preto. Token fora da visão não aparece, nem na iniciativa. O mestre vê tudo; <b>👁️ Ver como jogador</b> mostra a visão dinâmica de verdade.</li>
+  <li><b>Luz</b>: na aba Cena, a escuridão pode ser <b>Claro</b> (visão só limitada por paredes), <b>Penumbra</b> (alcance em metros configurável, a luz amplia) ou <b>Escuro</b> (só o raio de luz do token — e de aliados visíveis — ou a visão no escuro). No editor do token (clique nele) defina <b>luz clara + penumbra extra</b> em metros, o preset <b>🔦 Tocha 6m+6m</b> e a <b>visão no escuro</b> (também na ficha). O jogador liga/desliga a tocha no menu do clique direito. Grade padrão: 1 quadrado = 1,5 m (configurável na aba Cena).</li>
+  <li><b>Movimento bloqueado</b>: arrastar e setas não atravessam parede, porta fechada, janela nem parede invisível — o token para antes do segmento. O mestre atravessa por padrão; dá para bloquear também na aba Cena ("Mestre atravessa paredes").</li></ul>
+  <h3>🙈 Esconder coisas e ver como jogador</h3>
+  <ul><li>Token oculto: clique direito no token → <b>Ocultar</b>. Fica translúcido para o mestre e invisível para jogadores (inclusive na iniciativa).</li>
+  <li>Jogador só vê a <b>cena ativa</b> que o mestre colocou; as outras cenas nem aparecem para ele.</li>
+  <li><b>👁️ Ver como jogador</b> (topo): o mestre confere exatamente o que os amigos veem — névoa sólida, sem tokens ocultos. Botão <b>Voltar</b> retorna.</li></ul>
+  <h3>📍 Ping, ⏸️ pausa e macros</h3>
+  <ul><li><b>Ping</b>: ferramenta 📍 ou <b>Alt+clique</b> no mapa marca um círculo pulsante que todos veem — ótimo para "olha aqui!".</li>
+  <li><b>Pausar</b> (topo, mestre): jogadores veem "Jogo pausado" e não movem tokens até retomar.</li>
+  <li><b>Barra de macros</b> (embaixo do mapa, estilo Foundry): 10 slots com as <b>suas habilidades da ficha</b> — ataques, magias, perícias, resistências, ações do turno e recursos. Para montar: clique no <b>📌</b> ao lado da habilidade na ficha ou na barra de ações (funciona no celular), ou <b>arraste</b> a habilidade para um slot no PC. Clicar no slot (ou apertar a tecla <b>1–0</b>) executa igual ao botão original: ataque/magia entra na mira, ação gasta a economia do turno. <b>Clique direito</b> no slot remove; o ✏️ liga o modo editar (clique remove) e o ➕ adiciona uma rolagem livre (ex.: <i>Ataque|1d20+5</i>). Arrastar um slot para outro troca de lugar. A barra fica <b>salva no personagem</b> (sincroniza: o jogador acha a dele em outro PC); o mestre vê a barra do token selecionado e, sem personagem selecionado, uma barra pessoal dele. Quem nunca configurou começa com os atalhos clássicos (d20, Ataque, Dano...), substituíveis.</li>
+  <li>No canto do mapa fica a lista de <b>quem está logado</b>.</li></ul>
+  <h3>🗺️ Mapa: mover e zoom</h3>
+  <ul><li>Arrastar o fundo (ou Espaço+arrastar, ou botão do meio): move o mapa.</li>
+  <li>Roda do mouse, botões Aproximar/Afastar ou <b>pinça com dois dedos</b>: zoom. O mapa já <b>abre enquadrado inteiro</b> ao trocar de cena; ⛶ Enquadrar volta a mostrar o mapa todo.</li>
+  <li><b>Clique simples</b> num token seleciona <b>só ele</b>. Para vários: <b>Shift+arrastar</b> no fundo (caixa) ou <b>Ctrl/Cmd+clique</b> adiciona/remove; arrastar move o grupo e um clique simples volta à seleção única.</li>
+  <li>📏 Régua mede distância. 🌫️ Ferramentas de névoa e ✏️ Desenhar são do mestre; 📍 Ping é de todos.</li></ul>
+  <h3>🚪 Login e usuários (igual ao Foundry)</h3>
+  <ul><li>Não há conta externa: o mestre cria os <b>usuários dentro da mesa</b> em 👥 Usuários (topo) — um para cada jogador, com senha opcional e o personagem vinculado. Também é lá que ele define a senha do Mestre.</li>
+  <li>Para entrar: escolha <b>seu nome</b> no campo Usuário, digite <b>sua senha</b> e clique em <b>Entrar na sessão</b>. Você já cai no seu personagem: token, ficha, dados e chat. Online, quem confere a senha é o <b>computador do mestre</b> (o hash da senha nunca vai para a rede): o mestre precisa estar <b>online, com a mesa aberta</b>, para o login validar.</li>
+  <li>Entrada: <b>👑 Entrar como Mestre</b> pede a senha do mestre (no primeiro acesso, o mestre cria a senha com confirmação; trocar depois pede a atual, em 👥 Usuários). <b>🧙 Entrar como jogador</b> é pelo link de convite: o jogador escolhe o nome dele e digita a senha que o mestre passou. É proteção leve entre amigos — não reutilize senha importante. <b>Segredos do mestre não vão para o jogador</b>: online ele recebe só a cena ativa, sem tokens ocultos, sem cenas inativas, sem ficha/PV exato/atributos de NPC e monstro (só nome, imagem, posição, condições e faixa de PV), sem diário/mundos/missões e sem hash de senha de ninguém — inspecionar os dados recebidos não mostra nada oculto.</li><li>Online: o mestre configura 🌐 Multiplayer e gera o <b>link de convite com validade</b> (1h, 6h, 24h ou 7 dias; padrão 24h). Link expirado não entra; gerar um novo invalida o anterior. <b>Segurança da sala:</b> a mesa entra no Firebase com login anônimo de verdade (Authentication) antes de ler/escrever no banco, o código da sala é longo e aleatório (ele é o segredo — não publique) e as regras do banco só aceitam usuário autenticado na sala. Limite honesto: login anônimo qualquer um faz; quem tiver a configuração do Firebase <b>e</b> o código longo da sala ainda alcança a sala, por isso o código não pode vazar. Se vazar, gere código novo e convite novo.</li><li><b>🌍 Mundos:</b> em 🗺️ Cena → 🌍 Criar mundo/campanha dá para criar <b>🆕 Mundo em branco (do zero)</b> — cena vazia, diário e missões vazios, para colocar seus mapas e NPCs — ou um mundo gerado pronto. Trocar de mundo não apaga nenhum; o mundo ativo aparece no topo (🌍).</li>
+  <li>🚪 Sair volta à tela de login. A sessão fica lembrada no aparelho até sair.</li></ul>
+  <h3>💬 Comandos de chat, tabelas e organização (Etapa 10)</h3>
+  <ul><li><b>/r 2d6+3</b> no chat rola a fórmula e posta o resultado com os dados na tela; <b>/r d20 vantagem</b> e <b>/r d20 desvantagem</b> rolam dois d20 e ficam com o maior/menor.</li>
+  <li><b>/s Nome mensagem</b> sussurra: só quem enviou, quem recebeu e o <b>mestre</b> veem. O nome pode ser o do jogador ou o do personagem dele. Sussurro de jogador passa pela validação do mestre (o computador dele precisa estar online, como no login).</li>
+  <li><b>🎲 Tabelas aleatórias</b> (mestre, aba 📜 Diário): crie tabelas de saque, encontros e nomes — uma entrada por linha, faixa opcional <b>1-3: texto</b> — e role direto no chat. Com a 🤫 rolagem secreta ligada, o resultado é só do mestre.</li>
+  <li><b>📂 Pastas e busca</b>: cenas (aba 🗺️ Cena) e fichas (campo 📂 Pasta no cartão da ficha) aceitam pasta em texto livre; as listas ganham busca por nome, classe ou pasta e agrupam por pasta. O <b>diário</b> ganha busca com ocorrências e lista de <b>seções</b> (linhas começando com <b>#</b>, 📁 ou 🌍) para pular ao trecho.</li>
+  <li><b>📥 Importar .uvtt/.dd2vtt</b> (mestre, aba 🗺️ Cena): cria uma cena nova com a imagem, a grade, as paredes, as portas e as luzes do arquivo exportado (DungeonDraft etc.).</li></ul>
+  <h3>🧙 Ficha D&amp;D 5e, perícias e rolagens</h3>
+  <ul><li>Aba <b>Personagens</b>: cada ficha expande com <b>▶ Ficha completa</b> (NPCs vêm resumidos). Cabeçalho mostra classe/nível, PV (com temporário), CA, iniciativa e percepção passiva.</li>
+  <li><b>Atributos</b> FOR/DES/CON/INT/SAB/CAR com modificador calculado: clique no modificador para <b>teste de atributo</b>. Embaixo de cada um, a <b>resistência</b>: marque a caixinha se for proficiente e clique no bônus para rolar.</li>
+  <li><b>18 perícias</b>: o botão ○/●/★ alterna sem proficiência → proficiente → <b>especialização (×2)</b>. Clique no nome da perícia para rolar d20 + bônus no chat, com o nome do personagem; 20 natural e 1 natural ganham destaque. <b>Jogador só marca as perícias da lista da classe, na quantidade da classe</b> (ex.: Bruxo escolhe 2 entre Arcanismo, Enganação, História, Intimidação, Investigação, Natureza e Religião); perícia da raça (ex.: Percepção do Elfo) vem identificada e <b>não consome</b> escolha da classe, e escolha extra da raça (Meio-Elfo: 2 quaisquer) fica separada. Especialização (★) só Ladino/Bardo nos níveis certos. O mestre pode ajustar qualquer ficha (antecedente, multiclasse, NPC) — a ficha avisa em vermelho o que está fora do padrão da classe. Resistências são as da classe (jogador não troca); armas/armaduras proficientes da classe aparecem na seção 🎯 Perícias e a ficha avisa se um ataque/armadura estiver fora da proficiência.</li>
+  <li><b>📜 Antecedente</b>: na criação guiada (passo opcional) e na seção 📜 da ficha — 2 perícias que <b>não consomem</b> as escolhas da classe/raça, ferramentas/idiomas à escolha, equipamento, moedas e característica (Soldado, Sábio, Acólito etc.). Perícia duplicada vira escolha de outra, pela regra. Trocar/remover na ficha recalcula os benefícios sem apagar escolhas manuais; online, o mestre valida.</li>
+  <li><b>Vantagem/desvantagem</b>: seletor Normal/Vantagem/Desvantagem na ficha, ou <b>Shift+clique</b> (vantagem) / <b>Alt+clique</b> (desvantagem) em qualquer rolagem da ficha e da iniciativa.</li>
+  <li><b>Bônus de proficiência</b> automático pelo nível (+2 a +6); o campo de ajuste manual sobrescreve se preenchido (vazio = automático).</li>
+  <li><b>Iniciativa</b> = mod. DES + campo "outros": botão 🎲 na ficha rola no chat e já coloca/atualiza no rastreador; no rastreador, o 🎲 de cada combatente rola só ele, e "Rolar iniciativas" usa o total da ficha de quem tem personagem vinculado.</li>
+  <li><b>PV temporário</b> absorve o dano primeiro (ficha, editor do token e menu do clique direito). <b>Dados de vida</b>: tipo (d6–d12), restantes e total = nível; "Gastar" rola o dado + mod. CON e cura. <b>Inspiração</b>: marque quando tiver e clique em "Gastar" para ganhar vantagem na próxima rolagem da ficha. <b>Percepção passiva</b> = 10 + bônus de Percepção, calculada sozinha.</li>
+  <li><b>Quem edita</b>: o jogador edita e rola <b>só a própria ficha</b>, tudo exceto <b>nível e classe</b> (do mestre). O mestre edita todas, inclusive NPCs. Deslocamento em metros, raça/origem, moedas (po/pp/pc), objetivo e visão no escuro ficam na ficha.</li>
+  <li><b>🤫 Rolagem secreta</b> (só mestre, nas abas Chat/Dados e Personagens): ligada, suas rolagens de dados/macros/ficha aparecem só para você e não são enviadas aos jogadores.</li></ul>
+  <h3>⚔️ Ataques, ✨ magias, alcance e área</h3>
+  <li><b>Modo de mira 🎯</b>: clicar num <b>ataque</b> ou numa <b>magia de alvo único</b> (ataque, resistência, dano ou cura) <b>sem alvo marcado</b> entra no modo de mira: aparece o aviso <b>"🎯 Clique no alvo"</b>, o cursor vira mira e o círculo de alcance mostra até onde alcança — é só <b>clicar no token</b> que a ação executa nele (e ele fica marcado como alvo). <b>Esc</b>, o botão Cancelar, clicar de novo no mesmo ataque/magia ou clicar com o botão direito cancela sem gastar ação nem espaço. Durante a mira, <b>janela de ficha e barra de ações ficam transparentes ao clique</b> — o clique vai para o token no mapa. Com alvo já marcado <b>por você</b>, executa direto nele; alvo marcado por outro usuário não conta (entra na mira). Se não der para atacar/conjurar (fora do turno sem reação, ação já usada, sem iniciativa, jogo pausado, incapacitado), o motivo aparece <b>na tela e no chat</b> antes de mirar — nunca silêncio. Atacar fora do turno gasta a <b>reação</b> (ataque de oportunidade) e isso vem escrito no chat.</li>
+  <li><b>✨ Míssil Mágico</b>: ao conjurar, você distribui os dardos clicando nos alvos — <b>3 dardos</b> (+1 por nível de espaço acima do 1º), podendo repetir no mesmo alvo. O painel mostra quantos restam e quem já foi escolhido (selo ✨ no token); <b>↩️ Desfazer</b> tira o último, <b>✅ Confirmar</b> conjura quando todos estiverem distribuídos. Cada dardo causa <b>1d4+1 de força</b> com acerto automático, respeitando alcance (36 m) e linha de visão — alvo fora não aceita o dardo e avisa. O dano segue a aprovação do mestre, igual ao resto.</li>
+  <li><b>Marcar alvo</b> (jeito antigo, continua valendo): clique direito no token → 🎯 Marcar alvo, ou use o seletor "Alvo atual" na seção ⚔️ Ataques da ficha. O alvo ganha mira vermelha no mapa.</li>
+  <li><b>Atacar</b>: na ficha expandida, seção ⚔️ Ataques → botão <b>⚔️ Atacar</b>. Rola d20 + bônus e o dano no chat (20 natural = crítico e <b>dobra os dados</b> de dano; 1 natural erra). Com alvo marcado, mostra <b>acertou/errou contra a CA</b> e o botão de aplicar o dano. Edite nome/bônus/dano/tipo/alcance/propriedades em "✏️ Editar ataque"; jogador edita só a própria ficha, mestre edita todas. Todo personagem tem <b>Ataque desarmado</b> automático (FOR + proficiência; dano 1 + mod. FOR), e clicar no token abre a <b>barra de ações</b> à direita do mapa com os ataques sem precisar abrir a ficha.</li>
+  <li><b>Aplicar dano/cura</b>: o mestre escolhe o modo no topo da aba Personagens — <b>mestre aprova</b> (padrão: jogador propõe, mestre confirma com um clique no chat) ou <b>automático</b>. Ataque/magia do mestre sempre aplica direto. PV temporário absorve primeiro.</li>
+  <li><b>Alcance (conferido de verdade)</b>: a distância é medida na <b>grade, borda a borda entre os espaços dos tokens</b> (grade padrão 1 quadrado = 1,5 m): tokens adjacentes — inclusive na diagonal, ou encostados em qualquer quadrado de uma criatura Grande (2×2) ou Enorme (3×3) — estão a 1,5 m. Se passar do alcance, <b>bloqueia</b> com aviso no chat e na tela ("Alvo a 24m — alcance é 18m"); o mestre pode clicar <b>⚡ Forçar</b>. <b>Toque</b> = adjacente (até 1,5 m). <b>Parede ou porta fechada</b> entre conjurador e alvo = "sem linha de visão" e também bloqueia (mestre força). Sem alvo marcado, ataque/magia de alvo único abre o <b>modo de mira</b> para você clicar no alvo. Passe o mouse sobre o ataque/magia na ficha ou clique <b>◎ Alcance</b> para ver o círculo de alcance no mapa.</li>
+  <li><b>Magias</b>: seção ✨ Magias da ficha. Atributo de conjuração (INT/SAB/CAR) define <b>CD = 8 + proficiência + modificador</b> e <b>ataque mágico = proficiência + modificador</b> (ajustes manuais ao lado). <b>Espaços</b> por nível 1–9: total editável e bolinhas clicáveis (vermelha = gasto). Conjurar gasta 1 espaço do nível escolhido no seletor da magia, que já nasce no <b>menor espaço livre suficiente</b> — magia de nível menor sai com espaço maior automaticamente (<b>ampliada</b>, efeito escala; é assim que o Bruxo usa o pacto de nível maior). <b>Truque (nível 0) não gasta</b>. Sem nenhum espaço de nível suficiente, bloqueia com aviso (mestre força). Efeitos: ataque mágico, teste de resistência (alvo rola contra a CD; metade do dano se passar, se a magia for desse tipo), dano direto, cura e utilidade.</li>
+  <li><b>Concentração</b>: só uma por vez — conjurar outra magia de concentração encerra os efeitos/áreas da anterior com aviso no chat. Sofrer dano concentrando pede no chat <b>teste de CON CD máximo(10, metade do dano)</b> com botão para rolar (Conjurador de Guerra rola com vantagem); falhar encerra os efeitos concentrados daquele conjurador — Bênção, Escuridão, Teia etc. somem de verdade. PV zerado ou ficar incapacitado também encerra.</li>
+  <li><b>✨ Efeitos persistentes de verdade</b>: magia com duração vira <b>efeito ativo</b> na ficha (seção ✨ Efeitos ativos: nome, conjurador, duração, concentração e botão <b>✕ Encerrar</b>) e selo no token; sincroniza no multiplayer e o mestre recalcula. Com iniciativa, expira sozinho no turno certo (ex.: Proteção contra Lâminas no fim do próximo turno, Escudo Arcano no início do próximo); sem iniciativa, dura até encerrar na ficha, perder a concentração ou descanso longo — o efeito avisa. Exemplos que mexem nos números: <b>Armadura de Agathys</b> sobe PV temporário 5×nível do espaço e devolve esse valor em frio a quem acerta corpo a corpo enquanto o temporário durar; <b>Proteção contra Lâminas</b> corta pela metade dano de arma contundente/cortante/perfurante; <b>Armadura de Mago</b> CA 13+DES só sem armadura; <b>Escudo da Fé</b> +2 CA; <b>Ajuda</b> PV máximo e atual +5 por nível do espaço; <b>Heroísmo</b> PV temporário = mod. de conjuração no início de cada turno e imune a amedrontado; <b>Orientação/Resistência</b> somam 1d4 no próximo teste/resistência e consomem; <b>Invisibilidade</b> cai ao atacar ou conjurar; <b>Escudo Arcano</b> quando um ataque acerta quem tem a magia, o dano fica pendente e o chat oferece <b>🛡️ Usar Escudo Arcano (reação)</b> (+5 CA até o início do próximo turno, bloqueia Míssil Mágico) — também dá para conjurar direto pelo botão da ficha. Condições de magia (Paralisar Pessoa, Teia, Sono, Cegueira/Surdez, Enfeitiçar Pessoa, Medo…) são aplicadas em quem falha, com <b>nova resistência no fim do turno</b> quando a regra dá, botão <b>🕸️ Escapar (ação)</b> na Teia/Enredar e troca cego/surdo na ficha. Sono usa o total de PV rolado, menor PV primeiro, e acorda com dano.</li>
+  <li><b>🌑 Escuridão e áreas que ficam no mapa</b>: Escuridão, Névoa Obscurecente, Teia, Silêncio, Crescimento de Espinhos e Graxa são <b>posicionadas clicando no ponto</b> e ficam desenhadas na cena (o mestre vê translúcido com rótulo; o jogador, opaco). Dentro da Escuridão a luz comum não ilumina e visão no escuro comum <b>não</b> atravessa (visão diabólica/percepção às cegas/visão verdadeira escritas nos traços atravessam): quem não enxerga o alvo ataca com desvantagem, quem não é enxergado dá vantagem ao atacante — se nenhum dos dois enxerga o outro, vantagem e desvantagem se anulam, como na regra. Some ao acabar a concentração/duração ou encerrando o efeito na ficha do conjurador.</li>
+  <li><b>🌀 Teleporte clicando no destino</b>: <b>Passo Nebuloso</b> (9 m), <b>Porta Dimensional</b> e <b>Passo de Árvore</b> (150 m) mostram o círculo de alcance e esperam você <b>clicar no ponto de destino</b>: valida distância, espaço livre, linha de visão e escuridão/névoa no destino — destino inválido avisa o motivo e não gasta espaço (Esc cancela). Porta Dimensional tenta levar o aliado marcado adjacente junto.</li>
+  <li><b>Área</b> (círculo/cone/linha/cubo): conjurar abre o <b>molde no mapa</b> seguindo o mouse/toque — cone e linha saem do conjurador na direção apontada; círculo (tamanho = raio) e cubo (tamanho = lado) centram onde você apontar. Tokens dentro ganham anel vermelho e são listados no painel (⚠️ avisa aliado e o próprio conjurador dentro; cone/linha não pegam o conjurador na origem). Clique ou <b>✅ Confirmar</b> conjura; <b>Esc</b>/Cancelar não gasta espaço. O dano é rolado <b>uma vez</b>; cada atingido faz a resistência no chat; botões aplicam por atingido ou <b>todos</b> (respeitando a aprovação do mestre). Token atrás de parede/porta fechada fica fora por linha de visão.</li></ul>
+  <h3>📚 Compêndio, 🌙 descansos e 💀 testes de morte</h3>
+  <ul><li><b>Compêndio</b> (aba 📚): 337 magias (truques ao 9º nível) para todos; <b>compêndio de monstros só do mestre</b> (180+ criaturas, ND 0–24, dragões por cor/idade) com filtros por <b>ND, tipo e ambiente</b> e ficha completa (CA, PV e fórmula, atributos, resistências, perícias, resistências/imunidades/vulnerabilidades, sentidos, idiomas, traços e ações). <b>➕ Colocar no mapa</b> cria token (emoji + cor por tipo; troque a imagem no editor do token) + ficha NPC funcional: ataques na barra de ações, iniciativa, condições e efeitos de magia valem, e resistência/imunidade/vulnerabilidade a dano são aplicadas automaticamente. Jogador não vê os monstros nem os recebe no multiplayer.</li><li><b>🎲 Gerar mapa</b> (aba 🗺️ Cena, só mestre): masmorra, caverna, floresta, taverna, vila, castelo, pântano, deserto, navio, cemitério, templo ou estrada — cena jogável na hora, fundo desenhado no canvas, <b>paredes e portas já desenhadas</b> (visão/luz funcionam), nome sugerido e opção de <b>povoar com encontro equilibrado por XP</b> conforme tema, nível e tamanho do grupo. Regenerar troca a cena gerada; depois é cena normal e editável.</li><li><b>🌍 Criar mundo/campanha</b> (aba 🗺️ Cena, só mestre): nome, tema/tom e nível inicial geram um pacote ao lado do mundo atual (sem apagar nada): 4 cenas temáticas interligadas, 5 NPCs prontos, quadro de missões com ganchos e monstros típicos. Missões, segredos e notas ficam só no 📜 Diário do mestre e <b>não sincronizam</b>; ative o mundo quando quiser. <b>🧑 NPC / nomes</b> sorteia NPC rápido (nome, raça, profissão, traço, segredo) e nomes por estilo.</li>
+  <li><b>Descanso curto</b> (ficha): recupera recursos cadastrados de descanso curto e permite <b>gastar dados de vida</b> para curar. <b>Descanso longo</b>: PV cheio, PV temporário zera, espaços de magia voltam, metade dos dados de vida (mín. 1) volta, inspiração mantém, testes de morte zeram. O mestre tem <b>🌙 Descanso longo do grupo</b> no topo da aba Personagens. Recursos (Fúria, Ki etc.) são cadastrados na seção de descansos com total/usados e quando voltam. O chat anuncia.</li>
+  <li><b>Testes de morte</b>: personagem de jogador com PV zerado cai inconsciente; painel na ficha e no menu do token (clique direito) mostra sucessos/falhas e o botão de rolar — <b>10+ sucesso, 9− falha, 1 = 2 falhas, 20 = volta com 1 PV</b>. Dano sofrido a 0 PV = 1 falha (crítico = 2). 3 sucessos estabiliza, 3 falhas marca morto. Cura acima de 0 zera os testes. NPC a 0 PV continua caído/morto como antes.</li>
+  <li><b>Online</b>: ataques/magias/descansos/testes de morte do jogador são validados pelo mestre (só a própria ficha; alcance, linha de visão e espaços recalculados no cliente do mestre). Rolagem secreta do mestre vale para ataques/magias de NPC. O diário continua fora da rede.</li></ul>
+  <h3>🎲 Dados e combate</h3>
+  <ul><li>Aba Chat/Dados: escolha quantidade/modificador e clique no dado. d20 tem vantagem/desvantagem. Mestre pode ligar a <b>🤫 rolagem secreta</b> para rolar sem os jogadores verem.</li>
+  <li>Aba Combate: o mestre rola as iniciativas e passa os turnos; o token do turno ganha anel dourado. Ao <b>clicar num token que você controla</b>, aparece à direita do mapa a <b>barra de ações</b>: ataques da ficha (inclusive <b>Ataque desarmado</b>, sempre disponível), magias e as ações básicas — <b>Disparada, Desengajar, Esquiva, Ajudar, Esconder, Procurar, Preparar, Usar objeto</b> — mais gastar ação bônus/reação e <b>⏭ Encerrar turno</b>. Em combate, cada turno tem <b>1 ação, 1 ação bônus, 1 reação e o deslocamento da ficha</b>; atacar gasta a ação (Ataque Extra: ajuste <b>Ataques por ação</b> na ficha), magia gasta conforme a descrição (ação, bônus ou reação), e atacar fora do turno gasta a reação (ataque de oportunidade). Jogador só move no próprio turno; o mestre pode devolver ações/movimento na barra. Fora de combate, a barra só anuncia as ações no chat, sem travar.</li></ul>
+  <li><b>↩️ Reações nunca são automáticas</b>: Escudo Arcano, Repreensão Infernal, Contramagia, Absorver Elementos e Queda Suave abrem a janela <b>“Usar reação?”</b> (e botões no chat) com contagem regressiva. <b>Usar</b> gasta espaço + reação; <b>Passar</b> ou expirar não gasta nada e o jogo segue. Só o dono decide; o mestre pode resolver por qualquer um.</li></ul>
+  <h3>🗺️ Cenas, HUD e backup</h3>
+  <ul><li><b>Cenas</b> (mestre): as abas no topo trocam de cena — o jogador só vê a <b>cena ativa</b>. Na aba 🗺️ Cena o mestre renomeia, troca o fundo (upload de imagem), ajusta grade/snap/metros por quadrado, cria cena nova e exclui cena. Cada cena guarda os próprios tokens, névoa, paredes/portas, visão e luz.</li>
+  <li><b>HUD/editor do token</b>: clicar no token abre o editor (PV, PV temporário, dano/cura, CA, luz/tocha, visão no escuro); <b>clique direito</b> abre o menu rápido (condições, alvo 🎯, iniciativa, ocultar). A barra embaixo do mapa é a de <b>macros do personagem</b> (📌 na ficha monta a sua); o canto mostra quem está logado.</li>
+  <li><b>Tokens com retrato</b>: Jogador 1/2, os NPCs da campanha, goblin, lobo atroz, homem de capa preta e guarda já vêm com arte (pasta <b>tokens/</b>, mantenha junto do index.html) e entram sozinhos pelo nome, inclusive em mesa já salva. Para trocar o retrato de um personagem (ex.: quando os amigos criarem os deles), clique no token dele e use <b>Imagem do token</b> no editor — vale para todos os tokens da ficha. <b>Sem imagem</b> volta para as iniciais.</li>
+  <li><b>Salvamento</b>: a mesa salva sozinha no <b>IndexedDB</b> deste navegador — o estado fica num registro e cada imagem (mapa/retrato) fica <b>separada, referenciada por ID</b>, sem o limite apertado do localStorage. Mesa antiga do localStorage é <b>migrada automaticamente</b> na primeira abertura (a cópia antiga fica guardada como reserva). O selo <b>💾 Salvo</b> no topo confirma; se salvar falhar, ele fica <b>vermelho com aviso</b> — nesse caso exporte um backup. Mapa enviado em <b>Fundo</b> é reduzido para no máximo <b>4096 px</b> no lado maior (WebP quando o navegador consegue) e a grade é ajustada na mesma proporção.</li>
+  <li><b>Exportar/Importar</b> (topo, mestre): Exportar baixa o backup completo em JSON <b>com as imagens dentro</b> (cenas, fichas, usuários com hash de senha, chat, diário); Importar restaura — inclusive backup de versão antiga, que é migrado sem perder personagens/tokens/cenas/chat, e as imagens do backup voltam para o IndexedDB. Guarde o backup: ele contém os hashes das senhas. O diário vai no backup, mas <b>não</b> vai para a rede no multiplayer.</li></ul>
+  <h3>🌐 Multiplayer e publicação (mestre)</h3>
+  <ul><li><b>Publicar</b>: arraste a pasta inteira <b>vtt-chaves-de-cinza</b> (com a pasta mapas junto) para <b>app.netlify.com → Sites</b>; você ganha um link para abrir de qualquer lugar. Local também funciona: é só abrir o <b>index.html</b>.</li>
+  <li><b>Online (opcional, Firebase grátis)</b>: 1) crie um projeto em console.firebase.google.com; 2) Criação → Realtime Database → Criar banco de dados → <b>não use o “modo de teste”</b> (ele deixa o banco aberto para qualquer um ler e escrever): escolha começar no <b>modo bloqueado</b>; 3) Configurações do projeto → Seus aplicativos → Web (&lt;/&gt;) e copie apiKey/authDomain/databaseURL/projectId/appId; 4) no console, <b>Authentication → Começar → método Anônimo → Ativar</b>; 5) Realtime Database → Regras → apague o que estiver lá e cole as <b>regras endurecidas</b> — o texto está no arquivo <b>database.rules.json</b> desta pasta e também aparece pronto na tela 🌐 Multiplayer da mesa (botão 📋 Copiar regras): só usuário autenticado (login anônimo) lê/escreve, só dentro de uma sala, com validações por nó. <b>Teste no Simulador de regras</b> (Playground, na mesma aba) simulando um usuário autenticado antes de <b>Publicar</b> — as regras só protegem depois de publicadas; 6) na mesa, 🌐 Multiplayer → cole a configuração, clique em <b>🎲 Gerar código novo</b> (código longo e aleatório) e Conectar; 7) <b>Gerar novo link de convite</b> e mande aos amigos com o nome de login e a senha de cada um (👥 Usuários). Eles abrem o link, escolhem o nome e digitam a senha — não configuram nada. Passo a passo completo e regras do banco no <b>LEIA-ME.txt</b>.</li>
+  <li><b>Sincronização com revisão</b>: o indicador no topo mostra a conexão e a <b>revisão</b> da mesa (ex.: rev …123456); estado velho é ignorado. Se a tela parecer atrasada, aperte o botão <b>🔄</b> ao lado do indicador (jogador pede o estado atual; mestre republica para todos). Se aparecer o <b>banner de versão</b> pedindo para recarregar, recarregue — seu aparelho está numa versão antiga e pode ficar desatualizado.</li>
+  <li>O mestre é a fonte da verdade e precisa estar com a mesa aberta (inclusive para <b>validar o login</b> dos jogadores); ações do jogador (mover, ficha, ataques/magias, descansos) são validadas no cliente do mestre. <b>Diário, rolagem secreta, tokens ocultos, cenas inativas, fichas de NPC e hashes de senha não vão para a rede.</b> Use só um mestre logado por vez e não publique o link de convite em lugar público.</li></ul>
+  <h3>🎭 Condições, 🥵 exaustão, 🌑 luz dinâmica e ✨ efeitos</h3>
+  <ul><li><b>Condições completas do D&amp;D 5e</b> (agarrado, amedrontado, atordoado, caído, cego, contido, enfeitiçado, envenenado, esquivando, inconsciente, invisível, morto, paralisado, petrificado, surdo + concentrando, 🙏 abençoado e 🕸️ amaldiçoado da Bênção/Perdição, com o 1d4 somado/subtraído automaticamente em ataques e resistências): na ficha, seção <b>🎭 Condições e exaustão</b>, ou no menu de clique direito do token. Selo no token, descrição ao passar o mouse, sincroniza no multiplayer. Efeitos automáticos: deslocamento 0 (agarrado/contido/paralisado/atordoado/inconsciente/petrificado) bloqueando o movimento também fora de combate e para o mestre — para forçar, o mestre segura <b>Shift</b> arrastando ou andando com WASD/setas; vantagem/desvantagem em ataques conforme a regra (com nota no chat), incapacitado não age, falha automática em resistência de FOR/DES quando a regra manda.</li>
+  <li><b>Exaustão 0–6</b> na ficha: 1 desvantagem em testes de atributo · 2 deslocamento pela metade · 3 desvantagem em ataques e resistências · 4 PV máximo pela metade (o máximo base fica guardado) · 5 deslocamento 0 · 6 morte. Selo 🥵 no token.</li>
+  <li><b>Alvos múltiplos:</b> magia de vários alvos (ex.: Bênção, até 3) entra em seleção: clique marca/desmarca até o limite, <b>Confirmar</b> conjura. Míssil Mágico distribui os dardos clicando — pode clicar <b>várias vezes no mesmo inimigo</b>.</li>
+  <li><b>Criação guiada:</b> botão <b>🧙 Criar meu personagem</b> (jogador) ou <b>➕ Criar personagem de jogador</b> (mestre): raça → classe → atributos (conjunto padrão, compra de pontos ou <b>🎲 rolar 4d6 descartando o menor</b>) → proficiências da classe → equipamento → magias da classe → nome. São <b>mais de 50 raças</b> (Genasi, Minotauro, Aasimar, Orc, Fada, Forjado Bélico... com busca, tamanho, livro de origem, resistências, magias inatas e ataques naturais na ficha) e <b>todas as subclasses do Livro do Jogador</b> (Ínfero, Arquifada e Grande Antigo; 7 domínios de Clérigo; 8 escolas de Mago; Mestre de Batalha, Cavaleiro Arcano...) mais extras de outros livros marcados com a origem — escolha na criação (se o nível alcança) ou na subida de nível, também com busca. Bônus de raça: padrão, distribuindo os pontos ou <b>flexível +2/+1</b> em qualquer raça. O personagem do jogador nasce vinculado ao usuário dele, no nível 1 (padrão) já com subclasse/características do nível; o mestre pode criar em nível maior (ex.: 5) e ajusta nível/classe depois.</li>
+  <li><b>🌑 Escuridão / luz dinâmica</b> (aba 🗺️ Cena, mestre): ligado, jogador só vê área iluminada ou dentro da visão no escuro dele (elfo/anão 18 m enxerga como penumbra). Fonte de luz por token no editor/menu do token: <b>tocha 6 m + 6 m de penumbra</b>, lamparina 4,5 + 4,5, vela 1,5 + 1,5, magia Luz 6 + 6 ou personalizada; dono e mestre ligam/desligam, a luz segue o token e paredes/portas fechadas bloqueiam. O mestre vê tudo, com o escuro dos jogadores indicado. Névoa manual continua por cima.</li>
+  <li><b>✨ Efeitos de magia:</b> projétil/raio até o alvo, explosão na Bola de Fogo, relâmpago em linha, brilho verde na cura, anel dourado na Bênção — aparece para todos no multiplayer, sem travar o jogo. Botão <b>✨ Efeitos</b> no topo desliga (celular fraco); vale só neste navegador.</li>
+  <li><b>📚 Compêndio completo:</b> todas as magias do SRD, truques ao 9º nível, com filtro por <b>nível</b> e <b>classe</b> e busca por nome. Magia complexa de utilidade entra como efeito conduzido pelo mestre, mas está lá para escolher na ficha e na criação guiada.</li></ul>
+  <h3>⬆️ XP, subclasses e subida de nível</h3>
+  <ul><li><b>Criação guiada</b> começa no <b>nível 1</b> (padrão); o mestre pode escolher nível maior (ex.: 5, nível da mesa) e o personagem já nasce com a <b>subclasse</b> (Clérigo/Feiticeiro/Bruxo no 1, Druida/Mago no 2, demais no 3), as <b>características</b> até aquele nível, recursos e espaços certos, magias de domínio/patrono/círculo e o aumento de atributo/talento dos níveis alcançados.</li>
+  <li><b>XP</b> fica na ficha, com barra até o próximo nível (tabela oficial 0 · 300 · 900 · 2.700 · 6.500 · 14.000 · 23.000 · 34.000 · 48.000 · 64.000 · 85.000 · 100.000 · 120.000 · 140.000 · 165.000 · 195.000 · 225.000 · 265.000 · 305.000 · 355.000). <b>Só o mestre concede/altera XP</b> — na ficha de cada um ou para o <b>grupo todo</b> no topo da aba Personagens (valor igual para cada um <b>ou</b> total dividido igualmente). O jogador vê o próprio XP.</li>
+  <li><b>Ninguém sobe sozinho:</b> ao atingir o limiar, a ficha avisa <b>“pronto para subir de nível”</b> e o botão <b>⬆️ Subir de nível</b> (na ficha do painel e na janela flutuante do duplo clique) fica destacado. O assistente mostra a <b>prévia</b> do que ganha — PV (média ou rolar o dado de vida), características da classe/subclasse, espaços/truques/magias novas para escolher do compêndio da classe, Ataque Extra, aumento de atributo ou talento (níveis 4/8/12/16/19; Guerreiro também 6/14, Ladino também 10) e recursos que escalam (Fúria, Ki, Canalizar, Inspiração, Ataque Furtivo, pactos…) — antes de confirmar.</li>
+  <li><b>Quem confirma:</b> o mestre sobe qualquer personagem. O jogador abre o assistente do <b>próprio</b> personagem e, estando pronto por XP (ou com a subida <b>liberada pelo mestre</b> na ficha), confirma: no online a proposta vai ao mestre, que <b>recalcula e valida</b> (nível, escolhas legais) antes de aplicar — se algo estiver fora da regra, o chat explica e nada muda. Sem XP suficiente e sem liberação, o jogador pode montar a prévia, mas não confirmar.</li>
+  <li><b>Efeitos automáticos de subclasse/raça</b> (resumos próprios): Campeão crita no 19–20 · Discípulo da Vida soma 2 + nível da magia na cura · Resiliência Dracônica dá +1 PV/nível e CA 13 + DES sem armadura · Bênção do Ínfero dá PV temporário ao derrubar um inimigo · Mestre de Batalha ganha Dados de Superioridade e manobras · Cavaleiro Arcano/Trapaceiro Arcano conjuram da lista de mago · Mestre das Feras nasce com companheiro animal (token + ficha) · resistência de raça (ex.: Genasi do Fogo, Aasimar) corta o dano pela metade sozinha · magia inata de raça entra na ficha com recurso 1×/dia. Magias de domínio, juramento, patrono e círculo entram sozinhas na ficha e vêm marcadas como concedidas (⭐). O resto das características fica descrito na ficha p/ o mestre conduzir.</li></ul>
+  <h3>⚠️ Limitações honestas</h3>
+  <ul><li>Visão dinâmica simplificada: polígono do centro do token (sem espiar pela fresta), luz de aliado só se o aliado estiver à vista, visão no escuro com véu cinzento, memória explorada por quadrado. Névoa manual é separada e não se revela sozinha.</li>
+  <li>Alcance/área medem do <b>centro</b> do token (token grande mede do centro). Efeito persistente expira por turno com iniciativa; fora de combate a duração é manual (encerrar na ficha) e descanso longo limpa efeitos de até 8 horas. Todas as 336 magias têm cobertura: regra mecânica própria (233), genérico correto de dano/resistência/cura (28) ou sinalização <b>📖 Efeito narrativo — mestre conduz</b> no chat (75), sem fingir efeito. Áreas persistentes (Fome de Hadar cegando com selo 🙈 e terreno difícil, Espíritos Guardiões, Nuvem de Adagas, Muralhas…) ferem ao entrar/começar/terminar o turno dentro; invocações criam token com ficha; empurrar/puxar move o token; Palavras de Poder usam o limiar de PV. Proteção contra Energia entra resistindo a fogo por padrão — para outro tipo, encerre e reconjure combinando com o mestre. Luz do Dia não dissipa Escuridão sozinha no mapa: encerre a Escuridão na ficha do conjurador.</li>
+  <li>Senha é proteção leve entre amigos (hash no estado da mesa); sem multiplayer, cada aparelho tem sua cópia local. Imagem de fundo por upload vai na sincronização — o envio reduz o mapa (máx. 4096 px, WebP), mas mapa pesado ainda deixa a sala lenta; localmente ele fica no IndexedDB, separado do estado.</li></ul>
+  <h3>🗺️ Etapa 9 — Mapa vivo, loja e munição</h3>
+  <ul>
+  <li><b>💡 Luz fixa</b> (ferramenta do mestre): clique no mapa para plantar uma luz com raio de luz plena + penumbra e cor; ligar/desligar na barra da Etapa 9. Ela entra na visão/luz dinâmica <b>respeitando paredes e portas fechadas</b>, igual à luz dos tokens.</li>
+  <li><b>📌 Nota do mapa</b>: pino clicável ligado ao <b>📜 Diário</b> — salvar a nota escreve o texto dela no diário (e atualizar não duplica). Nota <b>secreta</b> (padrão) nem aparece para jogadores; <b>pública</b> eles abrem e leem no pino.</li>
+  <li><b>🧩 Peças soltas</b>: móveis e armadilhas (emoji ou imagem enviada): arrastar move, <b>Shift+arrastar gira</b>, <b>Alt+arrastar redimensiona</b>; dá para <b>ocultar</b> dos jogadores e guardar a nota secreta da peça (ex.: CD da armadilha).</li>
+  <li><b>📐 Moldes avulsos</b>: círculo, cone, linha e cubo colocados à mão destacam com anel vermelho <b>todos os tokens dentro</b> (a lista aparece na barra da Etapa 9).</li>
+  <li><b>🔊 Sons posicionados</b>: fonte de áudio no mapa com raio e volume — o volume que cada um ouve <b>cai com a distância</b> entre a fonte e o token do personagem dele.</li>
+  <li><b>🏹 Munição</b>: arco dispara <b>flecha</b>, besta <b>virote</b> e funda <b>bala</b> — cada disparo gasta 1 do inventário e <b>sem munição o ataque é bloqueado</b>. Após o combate, o mestre pode devolver <b>metade do gasto</b> (botão 🏹 na seção de itens da ficha).</li>
+  <li><b>🛒 Loja</b> (botão no topo): o mestre monta a vitrine (item, preço, pacote, estoque) e <b>distribui itens e moedas</b> — pela loja ou direto na seção de itens da ficha. O jogador compra com as próprias moedas e o mestre confere saldo, preço e estoque.</li>
+  </ul>
+  <h3>🆕 Cartas, trilha, seleção e desfazer</h3>
+  <ul><li><b>🖼️ Carta</b> (mestre): mostra imagem/texto para todos; jogador pode fechar na tela dele e o mestre pode esconder de todos.</li>
+  <li><b>🎵 Trilha</b> (mestre): URL ou arquivo de áudio, volume e loop sincronizados; jogador aperta <b>🔊 Ativar som</b> uma vez.</li>
+  <li><b>Selecionar vários tokens:</b> Shift+arrastar no fundo desenha a caixa; Ctrl/Cmd+clique adiciona/remove um token. Arrastar um token selecionado move o grupo; setas/WASD também.</li>
+  <li><b>Ctrl+Z</b> desfaz mover/apagar token, parede, névoa e desenho (no online, só o mestre).</li>
+  <li><b>Menu ☰ Mesa:</b> Usuários, Exportar, Importar, Reiniciar e Ajuda. Reiniciar pede o nome da mesa e preserva usuários/senhas e mundos guardados.</li>
+  <li><b>Instalar como app:</b> no endereço https, use “Instalar app/Adicionar à tela inicial” do navegador; a mesa abre offline depois da primeira visita. Abrindo o arquivo local, continua funcionando sem instalação.</li></ul>
+  <h3>⌨️ Atalhos</h3>
+  <ul><li>Espaço+arrastar: mover mapa · Setas: mover token selecionado · Alt+clique: ping · Delete: remover token(s) selecionado(s) (mestre) · Ctrl+Z: desfazer · Shift+arrastar: selecionar vários · Enter no chat: enviar mensagem.</li></ul>
+</div></div>
+
+<div class="overlay" id="multiOverlay"><div class="panelbox">
+  <button class="modal-x" data-close="multiOverlay">✕ Fechar</button>
+  <h2>🌐 Multiplayer (Firebase)</h2>
+  <p>Sem configurar nada, a mesa funciona 100% local. Para jogar online, o mestre cola aqui a configuração do Firebase dele (grátis). A mesa entra com <b>login anônimo do Firebase Authentication</b> antes de ler/escrever no banco e o <b>código da sala é longo e aleatório — ele é o segredo da sala, não publique</b>. Passo a passo no LEIA-ME.txt.</p>
+  <label>Código da sala (longo e aleatório; é o segredo da sala)</label><input id="mpRoom" placeholder="clique em Gerar código novo">
+  <button id="mpGenRoom" title="Gerar um código de sala novo, longo e aleatório. Links antigos param de funcionar; a mesa atual é preservada e republicada na sala nova">🎲 Gerar código novo</button>
+  <p class="small">⚠️ Gerar código novo faz os <b>links de convite antigos pararem de funcionar</b> (gere um convite novo depois). A mesa, os mundos e as fichas atuais ficam salvos aqui e são republicados na sala nova — nada se perde.</p>
+  <label>apiKey</label><input id="mpApiKey" placeholder="AIza...">
+  <label>authDomain</label><input id="mpAuthDomain" placeholder="seu-projeto.firebaseapp.com">
+  <label>databaseURL (Realtime Database)</label><input id="mpDbUrl" placeholder="https://seu-projeto-default-rtdb.firebaseio.com">
+  <label>projectId</label><input id="mpProjectId" placeholder="seu-projeto">
+  <label>appId</label><input id="mpAppId" placeholder="1:123456789:web:abcdef">
+  <div class="row" style="margin-top:12px">
+    <button id="mpConnect" title="Salvar a configuração e conectar na sala">🔌 Conectar</button>
+    <button id="mpDisconnect" title="Desconectar e voltar ao modo local">Desconectar</button>
+  </div>
+  <p class="small" id="mpStatus" style="margin-top:10px"></p>
+  <h3>🔒 Regras do banco (cole no console do Firebase)</h3>
+  <p class="small">Uma vez só, no console do Firebase: <b>1)</b> Authentication → Começar → método <b>Anônimo</b> → Ativar. <b>2)</b> Realtime Database → Regras → apague o que estiver lá, cole o texto abaixo (é o mesmo do arquivo <b>database.rules.json</b> da pasta da mesa), <b>teste no Simulador de regras</b> simulando um usuário autenticado e clique em <b>Publicar</b>. Assim, só quem entrou pelo login anônimo lê/escreve, e só dentro de uma sala, com validações por nó; o resto do banco fica fechado. <b>Não crie o banco em “modo de teste”</b> — nesse modo qualquer um com o endereço do banco lê e escreve tudo.</p>
+  <textarea id="mpRules" readonly rows="12" style="width:100%;font-family:monospace;font-size:12px" title="Regras novas do Realtime Database para copiar"></textarea>
+  <button id="mpCopyRules" title="Copiar as regras novas do Realtime Database">📋 Copiar regras</button>
+  <h3>✉️ Convidar jogadores</h3>
+  <p>Depois de conectar, gere o link de convite e mande para os amigos. Ao abrir, eles entram como jogador, escolhem o nome deles e digitam a senha que você definiu em 👥 Usuários. <b>O link expira</b> no prazo escolhido; gerar um novo invalida o anterior.</p>
+  <label>Validade do link de convite</label>
+  <select id="mpInviteTtl" title="Por quanto tempo o link de convite vale">
+    <option value="3600000">1 hora</option>
+    <option value="21600000">6 horas</option>
+    <option value="86400000" selected>24 horas</option>
+    <option value="604800000">7 dias</option>
+  </select>
+  <button class="bigbtn" id="mpInvite" title="Gerar e copiar um novo link de convite (invalida o anterior)">📋 Gerar novo link de convite</button>
+  <p class="small" id="mpInviteInfo" style="margin-top:8px"></p>
+  <button class="bigbtn" id="mpInviteQr" title="Mostrar o QR code do convite ATUAL (Etapa 11): o amigo aponta a câmera do celular e entra direto. É o mesmo link e a mesma validade — o QR é gerado aqui mesmo, sem sair da mesa">📷 QR code do convite</button>
+  <div id="inviteQrBox" style="display:none;margin-top:10px;text-align:center">
+    <canvas id="inviteQrCanvas" width="264" height="264" style="background:#fff;padding:6px;border-radius:10px;max-width:80vw;height:auto"></canvas>
+    <p class="small" id="inviteQrInfo" style="margin-top:6px"></p>
+  </div>
+  <p class="small" id="mpOnline" style="margin-top:10px"></p>
+</div></div>
+<div class="overlay" id="usersOverlay"><div class="panelbox">
+  <button class="modal-x" data-close="usersOverlay">✕ Fechar</button>
+  <h2>👥 Usuários da mesa</h2>
+  <p>Igual ao Foundry: você cria um <b>usuário para cada jogador</b>, com senha opcional e o personagem vinculado. Na tela de login, cada um escolhe o próprio nome, digita a senha e já entra no personagem dele. Defina também a <b>senha do Mestre</b> para ninguém entrar no seu lugar.</p>
+  <p class="small" style="margin-top:6px">A senha é uma proteção leve de mesa entre amigos (guardada com hash), não segurança forte. Não reutilize senha importante aqui.</p>
+  <h3>Usuários criados</h3>
+  <div id="usersList"></div>
+  <h3>➕ Criar usuário jogador</h3>
+  <label>Nome de login</label><input id="newUserName" placeholder="Ex.: nome do seu amigo">
+  <label>Senha (opcional)</label><input id="newUserPass" type="password" placeholder="Senha que você vai passar para ele">
+  <label>Personagem vinculado</label><select id="newUserChar"></select>
+  <button class="bigbtn" id="btnCreateUser" title="Criar o usuário jogador">Criar usuário</button>
+  <p class="small" id="usersStatus" style="margin-top:10px"></p>
+</div></div>
+
+<div class="overlay" id="handoutOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="handoutTitle">
+  <button class="modal-x" data-close="handoutOverlay">✕ Fechar</button>
+  <h2 id="handoutTitle">🖼️ Carta</h2>
+  <img id="handoutImg" alt="Imagem mostrada pelo mestre" style="display:none">
+  <div id="handoutText"></div>
+  <div class="gm-media-only">
+    <h3>Mostrar aos jogadores (só o mestre)</h3>
+    <label>Título</label><input id="handoutTitleInput" placeholder="Ex.: O mapa da torre">
+    <label>Texto da carta</label><textarea id="handoutTextInput" rows="5" placeholder="Texto que todos vão ler..."></textarea>
+    <label>Imagem por URL</label><input id="handoutUrlInput" placeholder="https://...">
+    <label>Ou enviar imagem</label><input type="file" id="handoutFileInput" accept="image/*">
+    <div class="row" style="margin-top:10px"><button id="handoutShow" class="bigbtn" style="margin:0">Mostrar para todos</button><button id="handoutHide">Esconder de todos</button></div>
+    <p class="small">Fechar esta janela só fecha na sua tela. “Esconder de todos” tira a carta dos jogadores.</p>
+  </div>
+</div></div>
+
+<div class="overlay" id="audioOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="audioTitle">
+  <button class="modal-x" data-close="audioOverlay">✕ Fechar</button>
+  <h2 id="audioTitle">🎵 Trilha e ambiente</h2>
+  <p>Controle do mestre: tocar, pausar, volume e repetição sincronizam para os jogadores. Cada jogador aperta <b>Ativar som</b> uma vez no navegador dele.</p>
+  <label>Título</label><input id="audioTitleInput" placeholder="Ex.: Chuva na taverna">
+  <label>URL do áudio</label><input id="audioUrlInput" placeholder="https://.../trilha.mp3">
+  <label>Ou enviar arquivo de áudio (até 12 MB)</label><input type="file" id="audioFileInput" accept="audio/*">
+  <label>Volume <span id="audioVolLabel">70%</span></label><input type="range" id="audioVolumeInput" min="0" max="100" value="70">
+  <label class="secretrow"><input type="checkbox" id="audioLoopInput" checked> Repetir em loop</label>
+  <div class="row" style="margin-top:10px"><button id="audioPlay" class="bigbtn" style="margin:0">▶ Tocar para todos</button><button id="audioPause">⏸ Pausar</button><button id="audioStop">⏹ Parar</button></div>
+  <p class="small" id="audioStatus"></p>
+</div></div>
+<div class="overlay" id="shopOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <button class="modal-x" id="shopClose" title="Fechar a loja">✕ Fechar</button>
+  <h2 id="shopTitle">🛒 Loja da mesa</h2>
+  <p>Compre com as moedas da sua ficha: o débito e a entrega são conferidos pelo mestre. O mestre também distribui itens e moedas por aqui (e direto pela ficha, na seção de itens).</p>
+  <div id="shopBody"></div>
+</div></div>
+<div class="overlay" id="mapNoteOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="mapNoteTitle">
+  <button class="modal-x" data-close="mapNoteOverlay">✕ Fechar</button>
+  <h2 id="mapNoteTitle">📌 Nota do mapa</h2>
+  <label>Título</label><input id="mapNoteTitleInput" maxlength="80">
+  <label>Texto (ligado ao 📜 Diário do mestre)</label><textarea id="mapNoteBody" rows="8" maxlength="2000"></textarea>
+  <label class="secretrow"><input type="checkbox" id="mapNotePublic"> Pública — jogadores podem abrir e ler este pino</label>
+  <div class="row" style="margin-top:10px"><button id="mapNoteSave" class="bigbtn" style="margin:0">💾 Salvar nota</button><button id="mapNoteDelete" style="color:var(--red)">🗑️ Apagar nota</button></div>
+  <p class="small">Nota secreta 🔒 só existe na mesa do mestre: nem o pino viaja para os jogadores.</p>
+</div></div>
+<div class="overlay" id="sessionSummaryOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="sessionSummaryTitle">
+  <button class="modal-x" data-close="sessionSummaryOverlay">✕ Fechar</button>
+  <h2 id="sessionSummaryTitle">📜 Resumo da sessão</h2>
+  <p>Texto montado do registro da sessão (combates, quem caiu, XP, itens entregues e onde pararam) — <b>sem segredos do mestre</b>. Pode editar antes de copiar.</p>
+  <textarea id="sessionSummaryText" rows="14" maxlength="8000" style="width:100%"></textarea>
+  <div class="row" style="margin-top:10px"><button id="btnCopySummary" class="bigbtn" style="margin:0">📋 Copiar p/ WhatsApp</button><button id="btnNewSession" title="Zerar o registro e começar uma sessão nova (só o mestre)">🆕 Nova sessão (zerar registro)</button></div>
+  <p class="small">O registro se enche sozinho durante o jogo e fica só na mesa do mestre: não viaja para os jogadores.</p>
+</div></div>
+<div class="overlay" id="tutorialOverlay"><div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+  <h2 id="tutorialTitle">🎓 Tutorial de 1 minuto</h2>
+  <div id="tutorialCard"></div>
+  <div class="row" style="margin-top:10px"><button id="tutPrev">⬅ Anterior</button><button id="tutNext" class="bigbtn" style="margin:0">Próximo ➜</button><button id="tutSkip">Pular tutorial</button></div>
+</div></div>
+<button id="tvExit" style="display:none" title="Sair do Modo TV (Etapa 11) e voltar aos menus">✕ Sair da TV</button>
+<div id="controlDeck" style="display:none" role="region" aria-label="Modo controle do personagem (Etapa 11)">
+  <div id="cdHead"></div>
+  <div id="cdMain">
+    <div id="cdPad" aria-label="Mover o personagem">
+      <span></span><button data-pad="0,-1" title="Mover para cima (mesmo caminho do teclado: paredes bloqueiam)">⬆</button><span></span>
+      <button data-pad="-1,0" title="Mover para a esquerda">⬅</button><button id="cdCenter" title="Selecionar meu token e centralizar a câmera nele">🎯</button><button data-pad="1,0" title="Mover para a direita">➡</button>
+      <span></span><button data-pad="0,1" title="Mover para baixo">⬇</button><span></span>
+    </div>
+    <div id="cdActions"></div>
+  </div>
+  <div id="cdDice"></div>
+</div>
+<button id="audioEnable" aria-label="Ativar som da trilha de ambiente">🔊 Ativar som</button>
+<audio id="ambientAudio" preload="auto"></audio>
+
+<script src="js/01-base-dados.js"></script>
+<script src="js/02-mapa-interacao.js"></script>
+<script src="js/03-combate-magias.js"></script>
+<script src="js/04-monstros-mundos.js"></script>
+<script src="js/05-classes-criacao.js"></script>
+<script src="js/06-login-rede.js"></script>
+<script src="js/07-etapas4567.js"></script>
+<script src="js/09-etapa8-itens.js"></script>
+<script src="js/10-etapa9-mapa.js"></script>
+<script src="js/11-etapa10-chat.js"></script>
+<script src="js/12-etapa11-mesa.js"></script>
+<script src="js/13-etapa12-ajuda.js"></script>
+<script src="js/08-boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+/* As Chaves de Cinza — estilos (etapa 7: separado do index.html) */
+:root{--bg:#e9e4d8;--panel:#e9e4d8;--panel2:#f4efe3;--line:#c9bda3;--txt:#1f1b16;--mut:#5c5546;--pur:#7a2e1f;--pur2:#c65a3a;--cya:#14666e;--red:#dc2626;--grn:#16a34a;--gold:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--pur)} button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+input,select,textarea{background:#fffdf6;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;width:100%}
+label{font-size:11px;color:var(--mut);display:block;margin:6px 0 2px}
+#topbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#topbar h1{font-size:16px;background:linear-gradient(90deg,var(--cya),var(--pur2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.scene-tab.on{background:linear-gradient(90deg,#155e75,#7a2e1f);color:#fff}
+#main{flex:1;display:flex;min-height:0;min-width:0}
+#tools{flex:none;width:52px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px}
+#tools button{width:40px;height:40px;font-size:18px;padding:0}
+#tools .sep{width:30px;border-top:1px solid var(--line);margin:4px 0}
+/* Palco recorta tudo: nada do mapa vaza/mosaica p/ fora da área útil */
+#stage{flex:1 1 auto;position:relative;min-width:0;min-height:0;overflow:hidden;background:#241f18}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#241f18}
+#hud{position:absolute;left:10px;bottom:10px;background:rgba(233,228,216,.92);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut);pointer-events:none}
+#side{flex:none;width:330px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+/* CORREÇÃO FINAL 4: barra de abas em DUAS LINHAS de 3 abas
+   (flex-wrap) — as 6 abas (Chat, Combate, Personagens, Compêndio,
+   Diário, Cena) ficam SEMPRE visíveis na largura do painel
+   (~330px), SEM rolagem horizontal. A rolagem da final3 escondia
+   Diário e Cena fora da tela; a linha única de antes sobrepunha
+   os rótulos. Cada aba ocupa 1/3 da linha (flex:1 1 28%),
+   rótulo em nowrap sem quebrar nem sobrepor, e a aba ativa é
+   vinho cheio (óbvia nas duas linhas). */
+#tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);flex:none;overflow:visible}
+#tabs button[data-tab]{flex:1 1 28%;min-width:0;white-space:nowrap;border:none;border-radius:0;background:transparent;padding:9px 3px;font-size:12px;color:var(--mut);text-align:center;overflow:hidden}
+#tabs button.on{background:var(--pur);color:#fff;font-weight:700;box-shadow:none}
+#tabs #sideHide{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:6px 0}
+/* CORREÇÃO FINAL 3 (item 5): página de aba NUNCA rola na
+   horizontal — conteúdo largo se ajusta dentro do painel. */
+.tabpage{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;padding:12px;display:none}
+.tabpage.on{display:block}
+#chatlog{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.msg{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+.msg .who{color:var(--cya);font-weight:600;font-size:12px}
+.msg .big{font-size:20px;font-weight:700}
+.crit{color:var(--grn)} .fail{color:var(--red)}
+.dicegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.row{display:flex;gap:6px;align-items:center}.row>*{flex:1;min-width:0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+.card h3{font-size:14px;margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--mut)}
+.hpbar{height:8px;background:#cbbfa5;border-radius:4px;overflow:hidden;margin:6px 0}
+.hpbar>div{height:100%;background:linear-gradient(90deg,var(--red),var(--grn))}
+.attrs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
+.attrs div{background:#f4efe3;border:1px solid var(--line);border-radius:6px;padding:4px 0}
+.attrs b{display:block;font-size:14px}.attrs span{font-size:10px;color:var(--mut)}
+.attrs input{border:none;text-align:center;padding:2px;background:transparent}
+.init-item{display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--panel2)}
+.init-item.turn{border-color:var(--gold);box-shadow:0 0 8px rgba(245,158,11,.5)}
+.init-item .n{font-size:18px;font-weight:700;color:var(--cya);min-width:34px;text-align:center}
+/* Barra de turno no topo (anim6, estilo Foundry): retratos de todos
+   os combatentes na ordem da iniciativa, visível p/ mestre e
+   jogadores enquanto o combate está ativo. Estado é o MESMO da aba
+   Combate e da janela flutuante (S.combat) — só mais uma vista. */
+#turnBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:17;display:flex;align-items:flex-start;gap:6px;max-width:calc(100% - 20px);overflow-x:auto;overflow-y:hidden;padding:6px 8px;background:rgba(233,228,216,.95);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+#turnBar .tb-round{flex:none;align-self:center;font-size:11px;font-weight:700;color:#92600a;text-align:center;line-height:1.25;padding:0 2px}
+#turnBar .tb-round b{display:block;font-size:15px;color:var(--txt)}
+.tb-item{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;opacity:.78;background:none;border:none;padding:2px 0;cursor:default}
+.tb-item.turn{opacity:1}
+.tb-face{width:42px;height:42px;border-radius:50%;border:3px solid #8a7c62;background:#ddd3bd;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:none;overflow:hidden}
+.tb-item.turn .tb-face{border-color:var(--gold);box-shadow:0 0 10px rgba(245,158,11,.85);transform:scale(1.12)}
+.tb-name{font-size:10px;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.tb-init{font-size:9px;color:var(--cya);line-height:1}
+#turnBar .tb-ctl{flex:none;align-self:center;display:flex;flex-direction:column;gap:4px}
+#turnBar .tb-ctl button{font-size:11px;padding:5px 8px;white-space:nowrap}
+#tokenEditor{border-top:1px solid var(--line);padding:10px 12px;background:var(--panel2);display:none;max-height:46%;overflow-y:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.small{font-size:11px;color:var(--mut)}
+@media(max-width:820px){#side{width:260px}#tabs button[data-tab]{font-size:11px;padding:9px 2px}}
+#tools{width:96px;align-items:stretch;padding:8px 6px}
+#tools button{width:auto;height:auto;min-height:44px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px}
+#tools button small{font-size:10px;line-height:1.1;color:var(--mut)}
+#tools button.on small{color:#fff}
+#tools .sep{width:auto}
+body.player .gm-only{display:none!important}
+/* Compêndio (anim11): fora da visão do mestre — jogador real OU
+   prévia — os controles de monstro/mestre somem SEMPRE, mesmo se a
+   classe do body falhar: quem manda é a marca que o render põe na aba. */
+#tab-compendium.comp-player .gm-only{display:none!important}
+#userChip{font-size:12px;color:var(--cya);border:1px solid var(--line);border-radius:20px;padding:5px 10px;white-space:nowrap}
+#syncStatus{font-size:12px;color:var(--mut);white-space:nowrap}
+#saveStatus{font-size:12px;color:var(--mut);white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+#saveStatus.ok{color:#15803d;border-color:rgba(34,197,94,.5)}
+#saveStatus.busy{color:#92600a}
+#saveStatus.err{color:#fff;background:rgba(153,27,27,.95);border-color:var(--red);font-weight:700}
+#storageLoading{position:fixed;inset:0;z-index:80;background:rgba(233,228,216,.96);display:flex;align-items:center;justify-content:center;color:var(--txt);font-size:16px;text-align:center;padding:20px}
+.overlay{position:fixed;inset:0;background:rgba(36,31,24,.80);z-index:50;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.overlay.on{display:flex}
+.panelbox{background:var(--panel);border:1px solid var(--pur);border-radius:14px;max-width:560px;width:100%;padding:24px;box-shadow:0 18px 50px rgba(20,14,8,.55)}
+.panelbox h2{font-size:22px;margin-bottom:6px;background:linear-gradient(90deg,var(--cya),var(--pur2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panelbox h3{font-size:15px;margin:16px 0 6px;color:var(--cya)}
+.panelbox p,.panelbox li{font-size:13px;color:var(--mut);line-height:1.55}
+.panelbox [style*="color:#fca5a5"],.overlay [style*="color:#fca5a5"]{color:#b91c1c!important}
+.panelbox ul{margin-left:18px}
+.bigbtn{width:100%;padding:14px;font-size:16px;font-weight:700;margin-top:10px}
+.charpick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin-top:8px}
+.charpick .dot{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;border:2px solid}
+.charpick b{font-size:15px}.charpick span{display:block;font-size:12px;color:var(--mut)}
+.modal-x{float:right}
+#loginOverlay{background:linear-gradient(rgba(24,19,14,.72),rgba(24,19,14,.90)),url('../mapas/taverna.webp') center/cover no-repeat}
+#loginOverlay .panelbox{max-width:430px;background:rgba(233,228,216,.97)}
+#loginError{display:none;color:#b91c1c;background:rgba(220,38,38,.10);border:1px solid var(--red);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+.warn{color:#92600a;font-weight:600}
+#gmPassWarn{font-size:12px;color:#92600a;white-space:nowrap}
+@media(max-width:640px){#tools{width:74px}#side{width:230px}#hud{display:none}#tabs button[data-tab]{font-size:10px;padding:9px 1px}}
+#tools{overflow-y:auto}
+#actionBar{position:absolute;z-index:18;right:10px;top:64px;width:196px;max-height:calc(100% - 150px);overflow-y:auto;background:rgba(244,239,227,.97);border:1px solid var(--pur);border-radius:12px;padding:10px;box-shadow:0 8px 30px rgba(20,14,8,.5);display:none}
+#actionBar h4{font-size:13px;margin-bottom:2px}
+#actionBar .econ{font-size:11px;color:var(--mut);line-height:1.5;margin-bottom:8px}
+#actionBar .econ b{color:var(--txt)}
+#actionBar button{width:100%;text-align:left;margin-top:5px;font-size:12px}
+#actionBar button:disabled{opacity:.38;cursor:not-allowed}
+#actionBar .ab-sec{font-size:10px;letter-spacing:.6px;color:var(--mut);margin:10px 0 0;text-transform:uppercase}
+#tokenHud{position:absolute;z-index:20;background:rgba(244,239,227,.98);border:1px solid var(--pur);border-radius:12px;padding:10px;width:230px;box-shadow:0 8px 30px rgba(20,14,8,.5);display:none}
+#tokenHud h4{font-size:14px;margin-bottom:6px}
+#tokenHud .cond{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0}
+#tokenHud .cond button{font-size:11px;padding:5px 2px}
+#tokenHud .cond button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+#pauseBanner{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(245,158,11,.95);color:#000;font-weight:700;border-radius:10px;padding:8px 18px;display:none;font-size:15px}
+#previewBanner{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:16;background:rgba(34,211,238,.95);color:#000;font-weight:700;border-radius:10px;padding:8px 14px;display:none;align-items:center;gap:10px}
+#onlineBox{position:absolute;left:10px;top:10px;z-index:10;background:rgba(233,228,216,.92);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut);pointer-events:none;max-width:220px}
+#macros{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:16;display:flex;gap:5px;align-items:stretch;background:rgba(233,228,216,.94);border:1px solid var(--line);border-radius:12px;padding:6px;max-width:97%;overflow-x:auto;scrollbar-width:thin}
+#macros .macro-owner{display:flex;align-items:center;font-size:11px;color:var(--mut);max-width:84px;line-height:1.25;padding:0 2px}
+#macros .macro-slot{position:relative;flex:none;width:58px;height:52px;padding:3px 2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:9px;background:var(--panel2)}
+#macros .macro-slot .mkey{position:absolute;top:1px;left:4px;font-size:9px;color:var(--mut);font-weight:700}
+#macros .macro-slot .micon{font-size:17px;line-height:1.1}
+#macros .macro-slot .mname{font-size:9.5px;line-height:1.1;max-width:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#macros .macro-slot.empty{border-style:dashed;opacity:.42;background:transparent}
+#macros .macro-slot.broken{filter:grayscale(1);opacity:.55}
+#macros .macro-slot.dragover{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+#macros.editing .macro-slot:not(.empty){border-color:var(--red)}
+#macros.editing .macro-slot:not(.empty)::after{content:'✕';position:absolute;top:0;right:4px;color:var(--red);font-weight:700;font-size:12px}
+#macros .macro-tools{display:flex;flex-direction:column;gap:4px;flex:none}
+#macros .macro-tools button{flex:1;padding:2px 7px;font-size:12px}
+#actionBar .ab-row{display:flex;gap:4px;align-items:stretch}
+#actionBar .ab-row>button:first-child{flex:1;min-width:0}
+#actionBar .ab-pin{width:auto!important;flex:none;padding:4px 7px}
+.pinbtn{flex:none;padding:3px 6px;font-size:11px}
+.skillrow .pinbtn{padding:2px 5px}
+.attrbox{position:relative}.attrbox .pinbtn{position:absolute;top:2px;right:2px;padding:1px 4px;font-size:10px}
+body.preview .gm-only{display:none!important}
+.brushrow{display:flex;flex-direction:column;gap:2px;padding:2px}
+.brushrow label{margin:0;text-align:center}
+.brushrow input{padding:0}
+#wallBar{position:absolute;left:10px;top:64px;z-index:18;background:rgba(244,239,227,.98);border:1px solid var(--pur);border-radius:12px;padding:10px;width:240px;box-shadow:0 8px 30px rgba(20,14,8,.5);display:none;font-size:12px}
+#wallBar h4{font-size:13px;margin-bottom:6px;color:var(--cya)}
+#wallBar .row{margin-top:6px}
+#wallBar label{display:flex;align-items:center;gap:6px;color:var(--txt);font-size:12px}
+#wallBar input[type=checkbox]{width:auto}
+#stage9Bar{position:absolute;left:10px;top:64px;z-index:18;background:rgba(244,239,227,.98);border:1px solid var(--pur);border-radius:12px;padding:10px;width:250px;box-shadow:0 8px 30px rgba(20,14,8,.5);display:none;font-size:12px;max-height:calc(100% - 130px);overflow-y:auto}
+#stage9Bar h4{font-size:13px;margin-bottom:6px;color:var(--cya)}
+#stage9Bar .row{margin-top:6px}
+#stage9Bar label{display:flex;align-items:center;gap:6px;color:var(--txt);font-size:12px}
+#stage9Bar input[type=checkbox]{width:auto}
+#stage9Bar .sep{border-top:1px solid var(--line);margin:8px 0}
+
+.sheet-head{display:flex;gap:6px;align-items:center}
+.sheet-head input{flex:1;min-width:0}.sheet-head button{flex:none}
+.skillrow .sroll{min-width:0}
+.sheet-dot{width:38px;height:38px;border-radius:50%;flex:none;border:2px solid #fff3;background-size:cover;background-position:center}
+.sheet-sec{margin-top:12px}
+.sheet-sec>h4{font-size:13px;color:var(--cya);margin-bottom:6px}
+.attrs5{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.attrbox{background:#f4efe3;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.attrbox .an{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.5px}
+.attrbox input{text-align:center;padding:3px;margin:3px 0}
+.attrbox .modbtn{width:100%;font-size:17px;font-weight:700;padding:3px}
+.saverow{display:flex;gap:4px;align-items:center;justify-content:center;margin-top:5px;font-size:11px;color:var(--mut)}
+.saverow input{width:auto;margin:0}
+.saverow button{padding:2px 7px;font-size:12px;font-weight:700}
+.skillrow{display:flex;gap:6px;align-items:center;padding:2px 0;border-bottom:1px solid rgba(160,145,110,.55)}
+.skillrow .sroll{flex:1;text-align:left;background:transparent;border-color:transparent;padding:4px 6px}
+.skillrow .sroll:hover{border-color:var(--pur);background:var(--panel)}
+.skillrow .sattr{font-size:10px;color:var(--mut)}
+.skillrow .sbonus{font-weight:700;color:var(--cya);min-width:34px;text-align:right}
+.profbtn{width:36px;flex:none;padding:3px 0;font-size:13px}
+.profbtn.p1{color:var(--gold);border-color:var(--gold)}
+.profbtn.p2{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.rollmode{display:flex;gap:4px;margin:6px 0}
+.rollmode button{flex:1;font-size:12px;padding:5px 2px}
+.statval{background:#f4efe3;border:1px solid var(--line);border-radius:6px;padding:7px 4px;text-align:center;font-weight:700}
+.secretrow{display:flex;align-items:center;gap:6px;color:var(--txt);font-size:12px;margin:6px 0}
+.secretrow input{width:auto}
+.atkrow,.spellrow,.resrow{background:#f4efe3;border:1px solid var(--line);border-radius:8px;padding:7px;margin-bottom:6px}
+/* Correção final 1 (itens 3/3B): seletor de armas + ícones SVG. */
+.c-weapon-picker{margin-top:6px;border:1px solid var(--line);border-radius:8px;background:#f4efe3;padding:7px}
+.c-weapon-picker .wp-search{width:100%;margin-bottom:6px}
+.wp-sec{font-weight:700;color:var(--accent,#7a2e1f);margin:7px 0 3px;font-size:.85em}
+.wprow{display:flex;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px dashed var(--line)}
+.wprow .wpinfo{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.wicon{flex:none}
+.atkrow .head,.spellrow .head{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.atkrow .head b,.spellrow .head b{flex:1;min-width:90px}
+.atkrow input,.spellrow input,.atkrow select,.spellrow select,.resrow input,.resrow select{padding:4px 5px;font-size:12px}
+.mini{font-size:11px;padding:4px 7px;flex:none}
+.slotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slotbox{background:#f4efe3;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.slotbox .dots{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:4px;min-height:18px}
+.slotdot{width:16px;height:16px;border-radius:50%;padding:0;border:2px solid var(--cya);background:transparent}
+.slotdot.used{background:var(--red);border-color:var(--red)}
+.deathdots{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.deathdot{width:20px;height:20px;border-radius:50%;padding:0;font-size:11px}
+.deathdot.s-on{background:var(--grn);color:#000;border-color:var(--grn)}
+.deathdot.f-on{background:var(--red);color:#fff;border-color:var(--red)}
+.chatbtn{margin:4px 4px 0 0;font-size:12px}
+.chatbtn:disabled{opacity:.45;cursor:default}
+#areaBar{position:absolute;left:50%;transform:translateX(-50%);top:54px;z-index:19;background:rgba(244,239,227,.98);border:1px solid var(--gold);border-radius:12px;padding:9px 12px;display:none;gap:8px;align-items:center;max-width:94%;font-size:13px;box-shadow:0 8px 30px rgba(20,14,8,.5)}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:30;background:rgba(80,10,20,.96);border:1px solid var(--red);color:#fff;border-radius:10px;padding:10px 16px;display:none;font-size:14px;font-weight:600;max-width:92%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.comp-card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:7px}
+.comp-card h4{font-size:13px;margin-bottom:2px}
+details.editbox{margin-top:5px}details.editbox summary{cursor:pointer;font-size:11px;color:var(--mut)}
+body.player .gm-chat-btn{display:none}
+body.map-picking .sheetwin,body.map-picking #actionBar,body.map-picking #tokenHud,body.map-picking #macros,body.map-picking #wallBar{pointer-events:none!important;opacity:.55}
+#actionBar button.ab-blocked{opacity:.45}
+.skillrow .ssrc{font-size:10px;color:var(--mut);white-space:nowrap}
+.skillrow .ssrc.warn{color:#b91c1c;font-weight:700}
+#aimBar{position:absolute;left:50%;transform:translateX(-50%);top:54px;z-index:21;background:rgba(244,239,227,.98);border:1px solid var(--red);border-radius:12px;padding:9px 12px;display:none;gap:8px;align-items:center;max-width:94%;font-size:14px;box-shadow:0 8px 30px rgba(20,14,8,.5)}
+#aimBar button:disabled{opacity:.38;cursor:not-allowed}
+#cv.aiming{cursor:crosshair!important}
+body.simple #tools,body.simple #hud,body.simple #onlineBox,body.simple #tabs,body.simple #tokenEditor{display:none!important}
+body.simple .tabpage{display:none!important}
+body.simple #tab-chat{display:block!important}
+body.simple #side{width:300px}
+
+/* Janela flutuante de ficha (estilo Foundry) */
+.sheetwin{position:fixed;z-index:40;background:var(--panel);border:1px solid var(--pur);border-radius:12px;box-shadow:0 14px 44px rgba(20,14,8,.6);display:flex;flex-direction:column;min-width:280px;min-height:180px;overflow:hidden}
+.sheetwin-title{display:flex;align-items:center;gap:8px;padding:7px 10px;background:linear-gradient(90deg,#2e2620,#241f1a);color:#f3ead8;cursor:move;user-select:none;touch-action:none;flex:none;border-bottom:1px solid #57493a}
+.sheetwin-title button{background:#3a322a;color:#f3ead8;border-color:#57493a}
+.sheetwin-title .sheet-dot{width:28px;height:28px}
+.sheetwin-title b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.sheetwin-title button{flex:none;padding:3px 9px;font-size:13px}
+.sheetwin-body{flex:1;overflow-y:auto;padding:10px;min-height:0}
+.sheetwin-body .card{margin:0}
+.sheetwin .c-expand,.sheetwin .c-open-win{display:none}
+.sheetwin.min .sheetwin-body,.sheetwin.min .sheetwin-resize{display:none}
+.sheetwin.min{min-height:0}
+.sheetwin-resize{position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,var(--pur) 55%,var(--pur) 65%,transparent 65%,transparent 78%,var(--pur) 78%,var(--pur) 88%,transparent 88%)}
+@media(max-width:640px){.sheetwin{left:2vw!important;top:2vh!important;width:96vw!important;height:94vh!important}}
+#charWizardOverlay .panelbox{max-width:480px}
+#wizPreview{background:#fffdf6;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;font-size:13px;line-height:1.6}
+#charWizardOverlay .panelbox{max-width:640px;max-height:92vh;overflow-y:auto}
+.condgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.condbtn{text-align:left;padding:7px 8px}.condbtn.on{background:rgba(220,38,38,.20);border-color:#dc2626;color:#991b1b;font-weight:700}
+.wizsteps{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.wizsteps span{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:20px;color:var(--mut)}
+.wizsteps span.on{background:var(--pur);color:#fff;border-color:var(--pur);font-weight:700}
+.wizgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+.wizgrid button{text-align:left;font-size:12px;line-height:1.45;padding:8px}
+.wizgrid button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.wizgrid button small{display:block;color:var(--mut)}
+.wiznav{display:flex;gap:8px;margin-top:14px}.wiznav button{flex:1;padding:12px;font-weight:700}
+.wiznav button:disabled{opacity:.38;cursor:not-allowed}
+.condgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px;margin:6px 0}
+.condgrid button{font-size:11px;padding:5px 3px}
+.condgrid button.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+#tokenHud{width:280px;max-height:82vh;overflow-y:auto}
+#tokenHud .cond{grid-template-columns:repeat(2,1fr)}
+/* XP, subclasses e subida de nível */
+.xpbar{height:9px;background:#cbbfa5;border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:4px 0}
+.xpbar>div{height:100%;background:linear-gradient(90deg,var(--cya),var(--pur2))}
+.xpbar.ready>div{background:linear-gradient(90deg,var(--gold),#fde68a)}
+.btn-levelup{width:100%;margin-top:6px;padding:9px;font-weight:700}
+.btn-levelup.ready{background:linear-gradient(90deg,#b45309,var(--gold));color:#000;border-color:var(--gold);box-shadow:0 0 12px rgba(245,158,11,.65)}
+.ready-tag{color:var(--gold);font-weight:700}
+.feat-list{margin:4px 0 4px 16px;font-size:12px;line-height:1.55;color:var(--mut)}
+.feat-list b{color:var(--txt)}
+#levelUpOverlay .panelbox{max-width:640px;max-height:92vh;overflow-y:auto}
+.lu-sec{background:#f4efe3;border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}
+.lu-sec h4{font-size:13px;color:var(--cya);margin-bottom:5px}
+.lu-pick{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.lu-pick button{font-size:12px;text-align:left}
+.lu-pick button.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.lu-spells{max-height:190px;overflow-y:auto}
+.granted-tag{font-size:10px;color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:0 5px}
+
+/* ===== ETAPA 3: CELULAR =====
+   Mapa em tela cheia, ferramentas em barra compacta sobre o mapa,
+   botoes do topo num menu (☰) e painel lateral como gaveta de baixo.
+   Vale para telas estreitas (em pe) e baixas (deitado). */
+#topMenu{display:contents}
+#btnMobileMenu,#btnDrawer,#drawerHandle{display:none}
+#btnMulti,#btnPause,#btnPreview,#btnUsers,#btnFx,#btnSimple,#btnHelp,#btnExport,#btnReset,#gmPassWarn,#userChip,#btnLogout{order:1}
+#topbar label.gm-only:has(#btnImport){order:1}
+@media (max-width:820px),(max-height:500px) and (max-width:1024px){
+  html,body{overflow-x:hidden;max-width:100vw}
+  body{height:100vh;height:100dvh}
+  button,input,select,textarea{font-size:16px}
+  button{min-height:44px}
+  input,select{min-height:44px}
+  input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:24px;flex:none}
+  /* topo: uma linha so (titulo + selo de salvamento + menu) */
+  #topbar{flex-wrap:nowrap;gap:6px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));position:relative;z-index:46;min-height:56px}
+  #topbar h1{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #saveStatus{order:2;flex:none;padding:5px 9px;font-size:15px;line-height:1.2}
+  #saveStatus.err{font-size:12px}
+  #btnMobileMenu{display:flex;order:3;flex:none;width:48px;height:44px;align-items:center;justify-content:center;font-size:20px;padding:0}
+  /* botoes do topo viram menu suspenso */
+  #topMenu{display:none}
+  body.menu-open #topMenu{display:flex;position:fixed;left:8px;right:8px;top:calc(60px + env(safe-area-inset-top));z-index:45;flex-direction:column;gap:6px;background:rgba(233,228,216,.98);border:1px solid var(--pur);border-radius:14px;padding:10px;max-height:calc(100dvh - 76px);overflow-y:auto;box-shadow:0 14px 44px rgba(0,0,0,.75)}
+  #topMenu>*{order:0!important}
+  #topMenu>span[style="flex:1"]{display:none}
+  #topMenu button,#topMenu label{width:100%;text-align:left}
+  #topMenu label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--txt);min-height:44px}
+  #topMenu #bgUpload{flex:1;min-width:0;width:auto}
+  #sceneTabs{display:flex;flex-wrap:wrap;gap:6px}
+  #sceneTabs button{width:auto;flex:1 1 30%}
+  #worldChip,#syncStatus,#userChip,#gmPassWarn{white-space:normal;overflow-wrap:anywhere;padding:8px 10px}
+  /* mapa em tela cheia; ferramentas compactas sobre ele */
+  #main{position:relative}
+  #stage{position:absolute;inset:0}
+  #tools{position:absolute;left:6px;top:6px;z-index:22;width:54px;max-height:calc(100% - 12px);overflow-y:auto;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(233,228,216,.94);gap:5px;scrollbar-width:none}
+  #tools::-webkit-scrollbar{display:none}
+  #tools button{width:44px;height:44px;min-height:44px;flex:none;font-size:19px;padding:0}
+  #tools button small{display:none}
+  #tools .sep{width:34px;margin:2px auto}
+  .brushrow{padding:0}
+  .brushrow label{display:none}
+  .brushrow input{width:36px;height:44px;min-height:44px;margin:0 auto}
+  body.simple #tools{display:none!important}
+  #hud{display:none}
+  #onlineBox{left:66px;top:6px;max-width:calc(100% - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:5px 8px}
+  #pauseBanner,#previewBanner{top:6px;left:auto;right:6px;transform:none;max-width:calc(100% - 72px);font-size:13px;padding:6px 10px}
+  #previewBanner button{min-height:44px}
+  #wallBar{left:66px;top:6px;width:min(240px,calc(100vw - 78px));max-height:calc(100% - 96px);overflow-y:auto}
+  #areaBar,#aimBar{top:6px;left:auto;right:6px;transform:none;width:calc(100% - 72px);flex-wrap:wrap}
+  #toast{bottom:148px;width:calc(100% - 24px);max-width:none}
+  /* barra de acoes e HUD do token cabendo na tela */
+  #actionBar{right:6px;top:6px;width:min(220px,62vw);max-height:calc(100% - 92px)}
+  #actionBar button{min-height:44px;font-size:13px}
+  #tokenHud{width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 76px)}
+  #tokenHud .cond button{min-height:44px;font-size:12px}
+  /* macros embaixo, rolando de lado, sem passar da tela */
+  #macros{left:66px;right:6px;transform:none;bottom:calc(6px + env(safe-area-inset-bottom));max-width:none;justify-content:flex-start}
+  #macros .macro-owner{display:none}
+  #macros .macro-slot{width:50px;height:52px;min-height:52px}
+  #macros .macro-tools{flex-direction:row}
+  #macros .macro-tools button{min-width:44px;min-height:44px}
+  /* painel lateral = gaveta de baixo */
+  #side{position:fixed;left:0;right:0;bottom:0;z-index:35;width:auto;height:min(76dvh,640px);border-left:none;border-top:2px solid var(--pur);border-radius:16px 16px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.75);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;padding-bottom:env(safe-area-inset-bottom)}
+  body.drawer-open #side{transform:translateY(0);visibility:visible;transition:transform .25s ease}
+  body.simple #side{width:auto}
+  #drawerHandle{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:100%;min-height:44px;background:var(--panel2);border:none;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;color:var(--mut);font-size:12px}
+  #drawerHandle::before{content:'';width:44px;height:5px;border-radius:3px;background:var(--pur)}
+  #btnDrawer{display:flex;position:fixed;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:36;align-items:center;gap:6px;min-height:48px;padding:10px 14px;border-radius:24px;border-color:var(--pur);background:rgba(233,228,216,.96);font-weight:700;box-shadow:0 8px 24px rgba(20,14,8,.5)}
+  body.drawer-open #btnDrawer{bottom:min(calc(min(76dvh,640px) + 8px),calc(100dvh - 118px))}
+  /* CORREÇÃO FINAL 4 (mobile/gaveta): abas seguem em 2 linhas
+     de 3, sempre visíveis — sem rolagem horizontal na barra. */
+  #tabs{overflow:visible}
+  #tabs button[data-tab]{flex:1 1 28%;min-width:0;min-height:48px;padding:8px 3px;font-size:11.5px;white-space:nowrap}
+  .tabpage{padding:10px;overflow-x:hidden}
+  #tokenEditor{max-height:52%}
+  .dicegrid{grid-template-columns:repeat(4,1fr)}
+  .dicegrid button{min-height:48px}
+  .chatbtn{min-height:44px}
+  .mini{min-height:44px;padding:6px 10px}
+  .profbtn{width:44px;min-height:44px}
+  .pinbtn{min-width:44px;min-height:44px}
+  .attrbox .pinbtn{min-width:36px;min-height:36px}
+  .slotdot{width:36px;height:36px;min-height:36px}
+  .deathdot{width:44px;height:44px;min-height:44px}
+  .condgrid button{min-height:44px}
+  .skillrow .sroll{min-height:44px}
+  .attrs5{grid-template-columns:repeat(3,1fr)}
+  .grid3{grid-template-columns:1fr 1fr}
+  /* janelas e login sem rolagem horizontal */
+  .overlay{padding:10px;align-items:flex-start}
+  .panelbox{max-width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden;padding:16px;margin:auto}
+  .panelbox *{max-width:100%}
+  .panelbox p,.panelbox li,#loginError,#loginSync,#loginHint,#gmLoginHint{overflow-wrap:anywhere}
+  #loginOverlay .row{flex-direction:column}
+  #loginOverlay .bigbtn{min-height:52px}
+  .modal-x{min-height:44px}
+  .sheetwin{left:4px!important;right:4px;top:calc(60px + env(safe-area-inset-top))!important;width:auto!important;height:calc(100dvh - 68px - env(safe-area-inset-top))!important;min-width:0}
+  .sheetwin.min{height:auto!important}
+  .sheetwin-title button{min-width:44px;min-height:44px}
+  .sheetwin-resize{display:none}
+  #storageLoading{padding:16px;font-size:15px}
+  .wizgrid{grid-template-columns:1fr 1fr}
+  .wiznav button{min-height:52px}
+}
+@media (max-height:500px) and (max-width:1024px){
+  #side{height:min(88dvh,640px)}
+  body.drawer-open #btnDrawer{bottom:min(calc(min(88dvh,640px) + 8px),calc(100dvh - 118px))}
+  #macros .macro-slot{height:48px;min-height:48px}
+  #btnDrawer{bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+
+/* ===== ETAPAS 5/6: menu Mesa, acessibilidade, cartas, trilha, seleção ===== */
+:focus-visible{outline:3px solid var(--cya)!important;outline-offset:2px}
+button:disabled{opacity:.55}
+#mesaMenuWrap{position:relative;order:1}
+#mesaMenu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:rgba(233,228,216,.98);border:1px solid var(--pur);border-radius:12px;padding:8px;box-shadow:0 14px 44px rgba(0,0,0,.75);flex-direction:column;gap:6px}
+#mesaMenu.on{display:flex}
+#mesaMenu button,#mesaMenu label{width:100%;text-align:left;min-height:44px}
+#mesaMenu label{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:14px;margin:0}
+#btnReset{color:#fca5a5;border-color:rgba(239,68,68,.65)}
+body.player #btnHandout,body.player #btnAudio,body.player .gm-media-only{display:none!important}
+#handoutOverlay .panelbox{max-width:760px}
+#handoutImg{max-width:100%;max-height:62vh;object-fit:contain;display:block;margin:10px auto;border-radius:10px;border:1px solid var(--line)}
+#handoutText{white-space:pre-wrap;color:var(--txt);font-size:15px;line-height:1.6}
+#audioEnable{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:44;display:none;border-color:var(--gold);background:rgba(233,228,216,.96);font-weight:700;min-height:48px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#audioNow{font-size:12px;color:var(--mut);white-space:nowrap}
+@media (max-width:820px),(max-height:500px) and (max-width:1024px){
+ #mesaMenuWrap{width:100%}
+ #mesaMenu{position:static;min-width:0;box-shadow:none;margin-top:6px}
+ #audioEnable{bottom:calc(132px + env(safe-area-inset-bottom));right:8px}
+}
+
+/* Janela flutuante de combate + dados na tela + sugestão de paredes (anim1) */
+#btnCombatWinFloat{position:fixed;left:108px;top:52px;z-index:35;padding:8px 13px;border-radius:20px;border:1px solid var(--pur);background:rgba(233,228,216,.94);font-weight:700;box-shadow:0 6px 20px rgba(20,14,8,.5);cursor:pointer}
+@media(max-width:820px){#btnCombatWinFloat{left:10px;top:auto;bottom:64px}}
+#combatWindow{position:fixed;inset:0;pointer-events:none;z-index:46}
+#combatWindow .combatwin{pointer-events:auto}
+#wallSuggestBar{position:absolute;left:50%;transform:translateX(-50%);top:96px;z-index:21;background:rgba(244,239,227,.98);border:1px solid #fb923c;border-radius:12px;padding:9px 12px;gap:8px;align-items:center;max-width:94%;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#diceOverlay{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:60;text-align:center;pointer-events:none;max-width:94%}
+#diceOverlay .die-label{font-weight:700;font-size:15px;color:#fff;text-shadow:0 2px 8px #000;margin-bottom:6px}
+#diceOverlay .die-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#diceOverlay .die{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;height:52px;padding:2px 6px;background:linear-gradient(160deg,#312e81,#1e1b3a);border:2px solid #a5b4fc;border-radius:12px;color:#fff;font-weight:800;font-size:19px;box-shadow:0 10px 22px rgba(0,0,0,.6);animation:diefall .55s cubic-bezier(.2,1.6,.4,1) both}
+#diceOverlay .die small{font-size:9px;font-weight:600;opacity:.75;letter-spacing:.4px}
+#diceOverlay .die.crit{border-color:#facc15;background:linear-gradient(160deg,#854d0e,#422006);color:#fef08a}
+#diceOverlay .die.fail{border-color:#ef4444;background:linear-gradient(160deg,#7f1d1d,#450a0a);color:#fecaca}
+#diceOverlay .die-total{font-size:21px;font-weight:800;color:#fff;text-shadow:0 2px 10px #000;animation:diefall .55s .15s cubic-bezier(.2,1.6,.4,1) both}
+#diceOverlay .die-tag{margin-top:6px;font-weight:800;font-size:16px;text-shadow:0 2px 8px #000}
+#diceOverlay .die-tag.crit{color:#fde047}
+#diceOverlay .die-tag.fail{color:#fca5a5}
+@keyframes diefall{0%{transform:translateY(-46px) rotate(-24deg) scale(.6);opacity:0}60%{transform:translateY(6px) rotate(8deg) scale(1.06);opacity:1}100%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}}
+
+/* ===== Ficha PERGAMINHO estilo Foundry (anim13) =====
+   Fundo claro #e9e4d8, texto #1f1b16, destaque vinho #7a2e1f.
+   Só a barra de título (sheet-head) continua escura. Escopo:
+   .card[data-id] = ficha de personagem/NPC (lista e janela usam
+   a mesma ficha). Regras-base com :where() p/ NÃO sobrescrever
+   classes de estado (.profbtn.p2, .deathdot.s-on, .condbtn.on,
+   .btn-levelup.ready, button.on...). */
+.card[data-id]{background:#e9e4d8;color:#1f1b16;border-color:#b8ab90}
+.card[data-id] .small{color:#5c5546}
+.card[data-id] label{color:#4a4238}
+:where(.card[data-id]) input,:where(.card[data-id]) select,
+:where(.card[data-id]) textarea{background:#f7f3ea;color:#1f1b16;
+  border-color:#b8ab90}
+:where(.card[data-id]) button{background:#ddd3bd;color:#1f1b16;
+  border-color:#b8ab90}
+.card[data-id] .sheet-head{background:#241f1a;color:#f3ead8;
+  border-radius:6px;padding:6px 8px;margin:-2px -2px 6px}
+.card[data-id] .sheet-head .c-name{background:transparent;
+  color:#f3ead8;border-color:transparent;font-size:15px}
+.card[data-id] .sheet-dot{border-radius:8px;width:52px;height:52px}
+.card[data-id] .sheet-sec>h4{color:#7a2e1f}
+.card[data-id] .hpbar{background:#cbbfa5}
+.card[data-id] .xpbar{background:#cbbfa5;border-color:#b8ab90}
+.card[data-id] .attrbox{background:#f4efe3;border-color:#b8ab90}
+.card[data-id] .attrbox .an{color:#7a2e1f;font-size:9px}
+.card[data-id] .attrbox{padding:4px}
+.card[data-id] .attrbox .modbtn{font-size:19px}
+.card[data-id] .statval{background:#f4efe3;border-color:#b8ab90;
+  color:#1f1b16}
+.card[data-id] .atkrow,.card[data-id] .spellrow,
+.card[data-id] .resrow{background:#f4efe3;border-color:#b8ab90}
+.card[data-id] .skillrow{border-bottom-color:#c9bda3}
+.card[data-id] .skillrow .sbonus{color:#7a2e1f}
+.card[data-id] .skillrow .sattr{color:#5c5546}
+.card[data-id] .skillrow .ssrc{color:#5c5546}
+.card[data-id] .ssrc.warn{color:#b91c1c}
+.card[data-id] [style*="color:#fca5a5"]{color:#b91c1c!important}
+.card[data-id] .ready-tag{color:#92600a}
+.card[data-id] .granted-tag{color:#92600a;border-color:#92600a}
+.card[data-id] .fail{color:#b91c1c}
+/* Abas da ficha */
+.sheet-tabs{display:flex;gap:4px;margin:8px 0 4px;flex-wrap:wrap}
+.sheet-tabs button{flex:1;padding:7px 4px;font-weight:700;
+  background:#ddd3bd;color:#1f1b16;border:1px solid #b8ab90}
+.sheet-tabs button.on{background:#7a2e1f;color:#fff;
+  border-color:#7a2e1f}
+/* Só o conteúdo da aba ativa aparece (as demais somem de verdade) */
+.card[data-id][data-tab="principal"] :where(.sp-inventario,.sp-caracteristicas,.sp-biografia){display:none}
+.card[data-id][data-tab="inventario"] :where(.sp-principal,.sp-caracteristicas,.sp-biografia){display:none}
+.card[data-id][data-tab="caracteristicas"] :where(.sp-principal,.sp-inventario,.sp-biografia){display:none}
+.card[data-id][data-tab="biografia"] :where(.sp-principal,.sp-inventario,.sp-caracteristicas){display:none}
+/* Grade de espaços de magia no tema claro (anim14): a .slotbox
+   tinha ficado ESCURA (#0d0d18) sobre o pergaminho. */
+.card[data-id] .slotbox{background:#f4efe3;border-color:#b8ab90;
+  color:#1f1b16}
+.card[data-id] .slotdot{border-color:#7a2e1f}
+.card[data-id] .slotdot.used{background:#b91c1c;border-color:#b91c1c}
+/* Atributos: os 6 numa ÚNICA linha — SÓ na janela flutuante
+   (.sheetwin), que é larga. CORREÇÃO FINAL 3 (item 5): esta
+   regra valia também no painel lateral de 330px, onde 6
+   colunas de ~48px estouravam o cartão (a .saverow de cada
+   atributo precisa de ~78px) e empurravam a aba Personagens
+   pra fora, com rolagem horizontal. No painel vale a base
+   (.attrs5 = 3 colunas) e as seções empilham em largura cheia. */
+.sheetwin .card[data-id] .attrs5{grid-template-columns:repeat(6,1fr)}
+/* Principal em duas colunas: Perícias (esq.) x Ataques (dir.) —
+   idem: só na janela flutuante. */
+.sheetwin .card[data-id] .sp-skills{float:left;width:calc(50% - 5px)}
+.sheetwin .card[data-id] .sp-attacks{float:right;width:calc(50% - 5px)}
+.sheetwin .card[data-id] .sp-aftercols{clear:both}
+@media (max-width:700px){
+  .sheetwin .card[data-id] .attrs5{grid-template-columns:repeat(3,1fr)}
+  .sheetwin .card[data-id] .sp-skills,.sheetwin .card[data-id] .sp-attacks{float:none;
+    width:auto}
+}
+
+/* ===== LAYOUT LIMPO (anim14) =====
+   Painéis recolhíveis: recolheu, some (display:none) e o MAPA
+   ocupa o espaço; abinhas discretas nas bordas do mapa reabrem.
+   Topo enxuto: secundários moram no menu ☰ Mesa (setupMesaMenu
+   move os nós no js/07 — handlers por id não se perdem). */
+#toolsShow,#sideShow{position:absolute;top:64px;z-index:24;
+  display:none;padding:7px 10px;font-size:12px;font-weight:700;
+  background:rgba(233,228,216,.94);border:1px solid var(--pur);
+  box-shadow:0 6px 20px rgba(20,14,8,.5)}
+#toolsShow{left:0;border-left:none;border-radius:0 12px 12px 0}
+#sideShow{right:0;border-right:none;border-radius:12px 0 0 12px}
+body.tools-hidden #tools{display:none}
+body.tools-hidden #toolsShow{display:block}
+body.side-hidden #side{display:none}
+body.side-hidden #sideShow{display:block}
+/* No Modo simples as ferramentas já somem pela própria regra:
+   a abinha não aparece (sair do simples as traz de volta). */
+body.simple #toolsShow{display:none}
+#toolsHide{color:var(--mut)}
+#sideHide{border:none;background:transparent;color:var(--mut);
+  border-radius:0}
+#sideHide:hover{color:var(--txt);border:none}
+/* Celular: nada muda — ferramentas já são sobrepostas e o painel
+   já é a gaveta do 💬 Painel; recolher/salvar vale só no desktop. */
+@media (max-width:820px),(max-height:500px) and (max-width:1024px){
+  #toolsShow,#sideShow{display:none!important}
+  body.tools-hidden #tools{display:flex}
+  body.side-hidden #side{display:flex}
+}
+
+/* ===== ETAPA 10: organização (pastas/busca) e tabelas ===== */
+.org-group{font-weight:700;font-size:12px;color:#7a2e1f;
+  border-bottom:1px solid var(--line);margin:10px 0 4px;
+  padding:2px 0}
+.org-item{display:inline-block;margin:0 4px 4px 0;padding:4px 8px;
+  font-size:12px}
+.org-item.on{border-color:#7a2e1f;background:#e7dcc4;font-weight:700}
+.tbl-row{display:flex;gap:6px;align-items:center;margin:4px 0;
+  flex-wrap:wrap}
+.tbl-row .tbl-name{flex:1;min-width:110px}
+.tbl-form{margin-top:8px;border-top:1px solid var(--line);
+  padding-top:6px}
+.tbl-form textarea{width:100%;box-sizing:border-box}
+#sceneOrgList .org-item{cursor:pointer}
+
+/* ===== ETAPA 11: mesa presencial (TV, QR, controle) ===== */
+/* Modo TV: SÓ o mapa — some topo, ferramentas, painel e barras. */
+body.tv-mode #topbar,body.tv-mode #tools,body.tv-mode #side,
+body.tv-mode #hud,body.tv-mode #onlineBox,body.tv-mode #macros,
+body.tv-mode #actionBar,body.tv-mode #tokenHud,
+body.tv-mode #turnBar,body.tv-mode #toolsShow,
+body.tv-mode #sideShow,body.tv-mode #previewBanner,
+body.tv-mode #controlDeck,body.tv-mode #wallBar,
+body.tv-mode #stage9Bar,body.tv-mode #diceOverlay{
+  display:none!important}
+body.tv-mode #main{position:fixed;inset:0;z-index:2000}
+body.tv-mode #stage{flex:1 1 auto}
+#tvExit{position:fixed;top:10px;right:10px;z-index:4000;
+  padding:10px 14px;font-size:15px;border-radius:10px;
+  background:var(--panel,#e9e4d8);color:var(--txt,#1f1b16);
+  border:2px solid #7a2e1f;cursor:pointer;opacity:.92}
+/* Modo controle: painel inferior de botões grandes (celular). */
+#controlDeck{position:fixed;left:0;right:0;bottom:0;z-index:3000;
+  background:var(--panel,#e9e4d8);color:var(--txt,#1f1b16);
+  border-top:3px solid #7a2e1f;box-shadow:0 -4px 18px rgba(0,0,0,.35);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  max-height:56vh;overflow-y:auto}
+#cdHead .cd-name{font-weight:800;font-size:17px}
+#cdHead .cd-hpbar{height:10px;border-radius:6px;
+  background:#cbbfa5;overflow:hidden;margin:4px 0}
+#cdHead .cd-hpfill{height:100%;background:#b3352b;
+  transition:width .3s}
+#cdHead .cd-vitals{font-size:14px;margin-bottom:6px}
+#cdMain{display:flex;gap:10px;align-items:flex-start}
+#cdPad{display:grid;grid-template-columns:repeat(3,54px);
+  grid-template-rows:repeat(3,54px);gap:5px;flex:none}
+#cdPad button{font-size:21px;border-radius:12px;cursor:pointer;
+  border:2px solid #7a2e1f;background:#fffdf6;min-height:54px}
+#cdPad button:active{background:#e7dcc4}
+#cdActions{flex:1;display:flex;flex-direction:column;gap:6px;
+  min-width:0}
+.cd-sec{font-weight:700;font-size:13px;color:#7a2e1f;
+  margin-top:2px}
+.cd-atk{min-height:48px;font-size:15px;text-align:left;
+  border-radius:10px;border:1.5px solid var(--line,#b8ab8d);
+  background:#fffdf6;color:var(--txt,#1f1b16);cursor:pointer;
+  padding:8px 10px}
+.cd-atk:active{background:#e7dcc4}
+.cd-atk.cd-end{border-color:#7a2e1f;font-weight:700;
+  text-align:center}
+#cdDice{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;
+  align-items:center}
+#cdDice button{min-width:48px;min-height:44px;font-size:15px;
+  border-radius:10px;cursor:pointer}
+#btnTv.on,#btnControl.on{outline:2px solid #7a2e1f;
+  font-weight:700}
+@media (max-width:820px){
+  body.control-mode #stage{padding-bottom:0}
+  #cdPad{grid-template-columns:repeat(3,50px);
+    grid-template-rows:repeat(3,50px)}
+}
+
+/* ETAPA 12 — Guia do turno, resumo da sessão e tutorial */
+#actionBar .turn-guide{font-size:11px;line-height:1.55;
+  background:#f3ead2;border:1px solid var(--wine,#7a2e1f);
+  border-left:4px solid var(--wine,#7a2e1f);border-radius:8px;
+  color:var(--ink,#1f1b16);padding:7px 9px;margin-bottom:8px}
+#tutorialCard{text-align:center;padding:8px 4px}
+#tutorialCard .tut-icon{font-size:52px;line-height:1.1}
+#tutorialCard h3{margin:6px 0 4px}
+#tutorialCard p{margin:4px auto;max-width:46ch;line-height:1.55}
+#sessionSummaryText{font-family:inherit;line-height:1.5}
+
+/* ===== CORREÇÃO FINAL 3 — itens 3/4/5 (layout do painel) =====
+   Item 3: nas listas de características da FICHA (.featrow), o
+   botão de usar ocupa a linha e o pino fica estreito ao lado —
+   antes o ".row>*{flex:1}" dava metade da linha p/ o pino. */
+.featrow .c-feat-use{flex:1 1 42%;min-width:0;text-align:left}
+.featrow .c-pin{flex:none;width:auto}
+/* Item 4: botões de ação de cada aba numa linha própria, logo
+   abaixo da barra de abas, quebrando em linhas sem empilhar. */
+.tab-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tab-actions>*{flex:1 1 auto;min-width:0}
+/* Item 5: ajustes de largura do painel lateral (300–360px). */
+#side .grid3{grid-template-columns:1fr 1fr}
+#side .sheet-head{flex-wrap:wrap}
+.attrbox .saverow{flex-wrap:wrap}
+.card{min-width:0}
+.tabpage .card p,.tabpage .card .small{overflow-wrap:break-word}
+#side .skillrow .ssrc{white-space:normal}
