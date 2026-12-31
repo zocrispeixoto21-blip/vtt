@@ -8779,7 +8779,7 @@ function renderReactionWindow(){
     el.style.cssText='position:fixed;left:50%;bottom:84px;'
       +'transform:translateX(-50%);z-index:9999;'
       +'width:min(560px,94vw);max-height:46vh;overflow:auto;'
-      +'background:rgba(244,239,227,.98);color:#1f1b16;'
+      +'background:rgba(23,21,26,.98);color:var(--txt);'
       +'border:2px solid #7a2e1f;border-radius:14px;'
       +'padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.65);'
       +'font-size:15px';
@@ -8813,13 +8813,13 @@ function renderReactionWindow(){
         +'<button data-rxn-window-pass="'+rec.id+'"'+attrs
         +' style="flex:1;min-height:44px;font-size:16px;'
         +'border-radius:10px;border:1px solid #7a2e1f;'
-        +'background:transparent;color:#7a2e1f;cursor:pointer">'
+        +'background:transparent;color:var(--acc);cursor:pointer">'
         +'Passar</button>'
         +(isGM()&&rec.groupId
           ?'<button data-rxn-window-resolve="'+rec.groupId+'"'
             +' style="min-height:44px;border-radius:10px;'
             +'border:1px solid #f59e0b;background:transparent;'
-            +'color:#92600a;cursor:pointer" title="Mestre: fecha '
+            +'color:#fbbf24;cursor:pointer" title="Mestre: fecha '
             +'todas as janelas deste gatilho e o jogo segue agora">'
             +'⏭ Resolver agora (mestre)</button>':'')
         +'</div></div>'}).join('');
@@ -14152,7 +14152,7 @@ function renderOAWindow(){
     el.style.cssText='position:fixed;left:50%;bottom:84px;'
       +'transform:translateX(-50%);z-index:9998;'
       +'width:min(560px,94vw);max-height:40vh;overflow:auto;'
-      +'background:rgba(244,239,227,.98);color:#1f1b16;'
+      +'background:rgba(23,21,26,.98);color:var(--txt);'
       +'border:2px solid #f59e0b;border-radius:14px;'
       +'padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.65);'
       +'font-size:15px';
@@ -14175,7 +14175,7 @@ function renderOAWindow(){
         +'<button data-oa-pass="'+rec.id+'" style="flex:1;'
         +'min-height:44px;font-size:16px;border-radius:10px;'
         +'border:1px solid #f59e0b;background:transparent;'
-        +'color:#7a2e1f;cursor:pointer">Passar</button>'
+        +'color:var(--acc);cursor:pointer">Passar</button>'
         +'</div></div>'}).join('');
   el.querySelectorAll('[data-oa-use]').forEach(b=>{
     b.onclick=()=>resolveOA(b.dataset.oaUse,'use',{})});

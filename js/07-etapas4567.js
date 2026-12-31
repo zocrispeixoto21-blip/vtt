@@ -376,7 +376,7 @@ function showSyncBanner(msg){
     b.setAttribute('role','alert');
     b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'
       +'bottom:14px;z-index:9999;max-width:min(94vw,560px);'
-      +'background:#f4efe3;color:#1f1b16;border:1px solid #7a2e1f;'
+      +'background:var(--panel2);color:var(--txt);border:1px solid #7a2e1f;'
       +'border-radius:12px;padding:10px 14px;display:flex;gap:10px;'
       +'align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.55);'
       +'font-size:14px;line-height:1.35';
@@ -391,7 +391,7 @@ function showSyncBanner(msg){
     const close=document.createElement('button');
     close.textContent='✕';
     close.setAttribute('aria-label','Fechar aviso de versão');
-    close.style.cssText='flex:none;background:transparent;color:#7a2e1f;'
+    close.style.cssText='flex:none;background:transparent;color:var(--acc);'
       +'border:0;cursor:pointer;font-size:15px';
     close.onclick=()=>b.remove();
     b.appendChild(txt);b.appendChild(reload);b.appendChild(close);
@@ -1041,3 +1041,89 @@ setupPwa();
 setupSyncUi();
 setupSyncWatchdog();
 
+
+/* ===== VISUAL FOUNDRY (parte 1): barra fina de ícones =====
+   Só muda a apresentação: os MESMOS botões (com os mesmos ids,
+   data-tool e onclick) são agrupados; a barra mostra um ícone por
+   grupo e as ferramentas do grupo abrem num menu ao lado. */
+function setupToolRail(){
+  const bar=$('#tools');
+  if(!bar||bar.dataset.rail)return;
+  bar.dataset.rail='1';
+  const P={
+    pick:'M5 3l14 7-6 2-2 6z',
+    select:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',
+    ruler:'M3 17L17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2',
+    ping:'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11a2 2 0 100-4 2 2 0 000 4z',
+    fog:'M7 16a4 4 0 010-8 6 6 0 0111 2 3 3 0 010 6zM5 20h14',
+    eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z',
+    boxEye:'M4 4h16v16H4zM8 12h8M12 8v8',
+    boxFill:'M4 4h16v16H4zM8 12h8',
+    pencil:'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
+    wall:'M3 5h18v14H3zM3 12h18M9 5v7M15 12v7',
+    door:'M6 21V3h12v18M3 21h18M15 12v1',
+    window:'M4 4h16v16H4zM12 4v16M4 12h16',
+    invisible:'M4 4h3M11 4h2M17 4h3v3M20 11v2M20 17v3h-3M13 20h-2M7 20H4v-3M4 13v-2M4 7V4',
+    wallSelect:'M4 4l16 6-7 3-3 7z',
+    luz:'M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11z',
+    nota:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+    peca:'M10 4a2 2 0 014 0h4v5a2 2 0 010 4v7H6v-5a2 2 0 010-4V4z',
+    molde:'M12 3l9 17H3z',
+    som:'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11',
+    objetos:'M12 2v4M12 18v4M2 12h4M18 12h4M12 17a5 5 0 100-10 5 5 0 000 10z',
+    zoomIn:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5M8 11h6M11 8v6',
+    zoomOut:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5M8 11h6',
+    zoomFit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+    hide:'M14 6l-6 6 6 6'};
+  const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';
+  const dress=(b,k)=>{
+    const label=b.querySelector('small')?b.querySelector('small').textContent:'';
+    b.innerHTML=icon(k)+'<small>'+esc(label)+'</small>'};
+  const q=s=>bar.querySelector(s);
+  const tool=n=>q('[data-tool="'+n+'"]');
+  const iconFor={fogReveal:'eye',fogCover:'fog',fogRectReveal:'boxEye',fogRectCover:'boxFill',draw:'pencil'};
+  bar.querySelectorAll('[data-tool]').forEach(b=>dress(b,iconFor[b.dataset.tool]||b.dataset.tool));
+  dress($('#zoomIn'),'zoomIn');dress($('#zoomOut'),'zoomOut');dress($('#zoomFit'),'zoomFit');
+  dress($('#fogAll'),'boxFill');dress($('#fogClear'),'boxEye');dress($('#drawClear'),'trash');
+  dress($('#toolsHide'),'hide');
+  const brush=q('.brushrow');
+  const groups=[
+    ['Tokens','select',false,[tool('pick'),tool('select')]],
+    ['Medir e apontar','ruler',false,[tool('ruler'),tool('ping')]],
+    ['Névoa','fog',true,['fogReveal','fogCover','fogRectReveal','fogRectCover'].map(tool).concat([brush,$('#fogAll'),$('#fogClear')])],
+    ['Paredes e portas','wall',true,['wall','door','window','invisible','wallSelect'].map(tool)],
+    ['Luzes e objetos','luz',true,['luz','nota','peca','molde','som','objetos'].map(tool)],
+    ['Desenho','pencil',true,[tool('draw'),$('#drawClear')]]];
+  const zoom=[$('#zoomIn'),$('#zoomOut'),$('#zoomFit')],hide=$('#toolsHide');
+  bar.querySelectorAll('.sep').forEach(x=>x.remove());
+  let open=null;
+  const close=()=>{if(!open)return;open.fly.classList.remove('on');
+    open.head.setAttribute('aria-expanded','false');open=null};
+  const place=g=>{const r=g.head.getBoundingClientRect(),br=bar.getBoundingClientRect();
+    g.fly.style.left=(br.right+6)+'px';
+    g.fly.style.top=Math.max(6,Math.min(r.top,innerHeight-g.fly.offsetHeight-6))+'px'};
+  const all=[];
+  groups.forEach(([name,ic,gm,items])=>{
+    const head=document.createElement('button'),fly=document.createElement('div');
+    head.type='button';head.className='rail-group'+(gm?' gm-only':'');
+    head.title=name;head.setAttribute('aria-label',name);
+    head.setAttribute('aria-expanded','false');head.innerHTML=icon(ic);
+    fly.className='rail-fly'+(gm?' gm-only':'');
+    fly.innerHTML='<h5>'+esc(name)+'</h5>';
+    items.filter(Boolean).forEach(el=>fly.appendChild(el));
+    bar.appendChild(head);bar.appendChild(fly);
+    const g={head,fly};all.push(g);
+    head.onclick=()=>{const was=open===g;close();
+      if(was)return;
+      open=g;fly.classList.add('on');head.setAttribute('aria-expanded','true');place(g)}});
+  const sep=document.createElement('div');sep.className='sep';bar.appendChild(sep);
+  zoom.forEach(b=>bar.appendChild(b));
+  bar.appendChild(hide);
+  const mark=()=>all.forEach(g=>g.head.classList.toggle('on',!!g.fly.querySelector('[data-tool].on')));
+  mark();
+  new MutationObserver(mark).observe(bar,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',close);
+  bar.addEventListener('scroll',close);
+  hide.addEventListener('click',close)}
+setupToolRail();

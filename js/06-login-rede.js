@@ -565,7 +565,7 @@ function shouldApplyRemoteEstado(localState,remoteState){
 // presença, p/ detectar aparelho preso em versão antiga (cache/PWA)
 // e avisar p/ recarregar em vez de ficar desatualizado em silêncio.
 // Suba este valor a cada publicação que mude a sincronização.
-const APP_BUILD='2026.12.31-topo';
+const APP_BUILD='2026.12.31-visual1';
 const FB={config:null,room:'',db:null,connected:false,clientId:uid(),applying:false,pushTimer:null,presenceRef:null,online:[],authUid:null,authError:'',connecting:false,
   // Acompanhamento da sincronização (indicador + detecção de atraso):
   remoteRev:0,lastAppliedRev:0,lastSyncAt:0,remoteBuild:'',syncParts:null};
@@ -834,7 +834,7 @@ function roomConflictBannerEl(){
   b.setAttribute('role','alert');
   b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'
     +'top:10px;z-index:9999;max-width:min(94vw,640px);'
-    +'background:#fdf6e3;color:#1f1b16;border:2px solid #b91c1c;'
+    +'background:var(--panel2);color:var(--txt);border:2px solid #b91c1c;'
     +'border-radius:12px;padding:12px 14px;display:none;'
     +'box-shadow:0 8px 30px rgba(0,0,0,.55);font-size:14px;'
     +'line-height:1.45';

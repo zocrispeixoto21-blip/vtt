@@ -6,7 +6,7 @@
    ícones. A cada publicação que mude a sincronização, suba o nome do
    CACHE junto do APP_BUILD (js/06): o activate apaga os caches velhos.
    Só funciona servido por https/localhost; via file:// nada disto roda. */
-const CACHE = 'vtt-balthazar-v46-20261231-topo';
+const CACHE = 'vtt-balthazar-v47-20261231-visual1';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './css/vtt.css',
