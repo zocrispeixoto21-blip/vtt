@@ -565,7 +565,7 @@ function shouldApplyRemoteEstado(localState,remoteState){
 // presença, p/ detectar aparelho preso em versão antiga (cache/PWA)
 // e avisar p/ recarregar em vez de ficar desatualizado em silêncio.
 // Suba este valor a cada publicação que mude a sincronização.
-const APP_BUILD='2026.12.29-final4';
+const APP_BUILD='2026.12.31-topo';
 const FB={config:null,room:'',db:null,connected:false,clientId:uid(),applying:false,pushTimer:null,presenceRef:null,online:[],authUid:null,authError:'',connecting:false,
   // Acompanhamento da sincronização (indicador + detecção de atraso):
   remoteRev:0,lastAppliedRev:0,lastSyncAt:0,remoteBuild:'',syncParts:null};
@@ -746,21 +746,23 @@ function localModeBannerEl(){
   if(b)return b;
   b=document.createElement('div');b.id='localModeBanner';
   b.setAttribute('role','alert');
-  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'
-    +'top:10px;z-index:9998;max-width:min(94vw,620px);'
-    +'background:#7a2e1f;color:#fff;border:2px solid #f59e0b;'
-    +'border-radius:12px;padding:10px 14px;display:none;gap:10px;'
-    +'align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.55);'
-    +'font-size:14px;line-height:1.4';
-  const txt=document.createElement('span');txt.id='localModeText';
-  txt.style.flex='1';
-  const btn=document.createElement('button');
-  btn.id='localModeBtn';btn.textContent='🌐 Abrir Multiplayer';
-  btn.style.cssText='flex:none;background:#f59e0b;color:#1f1b16;'
-    +'border:0;border-radius:8px;padding:8px 12px;cursor:pointer;'
-    +'font-weight:700';
+  // Faixa compacta: só o título aparece; o texto completo abre em
+  // "Detalhes" e o ✕ reduz a um selo (nunca some de todo).
+  const mk=(tag,id,label)=>{const el=document.createElement(tag);
+    el.id=id;if(label)el.textContent=label;return el};
+  const head=mk('div','localModeHead');
+  const title=mk('button','localModeTitle');
+  const more=mk('button','localModeMore','Detalhes');
+  const btn=mk('button','localModeBtn','🌐 Conectar');
+  const close=mk('button','localModeClose','✕');
+  close.setAttribute('aria-label','Reduzir o aviso');
+  const txt=mk('div','localModeText');
+  title.onclick=()=>{if(b.classList.contains('mini'))
+    b.classList.remove('mini');else b.classList.toggle('open')};
+  more.onclick=()=>b.classList.toggle('open');
+  close.onclick=()=>{b.classList.remove('open');b.classList.add('mini')};
   btn.onclick=()=>{const m=$('#btnMulti');if(m)m.click()};
-  b.appendChild(txt);b.appendChild(btn);
+  head.append(title,more,btn,close);b.append(head,txt);
   document.body.appendChild(b);return b}
 function updateLocalModeBanner(){
   const b=localModeBannerEl();if(!b)return;
@@ -769,6 +771,16 @@ function updateLocalModeBanner(){
   // login (#loginSync + caixa do mestre); o banner é p/ a mesa
   // aberta, onde o trabalho acontece.
   if(!SESSION||st==='online'){b.style.display='none';return}
+  // Mudou o tipo de problema: o aviso reduzido volta a abrir.
+  if(b.dataset.state!==st){b.dataset.state=st;
+    b.classList.remove('mini','open')}
+  document.getElementById('localModeTitle').textContent=
+    st==='local'?'⚠️ Modo local':st==='blocked'
+    ?'⚠️ Sem conexão':'🟡 Conectando…';
+  document.getElementById('localModeBtn').style.display=
+    isGM()?'':'none';
+  const bar=document.getElementById('topbar');
+  if(bar)b.style.top=(bar.getBoundingClientRect().bottom+8)+'px';
   const txt=document.getElementById('localModeText');
   if(txt)txt.innerHTML=st==='local'
     ?'⚠️ <b>MODO LOCAL</b> — esta mesa está <b>só neste navegador</b>: '
@@ -782,7 +794,7 @@ function updateLocalModeBanner(){
       +'Motivo e conserto em 🌐 Multiplayer.'
     :'🟡 <b>Conectando à sala online…</b> enquanto não conectar, '
       +'nada sincroniza — o que você fizer fica só neste navegador.';
-  b.style.display='flex'}
+  b.style.display='block'}
 // ----- Guarda de conflito de mesas (mestre local × sala) -----
 // O cliente do mestre recebe o meta do syncV4 da sala mesmo sem
 // aplicar o estado (partValue roda sempre). Guardamos a
