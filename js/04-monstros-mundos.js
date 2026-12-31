@@ -970,7 +970,7 @@ function ensureGenModal(){
   el=document.createElement('div');el.id='genModal';
   el.style.cssText='position:fixed;inset:0;background:rgba(36,31,24,.72);'
     +'display:none;align-items:center;justify-content:center;z-index:1200';
-  el.innerHTML='<div style="background:#f4efe3;color:#1f1b16;'
+  el.innerHTML='<div style="background:var(--panel2);color:var(--txt);'
     +'border:1px solid #7a2e1f;border-radius:14px;max-width:560px;'
     +'width:92vw;max-height:88vh;overflow:auto;padding:18px" '
     +'id="genModalCard"></div>';
