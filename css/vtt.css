@@ -637,3 +637,27 @@ body.tv-mode #stage{flex:1 1 auto}
 .card{min-width:0}
 .tabpage .card p,.tabpage .card .small{overflow-wrap:break-word}
 #side .skillrow .ssrc{white-space:normal}
+
+/* Aviso de modo local: faixa compacta sob o topo */
+#localModeBanner{position:fixed;left:50%;transform:translateX(-50%);z-index:44;width:max-content;max-width:min(94vw,520px);background:#7a2e1f;color:#fff;border:2px solid #f59e0b;border-radius:12px;padding:4px 6px;box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;line-height:1.4}
+#localModeHead{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#localModeBanner button{background:transparent;color:#fff;border:0;border-radius:8px;padding:6px 8px;min-height:36px;cursor:pointer;font-size:13px}
+#localModeBanner #localModeTitle{font-weight:700}
+#localModeBanner #localModeMore{text-decoration:underline}
+#localModeBanner #localModeBtn{background:#f59e0b;color:#1f1b16;font-weight:700}
+#localModeText{display:none;padding:6px 8px 4px;max-width:460px}
+#localModeBanner.open #localModeText{display:block}
+#localModeBanner.mini #localModeMore,#localModeBanner.mini #localModeBtn,#localModeBanner.mini #localModeClose{display:none}
+body.tv-mode #localModeBanner{display:none!important}
+/* PC: topo em uma linha e botão Turno fora do topo */
+@media (min-width:821px) and (min-height:501px){
+  #btnCombatWinFloat{top:auto;bottom:96px}
+}
+@media (min-width:1025px) and (max-width:1500px){
+  #topbar{gap:6px}
+  #topbar h1{font-size:14px;white-space:nowrap}
+  #topbar button{padding-left:9px;padding-right:9px}
+  #sceneTabs{flex:0 1 auto!important;min-width:0;flex-wrap:nowrap}
+  #sceneTabs button{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #worldChip,#syncStatus{display:none}
+}

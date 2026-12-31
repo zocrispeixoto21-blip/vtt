@@ -762,7 +762,8 @@ function setupMesaMenu(){
   // jogador, Mestre/Sair. Mover o nó NÃO perde o onclick (tudo é
   // ligado por id) nem as classes gm-only/player.
   ['btnMulti','btnPause','btnHandout','btnAudio','audioNow','btnUsers',
-   'btnFx','btnSimple','btnExport','btnHelp','btnReset'].forEach(id=>{
+   'btnFx','btnSimple','btnTv','btnSummary','btnTutorial','btnExport',
+   'btnHelp','btnReset'].forEach(id=>{
     const el=document.getElementById(id);if(el)menu.appendChild(el)});
   const importLabel=$('#btnImport')?$('#btnImport').closest('label'):null;
   if(importLabel)menu.insertBefore(importLabel,$('#btnReset'));
